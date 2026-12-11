@@ -130,7 +130,7 @@ public sealed class CoopCareerSession : ICareerSession
         var reports = await _session.CollectDiagnostics();
         await _session.WaitForReceived();
         if (_session.World == null) throw new InvalidOperationException("房间已关闭，请重新连接后导出。");
-        return Diagnostics.Export(_session.World.World, System.IO.Path.Combine(CoopSettings.Root, _session.World.Id),
+        return PlayerExports.SaveReport(_session.World.World,
             ProjectSettings.GlobalizePath("user://logs"), CoopRuntime.Current?.Status ?? "房间已关闭",
             new { world = CoopStorage.PublicCopy(_session.World), originalRun = _session.NativeSave, online = _session.Online.ToArray(), self = _session.Self }, reports);
     }

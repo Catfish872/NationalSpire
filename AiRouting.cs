@@ -7,7 +7,7 @@ public sealed class AiConnectionProfile
     public string Model { get; set; } = "deepseek-flash";
 }
 
-/// <summary>所有模型任务共用的方案选择入口；凭据由本机加密存储管理。</summary>
+/// <summary>所有模型任务共用的方案选择入口；凭据由本机模组专属目录管理。</summary>
 public static class AiRouting
 {
     public const string Default = "default";

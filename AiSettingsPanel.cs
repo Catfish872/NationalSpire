@@ -115,7 +115,7 @@ public static class AiSettingsPanel
         enabled.Toggled += value => { editing?.Invoke(); options.Enabled = value; Save(); }; editor.AddChild(enabled);
         var endpoint = Input("服务地址（自动补全 /chat/completions）", options.ConnectionProfiles[selected].Endpoint, "AiEndpoint");
         var model = Input("模型名称", options.ConnectionProfiles[selected].Model, "AiModel");
-        Text("API 密钥（加密保存在本机）");
+        Text("API 密钥（仅保存在本机）");
         key = new LineEdit { Name = "AiKey", Secret = true, PlaceholderText = AiService.HasProfileKey(selected) ? "已保存，留空保留当前密钥" : "请输入 API 密钥", CustomMinimumSize = new(0, 42) };
         key.TextChanged += _ => editing?.Invoke();
         editor.AddChild(key);

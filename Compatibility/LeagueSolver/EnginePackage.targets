@@ -1,22 +1,16 @@
 <Project>
   <PropertyGroup>
-    <PackageRoot>$(MSBuildProjectDirectory)/obj/packages</PackageRoot>
-    <KernelArchive>CombatSolver-1.0.3.zip</KernelArchive>
-    <LibraryArchive>STS2-RitsuLib.0.6.16.variant-pack.zip</LibraryArchive>
-    <EngineRoot>$(PackageRoot)/$(KernelArchive)-$(LibraryArchive)</EngineRoot>
+    <KernelVersion>1.1.0</KernelVersion>
+    <KernelCommit>ec36f63887ac7b13c3e08673ab129ecdba225d5b</KernelCommit>
+    <PackageRoot>$(MSBuildProjectDirectory)/obj/packages/$(KernelCommit)</PackageRoot>
+    <KernelRoot>$(PackageRoot)/CombatSolver-$(KernelCommit)</KernelRoot>
+    <KernelFile>NationalSpire.CombatKernel.dll</KernelFile>
   </PropertyGroup>
-  <Target Name="PrepareLeagueEngine" BeforeTargets="ResolveAssemblyReferences;PrepareResources" Inputs="$(MSBuildThisFileFullPath);$(MSBuildThisFileDirectory)CombatSolver-LICENSE;$(MSBuildThisFileDirectory)CombatSolver-THIRD_PARTY_NOTICES.txt;$(MSBuildThisFileDirectory)RitsuLib-LICENSE" Outputs="$(PackageRoot)/embedded.zip;$(EngineRoot)/solver/CombatSolver.dll">
+  <Target Name="PrepareLeagueEngine" BeforeTargets="ResolveAssemblyReferences" Inputs="$(MSBuildThisFileFullPath);$(MSBuildProjectDirectory)/BuildLeagueKernel.ps1;$(Sts2DataDir)/sts2.dll" Outputs="$(PackageRoot)/$(KernelFile)">
     <MakeDir Directories="$(PackageRoot)" />
-    <DownloadFile SourceUrl="https://github.com/Torch1230/CombatSolver/releases/download/v1.0.3/$(KernelArchive)" DestinationFolder="$(PackageRoot)" Condition="!Exists('$(PackageRoot)/$(KernelArchive)')" />
-    <DownloadFile SourceUrl="https://github.com/BAKAOLC/STS2-RitsuLib/releases/download/v0.6.16/$(LibraryArchive)" DestinationFolder="$(PackageRoot)" Condition="!Exists('$(PackageRoot)/$(LibraryArchive)')" />
-    <VerifyFileHash File="$(PackageRoot)/$(KernelArchive)" Hash="ad3f59bbd7f79c7c3b7676dd1430f4bf57310553289681b5957b1080174581b6" Algorithm="SHA256" />
-    <VerifyFileHash File="$(PackageRoot)/$(LibraryArchive)" Hash="8db2b197f636f3ff9aed3b50cb83bb21a2363a566c1b330790c2ca33e73a49ea" Algorithm="SHA256" />
-    <Unzip SourceFiles="$(PackageRoot)/$(KernelArchive)" DestinationFolder="$(EngineRoot)/solver" />
-    <Unzip SourceFiles="$(PackageRoot)/$(LibraryArchive)" DestinationFolder="$(EngineRoot)/library" />
-    <ItemGroup>
-      <EngineFiles Include="$(EngineRoot)/solver/CombatSolver.dll;$(EngineRoot)/library/shared/*.dll;$(EngineRoot)/library/compat/0.114.0/*.dll;$(MSBuildThisFileDirectory)CombatSolver-LICENSE;$(MSBuildThisFileDirectory)CombatSolver-THIRD_PARTY_NOTICES.txt;$(MSBuildThisFileDirectory)RitsuLib-LICENSE" />
-    </ItemGroup>
-    <Copy SourceFiles="@(EngineFiles)" DestinationFolder="$(EngineRoot)/runtime" />
-    <ZipDirectory SourceDirectory="$(EngineRoot)/runtime" DestinationFile="$(PackageRoot)/embedded.zip" Overwrite="true" />
+    <DownloadFile SourceUrl="https://codeload.github.com/Torch1230/CombatSolver/zip/$(KernelCommit)" DestinationFolder="$(PackageRoot)" DestinationFileName="source.zip" Condition="!Exists('$(PackageRoot)/source.zip')" />
+    <VerifyFileHash File="$(PackageRoot)/source.zip" Hash="654000cf909e5655ca7a681cfbc3939508df7d942814cc7e954ef214c2793c4f" Algorithm="SHA256" />
+    <Unzip SourceFiles="$(PackageRoot)/source.zip" DestinationFolder="$(PackageRoot)" />
+    <Exec Command="pwsh -NoProfile -File &quot;$(MSBuildProjectDirectory)/BuildLeagueKernel.ps1&quot; -GameDir &quot;$(Sts2Dir)&quot; -Source &quot;$(KernelRoot)&quot; -Kernel &quot;$(PackageRoot)/$(KernelFile)&quot;" />
   </Target>
 </Project>

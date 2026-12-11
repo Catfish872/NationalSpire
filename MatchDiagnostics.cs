@@ -43,7 +43,7 @@ public static partial class Diagnostics
             {
                 waiting.Dispose();
                 if (_directory == null) return;
-                using var writing = new LogMeasure(LogWork.Write, stage);
+                using var writing = new LogMeasure(LogWork.Queue, stage);
                 WriteLog("matches.jsonl", line);
             }
         }
@@ -67,18 +67,18 @@ public static partial class Diagnostics
         }
     }
 
-    private static FileStream OpenTraceSnapshot(string path, out long length)
+    private static Stream OpenTraceSnapshot(string path, out long length)
     {
-        lock (Gate)
+        lock (LogDisk)
         {
-            var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            Stream input = ScopedDataFiles.IsScoped(path) ? ScopedDataFiles.OpenRead(path) : new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
             try { length = input.Length; return input; }
             catch { input.Dispose(); throw; }
         }
     }
 
     // 限定为打开文件时已经写完的字节，持续追加不会让本次导出无限延长。
-    private sealed class TraceSnapshot(FileStream input, long length) : Stream
+    private sealed class TraceSnapshot(Stream input, long length) : Stream
     {
         private readonly long _length = length;
         private long _remaining = length;

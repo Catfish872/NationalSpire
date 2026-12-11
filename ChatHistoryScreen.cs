@@ -21,7 +21,7 @@ public partial class CareerScreen
     private bool ChatAtBottom => _privateScroll!.ScrollVertical >= _privateScroll.GetVScrollBar().MaxValue - _privateScroll.Size.Y - 90;
     private static void EnsureChatPreferencesLoaded()
     {
-        if (!_chatPreferencesLoaded) { ChatPreferences.Load("user://NationalSpire_chat.cfg"); _chatPreferencesLoaded = true; }
+        if (!_chatPreferencesLoaded) { PlayerPreferences.Load(ChatPreferences, "user://NationalSpire_chat.cfg"); _chatPreferencesLoaded = true; }
     }
     private void LoadChatPreferences()
     {
@@ -39,7 +39,7 @@ public partial class CareerScreen
     }
     private static void WriteChatPreferences()
     {
-        var error = ChatPreferences.Save("user://NationalSpire_chat.cfg");
+        var error = PlayerPreferences.Save(ChatPreferences, "user://NationalSpire_chat.cfg");
         if (error != Error.Ok) GD.PushWarning("聊天显示设置保存失败：" + error);
     }
     private void BuildChatPagination(ChatComposerLayout actions)

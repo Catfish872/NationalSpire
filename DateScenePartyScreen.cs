@@ -39,7 +39,7 @@ public partial class CareerScreen
             var design = person == host ? _dateDesign : PortraitDesignStore.Read(PortraitDesignStore.FilePath(data, person), person);
             var assets = person == host ? _dateAssets! : DateSceneAssetStore.Read(data, person);
             if (design != null) assets.OutfitId = design.SelectedOutfit;
-            if (assets.UseDefaultPortrait || design == null || !DateSceneAssetStore.SpriteKeys(assets, design, design.DefaultEmotionId).Any(k => File.Exists(DateSceneAssetStore.BlobPath(assets.Sprites[k]))))
+            if (assets.UseDefaultPortrait || design == null || !DateSceneAssetStore.SpriteKeys(assets, design, design.DefaultEmotionId).Any(k => ScopedDataFiles.Exists(DateSceneAssetStore.BlobPath(assets.Sprites[k]))))
             {
                 _dateDefaultPeople.Add(person); design = DateDefaultPortraits.Design(person);
                 if (assets.OutfitId.Length == 0) assets.OutfitId = "default";

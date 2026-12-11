@@ -16,10 +16,10 @@ public static class CoopSettings
     public static string Root => ProjectSettings.GlobalizePath("user://national_spire_coop");
     public static CoopStorage Storage => new(Path.Combine(Root, "worlds"));
     public static BroadcastUiState ReadLayout()
-    { try { return CoopJson.Read<BroadcastUiState>(File.ReadAllBytes(Path.Combine(Root, "hud.json"))); } catch { return new(); } }
+    { try { return CoopJson.Read<BroadcastUiState>(ScopedDataFiles.ReadAllBytes(Path.Combine(Root, "hud.json"))); } catch { return new(); } }
     public static void SaveLayout(BroadcastUiState layout)
     {
-        try { Directory.CreateDirectory(Root); string path = Path.Combine(Root, "hud.json"); File.WriteAllBytes(path + ".tmp", CoopJson.Bytes(layout)); File.Move(path + ".tmp", path, true); }
+        try { ScopedDataFiles.EnsureFolder(Root); string path = Path.Combine(Root, "hud.json"); ScopedDataFiles.WriteAllBytes(path + ".tmp", CoopJson.Bytes(layout)); ScopedDataFiles.Move(path + ".tmp", path, true); }
         catch (Exception e) { Diagnostics.Error("coop.hud.layout", e); }
     }
 }

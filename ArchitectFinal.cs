@@ -64,6 +64,8 @@ internal static class ArchitectFinal {
 
         Arrival=RunManager.Instance.RunTime;Destination=architect;Returning=false;
     }
+    private static readonly Lazy<Func<EventSynchronizer, IEnumerable<EventModel>>> EventPages = new(() =>
+        typeof(EventSynchronizer).GetProperty("Events")!.GetMethod!.CreateDelegate<Func<EventSynchronizer, IEnumerable<EventModel>>>());
     internal static async Task Continue(){
         if(Destination is not {} room||Returning)return;
         Returning=true;
@@ -78,7 +80,7 @@ internal static class ArchitectFinal {
         var refresh=AccessTools.Method(typeof(NEventRoom),"RefreshEventState").CreateDelegate<Action<EventModel>>(view);
         var entering=AccessTools.Method(typeof(NEventRoom),"OnEnteringEventCombat").CreateDelegate<Action>(view);
         choice.StateChanged-=refresh;choice.EnteringEventCombat-=entering;
-        foreach(var page in sync.Events.OfType<FinalChoiceEvent>())page.FinishPage();
+        foreach(var page in EventPages.Value(sync).OfType<FinalChoiceEvent>())page.FinishPage();
         Destination=null;Returning=false;
         sync.BeginEvent(room.CanonicalEvent,room.IsPreFinished,StartArchitectPage.OnStart(room));
         var dialogue=sync.GetLocalEvent();
@@ -139,6 +141,8 @@ public sealed class FinalChoiceEvent:EventModel {
 }
 
 public static partial class LeagueNativeMatch {
+    private const int FinalHealthBonus = 150;
+    private const int FinalDeckTier = 3; // 与镜面排位共用传奇构筑和锻造。
     private static readonly List<LeagueDuel> Team=[];
     private static readonly HashSet<LeagueDuel> Opened=[];
     internal static IEnumerable<LeagueDuel> Fighters=>Team.Count>0?Team:Current==null?[]:[Current];
@@ -181,7 +185,7 @@ public static partial class LeagueNativeMatch {
         internal void Begin(){
             RunManager.Instance.CombatReplayWriter.IsEnabled=false;
             if(floor!=null){floor.Rooms=[new(){RoomType=RoomType.Monster}];floor.PlayerStats=run.Players.Select(p=>new PlayerMapPointHistoryEntry{PlayerId=p.NetId}).ToList();}
-            foreach(var p in run.Players.Where(p=>p.Creature.IsAlive)){int hp=p.Creature.CurrentHp;p.Creature.SetMaxHpInternal(p.Creature.MaxHp+100);p.Creature.SetCurrentHpInternal(hp+100);}
+            foreach(var p in run.Players.Where(p=>p.Creature.IsAlive)){int hp=p.Creature.CurrentHp;p.Creature.SetMaxHpInternal(p.Creature.MaxHp+FinalHealthBonus);p.Creature.SetCurrentHpInternal(hp+FinalHealthBonus);}
         }
         internal void Restore(){
             RunManager.Instance.CombatReplayWriter.IsEnabled=replay;
@@ -206,11 +210,11 @@ public static partial class LeagueNativeMatch {
                     var nodes=LiveMaps.Read(run,match,world!=null);
                     var route=RivalSimulation.Route(nodes,world==null?npc:CareerEngine.Person(data,ids[0])!,match.Seed);
                     live=RivalSimulation.Create(match,npc,route,GameCharacterNames.StartingHp(npc.Character));
-                }int tier=npc.MaxAscension>=6?1:0;
-                var deck=LeagueLadder.BuildFor(role,rng,tier,npc.Style,true).ToArray();var plan=LeagueArchetypes.Resolve(role.Id.Entry,npc.Style);
+                }
+                var deck=LeagueLadder.Build(role,rng,FinalDeckTier,npc.Style).ToArray();var plan=LeagueArchetypes.Resolve(role.Id.Entry,npc.Style);
                 ulong netId=ulong.MaxValue-(ulong)Team.Count;while(run.Players.Any(p=>p.NetId==netId)||Team.Any(f=>f.Rival.NetId==netId))netId--;
                 var bot=Player.CreateForNewRun(role,run.Players[0].UnlockState,netId);bot.RunState=run;bot.InitializeSeed(seed+":"+id);
-                Team.Add(new(bot,deck,rng.Next(),npc.PublicName,tier,LeagueLadder.Upgrades(deck,plan,tier,rng,true),pending){PersonId=id,OpeningMax=live.MaxHp+100,OpeningHp=live.Steps[^1].HpAfter+100,SetupCards=plan.Anchors});
+                Team.Add(new(bot,deck,rng.Next(),npc.PublicName,FinalDeckTier,LeagueLadder.UpgradePlan(deck,plan,FinalDeckTier,rng),pending){PersonId=id,OpeningMax=live.MaxHp+FinalHealthBonus,OpeningHp=live.Steps[^1].HpAfter+FinalHealthBonus,SetupCards=plan.Anchors});
             }
             Current=Team[0];var time=MatchRules.Compare(new(true,0,ArchitectFinal.Arrival),new(match.OpponentWon,match.OpponentFloor,match.OpponentSeconds!.Value));_opener=time<0||time==0&&LeagueLadder.RivalOpens(seed);
             var encounter=LeagueEncounter.ForFinal(run);

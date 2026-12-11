@@ -11,6 +11,7 @@ public static class Entry
 {
     public static void Init()
     {
+        ScopedDataFiles.Initialize();
         Diagnostics.Configure(ProjectSettings.GlobalizePath("user://national_spire_diagnostics"));
         Diagnostics.RegisterSecret(AiSettingsStore.ReadKey());
         Diagnostics.RegisterSecret(System.Environment.GetEnvironmentVariable("NATIONAL_SPIRE_API_KEY"));
@@ -35,7 +36,12 @@ public static class Entry
         CardKnowledge.Source = GameCardKnowledge.Read;
         CardKnowledge.SourceVersion = () => MegaCrit.Sts2.Core.Localization.LocManager.Instance.Language;
         ScriptManagerBridge.LookupScriptsInAssembly(typeof(Entry).Assembly);
-        Callable.From(() => ((SceneTree)Engine.GetMainLoop()).Root.AddChild(new CareerFocusOutline())).CallDeferred();
+        Callable.From(() =>
+        {
+            var root = ((SceneTree)Engine.GetMainLoop()).Root;
+            root.TreeExiting += Diagnostics.FlushLogs;
+            root.AddChild(new CareerFocusOutline());
+        }).CallDeferred();
         LiveCompatibility.Install(new Harmony("nationalspire.career"), typeof(Entry).Assembly);
         GD.Print("[NationalSpire] 生涯与社区模块已加载");
     }

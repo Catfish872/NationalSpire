@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../../SOURCE_MAP.md)
 
-源码 SHA-256：`ACA69E41382A996BCC309B26DD67ECA88A8640193F162D17FB2DF0D009B3E0E7`。来源：[源码](../../../Coop/CoopRules.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`EBA266349D51860D2D69B1A1A69F86AA02540559801B1BEED7C95A964B549DB4`。来源：[源码](../../../Coop/CoopRules.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -608,6 +608,7 @@
 - `System.Collections.Generic.IEnumerable<TSource>.Where<TSource>(System.Func<TSource, bool>)`；输入表达式：`w.Members.Where(m => simulation.Characters.ContainsKey(m.SteamId))`；返回值紧邻使用处：`MemberAccessExpressionSyntax: w.Members.Where(m => simulation.Characters.ContainsKey(m.SteamId)).ToList`
 - `System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>.GetValueOrDefault<TKey, TValue>(TKey)`；输入表达式：`member.ReadPosts.GetValueOrDefault(thread.Id)`；返回值紧邻使用处：`ArgumentSyntax: member.ReadPosts.GetValueOrDefault(thread.Id)`
 - `System.Collections.Generic.IReadOnlySet<T>.Contains(T)`；输入表达式：`characters.Contains(command.Target)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !characters.Contains(command.Target)`
+- `System.Collections.Generic.IReadOnlySet<T>.Contains(T)`；输入表达式：`online.Contains(sender)`；返回值紧邻使用处：`BinaryExpressionSyntax: sender == w.Owner && online.Count == 1 && online.Contains(sender)`
 - `System.Collections.Generic.List<T>.Add(T)`；输入表达式：`member.Aliases.Add(member.Name)`；返回值紧邻使用处：`ExpressionStatementSyntax: member.Aliases.Add(member.Name);`
 - `System.Collections.Generic.List<T>.Add(T)`；输入表达式：`target.Replies.Add(new CommunityReply { AuthorId = member.PersonId, ParentId = command.Parent, Body = command.Text.Trim(), Day = w.World.Day, NeedsReaction = true, MentionedPeople = CommunityMentions.Resolve(w.World, command.Text) })`；返回值紧邻使用处：`ExpressionStatementSyntax: target.Replies.Add(new CommunityReply { AuthorId = member.PersonId, ParentId = command.Parent, Body = command.Text.Trim(), Day = w.World.Day, NeedsReaction = true, MentionedPeople = CommunityMentions.Resolve(w.World, command.Text) });`
 - `System.Collections.Generic.List<T>.Contains(T)`；输入表达式：`w.World.HumanIds.Contains(cardEdit.Target)`；返回值紧邻使用处：`IfStatementSyntax: if (w.World.HumanIds.Contains(cardEdit.Target)) error = "真人角色由本人编辑。";                     else error = CharacterCards.Apply(w.World, cardEdit, member.Life, member.PersonId);`
@@ -759,7 +760,7 @@
 
 ## `NationalSpire.Coop.CoopRules.ProposalLabel(NationalSpire.Coop.CoopWorld, string, string, int) — public static string ProposalLabel(CoopWorld w, string kind, string target, int number)`
 
-来源：源码第 457 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 458 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.Coop.CoopRules.Apply(NationalSpire.Coop.CoopWorld, ulong, NationalSpire.Coop.CoopCommand, System.Collections.Generic.IReadOnlySet<ulong>, System.Collections.Generic.IReadOnlySet<string>)`](CoopRules.cs.md#symbol-71eae0adc0d0)
 
@@ -782,7 +783,7 @@
 
 ## `NationalSpire.Coop.CoopRules.PrepareLeagueTeam(NationalSpire.Coop.CoopWorld, System.Collections.Generic.IReadOnlySet<ulong>) — internal static string? PrepareLeagueTeam(CoopWorld w,IReadOnlySet<ulong> participants)`
 
-来源：源码第 464 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 465 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.Coop.CoopRules.ExecuteProposal(NationalSpire.Coop.CoopWorld, NationalSpire.Coop.CoopProposal, System.Collections.Generic.IReadOnlySet<string>)`](CoopRules.cs.md#symbol-fecbe30f550e)
 
@@ -801,7 +802,7 @@
 
 ## `NationalSpire.Coop.CoopRules.PrepareMirror(NationalSpire.Coop.CoopWorld, System.Collections.Generic.IReadOnlySet<ulong>, NationalSpire.CareerMatch?) — private static string? PrepareMirror(CoopWorld w,IReadOnlySet<ulong> participants,CareerMatch? appointment)`
 
-来源：源码第 465 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 466 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.Coop.CoopRules.ExecuteProposal(NationalSpire.Coop.CoopWorld, NationalSpire.Coop.CoopProposal, System.Collections.Generic.IReadOnlySet<string>)`](CoopRules.cs.md#symbol-fecbe30f550e)；[`NationalSpire.Coop.CoopRules.PrepareLeagueTeam(NationalSpire.Coop.CoopWorld, System.Collections.Generic.IReadOnlySet<ulong>)`](CoopRules.cs.md#symbol-76bbf59d84a6)
 
@@ -835,7 +836,7 @@
 
 ## `NationalSpire.Coop.CoopRules.KeepMemberResult(NationalSpire.Coop.CoopMember, NationalSpire.CareerResult) — private static void KeepMemberResult(CoopMember member,CareerResult result)`
 
-来源：源码第 480 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 481 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.Coop.CoopRules.FinishLeagueTeam(NationalSpire.Coop.CoopCoordinator, string, bool?, NationalSpire.DuelReport?)`](CoopRules.cs.md#symbol-32aed8cb856a)；[`NationalSpire.Coop.CoopRules.Settle(NationalSpire.Coop.CoopWorld, string, bool, bool, int, double, System.Collections.Generic.List<NationalSpire.Coop.CoopLivePlayer>, System.Collections.Generic.Dictionary<ulong, NationalSpire.CareerResult>?, bool, bool, bool)`](CoopRules.cs.md#symbol-926ebe8770ca)
 
@@ -855,7 +856,7 @@
 
 ## `NationalSpire.Coop.CoopRules.FinishLeagueTeam(NationalSpire.Coop.CoopCoordinator, string, bool?, NationalSpire.DuelReport?) — internal static void FinishLeagueTeam(CoopCoordinator session,string attempt,bool? won,DuelReport? report=null)`
 
-来源：源码第 484 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 485 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.Coop.CoopRuntime.PauseCore(string)`](CoopRuntime.cs.md#symbol-60fe2cb26a8e)；[`NationalSpire.LeagueNativeMatch.EndTeam(bool)`](../LeagueTeamMatch.cs.md#symbol-20c50965f995)
 
@@ -893,7 +894,7 @@
 
 ## `NationalSpire.Coop.CoopRules.ExecuteProposal(NationalSpire.Coop.CoopWorld, NationalSpire.Coop.CoopProposal, System.Collections.Generic.IReadOnlySet<string>) — private static string? ExecuteProposal(CoopWorld w, CoopProposal p, IReadOnlySet<string> characters)`
 
-来源：源码第 504 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 505 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.Coop.CoopRules.Apply(NationalSpire.Coop.CoopWorld, ulong, NationalSpire.Coop.CoopCommand, System.Collections.Generic.IReadOnlySet<ulong>, System.Collections.Generic.IReadOnlySet<string>)`](CoopRules.cs.md#symbol-71eae0adc0d0)
 
@@ -949,7 +950,7 @@
 
 ## `NationalSpire.Coop.CoopRules.AddMoney(NationalSpire.Coop.CoopMember, decimal) — private static void AddMoney(CoopMember member, decimal amount)`
 
-来源：源码第 559 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 560 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.Coop.CoopRules.Distribute(NationalSpire.Coop.CoopWorld, decimal, decimal?, System.Collections.Generic.IReadOnlySet<ulong>?)`](CoopRules.cs.md#symbol-1a8c8fbba94d)
 
@@ -970,7 +971,7 @@
 
 ## `NationalSpire.Coop.CoopRules.UseOwnerWallet(NationalSpire.Coop.CoopWorld) — private static void UseOwnerWallet(CoopWorld w)`
 
-来源：源码第 565 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 566 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.Coop.CoopRules.ExecuteProposal(NationalSpire.Coop.CoopWorld, NationalSpire.Coop.CoopProposal, System.Collections.Generic.IReadOnlySet<string>)`](CoopRules.cs.md#symbol-fecbe30f550e)；[`NationalSpire.Coop.CoopRules.Settle(NationalSpire.Coop.CoopWorld, string, bool, bool, int, double, System.Collections.Generic.List<NationalSpire.Coop.CoopLivePlayer>, System.Collections.Generic.Dictionary<ulong, NationalSpire.CareerResult>?, bool, bool, bool)`](CoopRules.cs.md#symbol-926ebe8770ca)
 
@@ -994,7 +995,7 @@
 
 ## `NationalSpire.Coop.CoopRules.Distribute(NationalSpire.Coop.CoopWorld, decimal, decimal?, System.Collections.Generic.IReadOnlySet<ulong>?) — private static void Distribute(CoopWorld w, decimal amount, decimal? clubBefore = null, IReadOnlySet<ulong>? participants = null)`
 
-来源：源码第 572 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 573 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.Coop.CoopRules.ExecuteProposal(NationalSpire.Coop.CoopWorld, NationalSpire.Coop.CoopProposal, System.Collections.Generic.IReadOnlySet<string>)`](CoopRules.cs.md#symbol-fecbe30f550e)；[`NationalSpire.Coop.CoopRules.Settle(NationalSpire.Coop.CoopWorld, string, bool, bool, int, double, System.Collections.Generic.List<NationalSpire.Coop.CoopLivePlayer>, System.Collections.Generic.Dictionary<ulong, NationalSpire.CareerResult>?, bool, bool, bool)`](CoopRules.cs.md#symbol-926ebe8770ca)
 
@@ -1035,7 +1036,7 @@
 
 ## `NationalSpire.Coop.CoopRules.PayClubMembers(NationalSpire.Coop.CoopWorld) — public static void PayClubMembers(CoopWorld w)`
 
-来源：源码第 591 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 592 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.Coop.CoopRules.AdvanceMembers(NationalSpire.Coop.CoopWorld)`](CoopRules.cs.md#symbol-bc24477e89ba)；[`NationalSpire.Coop.CoopRules.Apply(NationalSpire.Coop.CoopWorld, ulong, NationalSpire.Coop.CoopCommand, System.Collections.Generic.IReadOnlySet<ulong>, System.Collections.Generic.IReadOnlySet<string>)`](CoopRules.cs.md#symbol-71eae0adc0d0)；[`NationalSpire.Coop.CoopRules.Distribute(NationalSpire.Coop.CoopWorld, decimal, decimal?, System.Collections.Generic.IReadOnlySet<ulong>?)`](CoopRules.cs.md#symbol-1a8c8fbba94d)
 
@@ -1082,7 +1083,7 @@
 
 ## `NationalSpire.Coop.CoopRules.AdvanceMembers(NationalSpire.Coop.CoopWorld) — public static void AdvanceMembers(CoopWorld w)`
 
-来源：源码第 616 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 617 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.Coop.CoopCoordinator.CoopCoordinator(NationalSpire.Coop.ICoopTransport, NationalSpire.Coop.CoopStorage, string, string, string, System.Collections.Generic.IReadOnlySet<string>, NationalSpire.Coop.CoopStorage.Checkpoint?)`](CoopCoordinator.cs.md#symbol-778097f34ec3)；[`NationalSpire.Coop.CoopRules.ExecuteProposal(NationalSpire.Coop.CoopWorld, NationalSpire.Coop.CoopProposal, System.Collections.Generic.IReadOnlySet<string>)`](CoopRules.cs.md#symbol-fecbe30f550e)；[`NationalSpire.Coop.CoopRules.Settle(NationalSpire.Coop.CoopWorld, string, bool, bool, int, double, System.Collections.Generic.List<NationalSpire.Coop.CoopLivePlayer>, System.Collections.Generic.Dictionary<ulong, NationalSpire.CareerResult>?, bool, bool, bool)`](CoopRules.cs.md#symbol-926ebe8770ca)
 
@@ -1132,7 +1133,7 @@
 
 ## `NationalSpire.Coop.CoopRules.PayCeremonies(NationalSpire.Coop.CoopWorld) — public static void PayCeremonies(CoopWorld w)`
 
-来源：源码第 643 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 644 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.Coop.CoopRules.AdvanceMembers(NationalSpire.Coop.CoopWorld)`](CoopRules.cs.md#symbol-bc24477e89ba)
 
@@ -1176,7 +1177,7 @@
 
 ## `NationalSpire.Coop.CoopRules.Opponents(NationalSpire.Coop.CoopWorld, NationalSpire.CareerMatch) — public static List<CareerPerson> Opponents(CoopWorld w, CareerMatch match)`
 
-来源：源码第 667 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 668 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.Coop.CoopCareerSession.Opponents(NationalSpire.CareerMatch)`](CoopCareerSession.cs.md#symbol-a5fdcb31eacc)；[`NationalSpire.Coop.CoopRules.Prepare(NationalSpire.Coop.CoopWorld, string, int, System.Collections.Generic.IReadOnlySet<string>, System.Collections.Generic.IReadOnlySet<ulong>?, string)`](CoopRules.cs.md#symbol-037a2d6843fd)
 
@@ -1197,7 +1198,7 @@
 
 ## `NationalSpire.Coop.CoopRules.Prepare(NationalSpire.Coop.CoopWorld, string, int, System.Collections.Generic.IReadOnlySet<string>, System.Collections.Generic.IReadOnlySet<ulong>?, string) — public static string? Prepare(CoopWorld w, string matchId, int ascension, IReadOnlySet<string> characters, IReadOnlySet<ulong>? participants = null, string mode = MatchModes.Standard)`
 
-来源：源码第 674 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 675 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.Coop.CoopRules.ExecuteProposal(NationalSpire.Coop.CoopWorld, NationalSpire.Coop.CoopProposal, System.Collections.Generic.IReadOnlySet<string>)`](CoopRules.cs.md#symbol-fecbe30f550e)
 
@@ -1259,7 +1260,7 @@
 
 ## `NationalSpire.Coop.CoopRules.Settle(NationalSpire.Coop.CoopWorld, string, bool, bool, int, double, System.Collections.Generic.List<NationalSpire.Coop.CoopLivePlayer>, System.Collections.Generic.Dictionary<ulong, NationalSpire.CareerResult>?, bool, bool, bool) — public static CoopWorld Settle(CoopWorld original, string attempt, bool clear, bool abandoned, int floor, double seconds, List<CoopLivePlayer> players, Dictionary<ulong, CareerResult>? details = null, bool confirmFailure = false, bool forfeit = false, bool simulated = false)`
 
-来源：源码第 698 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 699 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.Coop.CoopRules.Apply(NationalSpire.Coop.CoopWorld, ulong, NationalSpire.Coop.CoopCommand, System.Collections.Generic.IReadOnlySet<ulong>, System.Collections.Generic.IReadOnlySet<string>)`](CoopRules.cs.md#symbol-71eae0adc0d0)；[`NationalSpire.Coop.CoopRuntime.FinishTerminal()`](CoopRuntime.cs.md#symbol-9dbe454d0582)
 

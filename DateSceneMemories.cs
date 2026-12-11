@@ -119,11 +119,11 @@ public static class DateSceneMemories
     private static readonly Dictionary<string, (string Stamp, List<DateSceneMemory> Memories, string Warning)> Cache = [];
     public static bool Recording
     {
-        get { using var config = new ConfigFile(); config.Load(SettingsPath); return config.GetValue("scene", "record_dates", true).AsBool(); }
+        get { using var config = new ConfigFile(); PlayerPreferences.Load(config, SettingsPath); return config.GetValue("scene", "record_dates", true).AsBool(); }
         set
         {
-            using var config = new ConfigFile(); config.Load(SettingsPath); config.SetValue("scene", "record_dates", value);
-            if (config.Save(SettingsPath) != Error.Ok) throw new IOException("保存回忆记录设置失败。");
+            using var config = new ConfigFile(); PlayerPreferences.Load(config, SettingsPath); config.SetValue("scene", "record_dates", value);
+            if (PlayerPreferences.Save(config, SettingsPath) != Error.Ok) throw new IOException("保存回忆记录设置失败。");
         }
     }
     public static string DirectoryPath(CareerData data) => Path.Combine(ProjectSettings.GlobalizePath("user://national_spire_date_memories"), PortraitDesignStore.Key(data, "date-memories"));
@@ -131,8 +131,8 @@ public static class DateSceneMemories
     public static DateSceneMemory? Read(CareerData data, string offer)
     {
         string path = FilePath(data, offer);
-        if (!File.Exists(path)) return null;
-        using var input = File.OpenRead(path);
+        if (!ScopedDataFiles.Exists(path)) return null;
+        using var input = ScopedDataFiles.OpenRead(path);
         var memory = JsonText.Read<DateSceneMemory>(input, PortraitDesigns.Json);
         if (memory == null || memory.Version != 1 || memory.OfferId != offer) throw new InvalidDataException("约会回忆格式无效。");
         ReconcileDeletedReplies(data, memory);
@@ -156,26 +156,29 @@ public static class DateSceneMemories
     {
         if (PrivateMessages.Mailbox(data).Conversations.Values.Any(c => c.DeletedDateDiaries.Contains(memory.OfferId))) return;
         ReconcileDeletedReplies(data, memory);
-        string path = FilePath(data, memory.OfferId); Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        string path = FilePath(data, memory.OfferId); ScopedDataFiles.EnsureFolder(Path.GetDirectoryName(path)!);
         string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
-            using (var output = new FileStream(temporary, FileMode.CreateNew, System.IO.FileAccess.Write, FileShare.Read))
-                JsonSerializer.Serialize(output, memory, PortraitDesigns.Json);
-            File.Move(temporary, path, true); Cache.Remove(DirectoryPath(data));
+            ScopedDataFiles.WriteAllBytes(temporary, JsonSerializer.SerializeToUtf8Bytes(memory, PortraitDesigns.Json));
+            ScopedDataFiles.Move(temporary, path, true); Cache.Remove(DirectoryPath(data));
         }
-        finally { if (File.Exists(temporary)) File.Delete(temporary); }
+        finally { if (ScopedDataFiles.Exists(temporary)) ScopedDataFiles.Delete(temporary); }
     }
     public static void Delete(CareerData data, string offer)
     {
         DateSceneExtensions.Current?.DeleteMemory(data, offer);
-        File.Delete(FilePath(data, offer)); Cache.Remove(DirectoryPath(data));
+        ScopedDataFiles.Delete(FilePath(data, offer)); Cache.Remove(DirectoryPath(data));
     }
     public static List<DateSceneMemory> ForPerson(CareerData data, string person, out string warning)
     {
         string directory = DirectoryPath(data);
-        var files = Directory.Exists(directory) ? Directory.EnumerateFiles(directory, "*.json").Select(p => new FileInfo(p)).OrderBy(f => f.Name).ToList() : [];
-        string stamp = string.Join('|', files.Select(f => f.Name + ":" + f.Length + ":" + f.LastWriteTimeUtc.Ticks));
+        var files = ScopedDataFiles.List(directory, "*.json").OrderBy(Path.GetFileName).ToList();
+        string stamp = string.Join('|', files.Select(file =>
+        {
+            var (length, modified) = ScopedDataFiles.Stamp(file);
+            return $"{Path.GetFileName(file)}:{length}:{modified.Ticks}";
+        }));
         if (!Cache.TryGetValue(directory, out var cached) || cached.Stamp != stamp)
         {
             var result = new List<DateSceneMemory>(); var errors = new List<string>();
@@ -183,7 +186,7 @@ public static class DateSceneMemories
             {
                 try
                 {
-                    using var input = file.OpenRead();
+                    using var input = ScopedDataFiles.OpenRead(file);
                     var memory = JsonText.Read<DateSceneMemory>(input, PortraitDesigns.Json);
                     if (memory is { Version: 1 } && memory.Turns.Any(t => t.User.Length > 0 || t.Lines.Count > 0)) result.Add(memory);
                 }

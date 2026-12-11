@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../SOURCE_MAP.md)
 
-源码 SHA-256：`2E8E723C8A3BD101EEE30B1E34E0EF874FBA71813F5BE5A56E324D7394C7EB57`。来源：[源码](../../EventDiagnostics.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`D182381969FFC27EBFCD1764F517517B589D8D7C59B8F2E371B57C8E1B1164CB`。来源：[源码](../../EventDiagnostics.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -25,14 +25,14 @@ private static readonly Queue<string> EventCheckOrder = [];
 
 **调用：** [`NationalSpire.Diagnostics.Error(string, System.Exception)`](Diagnostics.cs.md#symbol-cb39203375a5)；[`NationalSpire.Diagnostics.Redact(string)`](Diagnostics.cs.md#symbol-f014e01c492a)；[`NationalSpire.Diagnostics.WriteLog(string, string)`](LogStorage.cs.md#symbol-8e704b8bed92)；`NationalSpire.Diagnostics.LogMeasure.LogMeasure(NationalSpire.Diagnostics.LogWork, string)`；`System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, System.Text.Json.JsonSerializerOptions?)`
 
-**字段、属性、事件及方法组引用：** `<anonymous type: System.DateTimeOffset utc, string version, string context, string attempt, string stage, object detail>.utc`；`<anonymous type: System.DateTimeOffset utc, string version, string context, string attempt, string stage, object detail>.version`；`NationalSpire.Diagnostics.Error(string, System.Exception)`；`NationalSpire.Diagnostics.Json`；`NationalSpire.Diagnostics.LogWork.Record`；`NationalSpire.Diagnostics.LogWork.Serialize`；`NationalSpire.Diagnostics.LogWork.Write`；`NationalSpire.Diagnostics.ModVersion`；`NationalSpire.Diagnostics.Redact(string)`；`NationalSpire.Diagnostics.WriteLog(string, string)`
+**字段、属性、事件及方法组引用：** `<anonymous type: System.DateTimeOffset utc, string version, string context, string attempt, string stage, object detail>.utc`；`<anonymous type: System.DateTimeOffset utc, string version, string context, string attempt, string stage, object detail>.version`；`NationalSpire.Diagnostics.Error(string, System.Exception)`；`NationalSpire.Diagnostics.Json`；`NationalSpire.Diagnostics.LogWork.Queue`；`NationalSpire.Diagnostics.LogWork.Record`；`NationalSpire.Diagnostics.LogWork.Serialize`；`NationalSpire.Diagnostics.ModVersion`；`NationalSpire.Diagnostics.Redact(string)`；`NationalSpire.Diagnostics.WriteLog(string, string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
 - `NationalSpire.Diagnostics.Error(string, System.Exception)`；输入表达式：`Error("event.diagnostics", error)`；返回值紧邻使用处：`ExpressionStatementSyntax: Error("event.diagnostics", error);`
+- `NationalSpire.Diagnostics.LogMeasure.LogMeasure(NationalSpire.Diagnostics.LogWork, string)`；输入表达式：`new LogMeasure(LogWork.Queue, "event." + stage)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = new LogMeasure(LogWork.Queue, "event." + stage)`
 - `NationalSpire.Diagnostics.LogMeasure.LogMeasure(NationalSpire.Diagnostics.LogWork, string)`；输入表达式：`new LogMeasure(LogWork.Record, "event." + stage)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = new LogMeasure(LogWork.Record, "event." + stage)`
 - `NationalSpire.Diagnostics.LogMeasure.LogMeasure(NationalSpire.Diagnostics.LogWork, string)`；输入表达式：`new LogMeasure(LogWork.Serialize, "event." + stage)`；返回值紧邻使用处：`UsingStatementSyntax: using (new LogMeasure(LogWork.Serialize, "event." + stage))                 body = JsonSerializer.Serialize(new { utc = DateTimeOffset.UtcNow, version = ModVersion, context, attempt, stage, detail }, Json);`
-- `NationalSpire.Diagnostics.LogMeasure.LogMeasure(NationalSpire.Diagnostics.LogWork, string)`；输入表达式：`new LogMeasure(LogWork.Write, "event." + stage)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = new LogMeasure(LogWork.Write, "event." + stage)`
 - `NationalSpire.Diagnostics.Redact(string)`；输入表达式：`Redact(body)`；返回值紧邻使用处：`AssignmentExpressionSyntax: body = Redact(body)`
 - `NationalSpire.Diagnostics.WriteLog(string, string)`；输入表达式：`WriteLog("random-events.jsonl", body)`；返回值紧邻使用处：`ExpressionStatementSyntax: WriteLog("random-events.jsonl", body);`
 - `System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, System.Text.Json.JsonSerializerOptions?)`；输入表达式：`JsonSerializer.Serialize(new { utc = DateTimeOffset.UtcNow, version = ModVersion, context, attempt, stage, detail }, Json)`；返回值紧邻使用处：`AssignmentExpressionSyntax: body = JsonSerializer.Serialize(new { utc = DateTimeOffset.UtcNow, version = ModVersion, context, attempt, stage, detail }, Json)`
@@ -90,7 +90,7 @@ private static readonly Queue<string> EventCheckOrder = [];
 
 来源：源码第 55 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`NationalSpire.Diagnostics.CapturePeerLogs(string, string, string?)`](Diagnostics.cs.md#symbol-8481032d98dd)；[`NationalSpire.Diagnostics.Export(NationalSpire.CareerData, string, string, string, object?, System.Collections.Generic.IReadOnlyDictionary<string, string>?)`](Diagnostics.cs.md#symbol-a22f068c4d41)
+**调用者：** [`NationalSpire.Diagnostics.CapturePeerLogs(string, string, string?)`](Diagnostics.cs.md#symbol-8481032d98dd)；[`NationalSpire.Diagnostics.WriteArchive(System.IO.Stream, NationalSpire.CareerData, string, string, object?, System.Collections.Generic.IReadOnlyDictionary<string, string>?)`](Diagnostics.cs.md#symbol-fc1cd88d68e4)
 
 **调用：** [`NationalSpire.Diagnostics.Error(string, System.Exception)`](Diagnostics.cs.md#symbol-cb39203375a5)；[`NationalSpire.Diagnostics.LegacyLogs(string, string)`](LogStorage.cs.md#symbol-365cff1c19cd)；[`NationalSpire.Diagnostics.ReadLogs(string)`](LogStorage.cs.md#symbol-a180c6c02b7d)；`string.Join<T>(char, System.Collections.Generic.IEnumerable<T>)`；`string.TrimEnd(char)`；`System.Collections.Generic.IEnumerable<TSource>.Concat<TSource>(System.Collections.Generic.IEnumerable<TSource>)`；`System.Collections.Generic.IEnumerable<TSource>.Select<TSource, TResult>(System.Func<TSource, TResult>)`
 

@@ -2,11 +2,11 @@
 
 [返回文件依赖索引](../SOURCE_MAP.md)
 
-源码 SHA-256：`D5ADA2FD92C09A220789557BAC4E9946F6AFD2A1BB57C958A20B4DA46E7FEA4B`。来源：[源码](../../LeagueSolverLink.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`43A4393CA5DE7B67C805EED0A5CD12F8BE88C3A30DB3004812CCEF44B7286043`。来源：[源码](../../LeagueSolverLink.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
-类型：`NationalSpire.LeagueSolverLink`、`NationalSpire.LeagueSolverLink.EngineContext`。
+类型：`NationalSpire.LeagueSolverLink`。
 
 字段、事件及初始值（源码原样）：
 
@@ -14,7 +14,6 @@
 internal const string Unavailable="当前游戏版本不支持镜面对决";
 internal static readonly bool Supported=typeof(Player).Assembly.GetType("MegaCrit.Sts2.Core.Entities.FoolArrows.ArrowSlot")!=null
         && typeof(MegaCrit.Sts2.Core.Runs.RunState).GetProperty("RunModels")!=null;
-private readonly Assembly host=typeof(LeagueSolverLink).Assembly;
 private readonly Func<decimal[],int[],bool[],int[],Task<CardModel?>>? _choose;
 private readonly IDisposable? _session;
 private readonly Func<int>? _aim;
@@ -26,10 +25,8 @@ private readonly Func<bool>? _endTurn;
 private readonly Func<(CardModel,int,int[])[]>? _rest;
 private bool _failed;
 private static readonly Lazy<Task<Type?>> Ready=new(()=>Task.Run(()=>{
-        try{using var stream=typeof(LeagueSolverLink).Assembly.GetManifestResourceStream("NationalSpire.LeagueSolver.dll")!;
-            var context=new EngineContext();
-            using var binding=context.EnterContextualReflection();
-            var type=context.LoadFromStream(stream).GetType("NationalSpire.Solver.LeagueForecast",true)!;
+        try{
+            var type=typeof(NationalSpire.Solver.LeagueForecast);
             type.GetMethod("Prepare")!.Invoke(null,null);
             _actual=type.GetMethod("SelectActual")!.CreateDelegate<Func<CardModel[],int,string,int,int,int,int[]>>();
             _reportRuns=type.GetMethod("ReportRuns")!.CreateDelegate<Func<int[],(int,int,int)[]>>();
@@ -38,44 +35,11 @@ private static readonly Lazy<Task<Type?>> Ready=new(()=>Task.Run(()=>{
     }));
 ```
 
-<a id="symbol-14d09d14a26e"></a>
-
-## `NationalSpire.LeagueSolverLink.EngineContext.Load(System.Reflection.AssemblyName) — protected override Assembly? Load(AssemblyName name)`
-
-来源：源码第 19 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
-
-**调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
-
-**调用：** `string.StartsWith(string, System.StringComparison)`；`System.AppDomain.GetAssemblies()`；`System.Collections.Generic.IEnumerable<TSource>.Concat<TSource>(System.Collections.Generic.IEnumerable<TSource>)`；`System.Collections.Generic.IEnumerable<TSource>.FirstOrDefault<TSource>(System.Func<TSource, bool>)`；`System.IO.Compression.ZipArchive.GetEntry(string)`；`System.IO.Compression.ZipArchive.ZipArchive(System.IO.Stream)`；`System.IO.Compression.ZipArchiveEntry.Open()`；`System.IO.MemoryStream.MemoryStream()`；`System.IO.Stream.CopyTo(System.IO.Stream)`；`System.Reflection.Assembly.GetManifestResourceStream(string)`；`System.Reflection.Assembly.GetName()`；`System.Reflection.AssemblyName.ReferenceMatchesDefinition(System.Reflection.AssemblyName?, System.Reflection.AssemblyName?)`；`System.Runtime.Loader.AssemblyLoadContext.GetLoadContext(System.Reflection.Assembly)`；`System.Runtime.Loader.AssemblyLoadContext.LoadFromStream(System.IO.Stream)`
-
-**字段、属性、事件及方法组引用：** `NationalSpire.LeagueSolverLink.EngineContext.host`
-
-**调用输入与返回值使用（源码表达式，不推测运行条件）：**
-
-- `string.StartsWith(string, System.StringComparison)`；输入表达式：`name.Name!.StartsWith("STS2-RitsuLib",StringComparison.Ordinal)`；返回值紧邻使用处：`BinaryExpressionSyntax: name.Name=="CombatSolver" || name.Name!.StartsWith("STS2-RitsuLib",StringComparison.Ordinal)`
-- `System.AppDomain.GetAssemblies()`；输入表达式：`AppDomain.CurrentDomain.GetAssemblies()`；返回值紧邻使用处：`ArgumentSyntax: AppDomain.CurrentDomain.GetAssemblies()`
-- `System.Collections.Generic.IEnumerable<TSource>.Concat<TSource>(System.Collections.Generic.IEnumerable<TSource>)`；输入表达式：`GetLoadContext(host)!.Assemblies.Concat(AppDomain.CurrentDomain.GetAssemblies())`；返回值紧邻使用处：`MemberAccessExpressionSyntax: GetLoadContext(host)!.Assemblies.Concat(AppDomain.CurrentDomain.GetAssemblies()).FirstOrDefault`
-- `System.Collections.Generic.IEnumerable<TSource>.FirstOrDefault<TSource>(System.Func<TSource, bool>)`；输入表达式：`GetLoadContext(host)!.Assemblies.Concat(AppDomain.CurrentDomain.GetAssemblies()).FirstOrDefault(a=>AssemblyName.ReferenceMatchesDefinition(a.GetName(),name))`；返回值紧邻使用处：`ReturnStatementSyntax: return GetLoadContext(host)!.Assemblies.Concat(AppDomain.CurrentDomain.GetAssemblies()).FirstOrDefault(a=>AssemblyName.ReferenceMatchesDefinition(a.GetName(),name));`
-- `System.IO.Compression.ZipArchive.GetEntry(string)`；输入表达式：`pack.GetEntry(name.Name+".dll")`；返回值紧邻使用处：`PostfixUnaryExpressionSyntax: pack.GetEntry(name.Name+".dll")!`
-- `System.IO.Compression.ZipArchive.ZipArchive(System.IO.Stream)`；输入表达式：`new ZipArchive(host.GetManifestResourceStream("NationalSpire.LeagueEngine.zip")!)`；返回值紧邻使用处：`EqualsValueClauseSyntax: =new ZipArchive(host.GetManifestResourceStream("NationalSpire.LeagueEngine.zip")!)`
-- `System.IO.Compression.ZipArchiveEntry.Open()`；输入表达式：`pack.GetEntry(name.Name+".dll")!.Open()`；返回值紧邻使用处：`EqualsValueClauseSyntax: =pack.GetEntry(name.Name+".dll")!.Open()`
-- `System.IO.MemoryStream.MemoryStream()`；输入表达式：`new MemoryStream()`；返回值紧邻使用处：`EqualsValueClauseSyntax: =new MemoryStream()`
-- `System.IO.Stream.CopyTo(System.IO.Stream)`；输入表达式：`input.CopyTo(bytes)`；返回值紧邻使用处：`ExpressionStatementSyntax: input.CopyTo(bytes);`
-- `System.Reflection.Assembly.GetManifestResourceStream(string)`；输入表达式：`host.GetManifestResourceStream("NationalSpire.LeagueEngine.zip")`；返回值紧邻使用处：`PostfixUnaryExpressionSyntax: host.GetManifestResourceStream("NationalSpire.LeagueEngine.zip")!`
-- `System.Reflection.Assembly.GetName()`；输入表达式：`a.GetName()`；返回值紧邻使用处：`ArgumentSyntax: a.GetName()`
-- `System.Reflection.AssemblyName.ReferenceMatchesDefinition(System.Reflection.AssemblyName?, System.Reflection.AssemblyName?)`；输入表达式：`AssemblyName.ReferenceMatchesDefinition(a.GetName(),name)`；返回值紧邻使用处：`SimpleLambdaExpressionSyntax: a=>AssemblyName.ReferenceMatchesDefinition(a.GetName(),name)`
-- `System.Runtime.Loader.AssemblyLoadContext.GetLoadContext(System.Reflection.Assembly)`；输入表达式：`GetLoadContext(host)`；返回值紧邻使用处：`PostfixUnaryExpressionSyntax: GetLoadContext(host)!`
-- `System.Runtime.Loader.AssemblyLoadContext.LoadFromStream(System.IO.Stream)`；输入表达式：`LoadFromStream(bytes)`；返回值紧邻使用处：`ReturnStatementSyntax: return LoadFromStream(bytes);`
-
-**赋值（含属性/字段和局部值）：**
-
-- `bytes.Position` = `0`
-
 <a id="symbol-068f8650e5ad"></a>
 
 ## `NationalSpire.LeagueSolverLink.Choices — internal int[] Choices`
 
-来源：源码第 32 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 18 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
@@ -94,7 +58,7 @@ private static readonly Lazy<Task<Type?>> Ready=new(()=>Task.Run(()=>{
 
 ## `NationalSpire.LeagueSolverLink.ReportRuns(int[]) — internal static (int Start,int Period,int Count)[] ReportRuns(int[] actions)`
 
-来源：源码第 35 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 21 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.DuelRecorder.Sequence(System.Collections.Generic.List<NationalSpire.DuelRecorder.Play>)`](DuelRecorder.cs.md#symbol-6720ee798acf)
 
@@ -115,7 +79,7 @@ private static readonly Lazy<Task<Type?>> Ready=new(()=>Task.Run(()=>{
 
 ## `NationalSpire.LeagueSolverLink.Menu(System.Collections.Generic.IEnumerable<MegaCrit.Sts2.Core.Models.CardModel>) — internal static int Menu(IEnumerable<CardModel> cards)`
 
-来源：源码第 38 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 24 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.LeagueDuel.SelectActual(System.Collections.Generic.IEnumerable<MegaCrit.Sts2.Core.Models.CardModel>, MegaCrit.Sts2.Core.Entities.Cards.PileType, int, int, string)`](LeagueCardChoices.cs.md#symbol-251ed5837391)
 
@@ -134,7 +98,7 @@ private static readonly Lazy<Task<Type?>> Ready=new(()=>Task.Run(()=>{
 
 ## `NationalSpire.LeagueSolverLink.SelectActual(MegaCrit.Sts2.Core.Models.CardModel[], int, string, int, int, int) — internal static int[] SelectActual(CardModel[] cards,int pile,string purpose,int effect,int min,int max)`
 
-来源：源码第 39 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 25 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.LeagueDuel.SelectActual(System.Collections.Generic.IEnumerable<MegaCrit.Sts2.Core.Models.CardModel>, MegaCrit.Sts2.Core.Entities.Cards.PileType, int, int, string)`](LeagueCardChoices.cs.md#symbol-251ed5837391)
 
@@ -158,7 +122,7 @@ private static readonly Lazy<Task<Type?>> Ready=new(()=>Task.Run(()=>{
 
 ## `NationalSpire.LeagueSolverLink.EndTurn — internal bool EndTurn`
 
-来源：源码第 47 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 33 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
@@ -177,7 +141,7 @@ private static readonly Lazy<Task<Type?>> Ready=new(()=>Task.Run(()=>{
 
 ## `NationalSpire.LeagueSolverLink.Aim — internal int Aim`
 
-来源：源码第 49 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 35 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
@@ -196,7 +160,7 @@ private static readonly Lazy<Task<Type?>> Ready=new(()=>Task.Run(()=>{
 
 ## `NationalSpire.LeagueSolverLink.Rest() — internal (CardModel,int,int[])[] Rest()`
 
-来源：源码第 50 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 36 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.LeagueDuel.PlayTurn()`](LeagueDuel.cs.md#symbol-e8cbe8f2353a)
 
@@ -215,7 +179,7 @@ private static readonly Lazy<Task<Type?>> Ready=new(()=>Task.Run(()=>{
 
 ## `NationalSpire.LeagueSolverLink.LeagueSolverLink() — private LeagueSolverLink()`
 
-来源：源码第 52 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 38 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.LeagueSolverLink.Open(MegaCrit.Sts2.Core.Entities.Players.Player, int, string[], int)`](LeagueSolverLink.cs.md#symbol-09cdebc60677)
 
@@ -233,7 +197,7 @@ private static readonly Lazy<Task<Type?>> Ready=new(()=>Task.Run(()=>{
 
 ## `NationalSpire.LeagueSolverLink.LeagueSolverLink(object) — private LeagueSolverLink(object session)`
 
-来源：源码第 53 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 39 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.LeagueSolverLink.Open(MegaCrit.Sts2.Core.Entities.Players.Player, int, string[], int)`](LeagueSolverLink.cs.md#symbol-09cdebc60677)
 
@@ -269,7 +233,7 @@ private static readonly Lazy<Task<Type?>> Ready=new(()=>Task.Run(()=>{
 
 ## `NationalSpire.LeagueSolverLink.Prepare() — public static void Prepare()`
 
-来源：源码第 65 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 49 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.CareerScreen.LeagueMatch(NationalSpire.CareerData, NationalSpire.CareerMatch?)`](LeagueArenaScreen.cs.md#symbol-601c9785c32a)；[`NationalSpire.LeagueNativeMatch.StartTeam(NationalSpire.Coop.CoopCoordinator, MegaCrit.Sts2.Core.Multiplayer.Game.Lobby.StartRunLobby, System.Collections.Generic.IReadOnlyList<MegaCrit.Sts2.Core.Models.ActModel>)`](LeagueTeamMatch.cs.md#symbol-81e11d18adc7)
 
@@ -288,7 +252,7 @@ private static readonly Lazy<Task<Type?>> Ready=new(()=>Task.Run(()=>{
 
 ## `NationalSpire.LeagueSolverLink.PrepareChoices() — internal static Task PrepareChoices()`
 
-来源：源码第 66 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 50 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.LeagueDuel.PlayTurn()`](LeagueDuel.cs.md#symbol-e8cbe8f2353a)
 
@@ -306,7 +270,7 @@ private static readonly Lazy<Task<Type?>> Ready=new(()=>Task.Run(()=>{
 
 ## `NationalSpire.LeagueSolverLink.Open(MegaCrit.Sts2.Core.Entities.Players.Player, int, string[], int) — public static async Task<LeagueSolverLink> Open(Player rival,int tier,string[] setup,int preference)`
 
-来源：源码第 67 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 51 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.LeagueDuel.PlayTurn()`](LeagueDuel.cs.md#symbol-e8cbe8f2353a)
 
@@ -330,7 +294,7 @@ private static readonly Lazy<Task<Type?>> Ready=new(()=>Task.Run(()=>{
 
 ## `NationalSpire.LeagueSolverLink.Choose(decimal[], int[], bool[], int[]) — public async Task<CardModel?> Choose(decimal[] amounts,int[] properties,bool[] capped,int[] dealers)`
 
-来源：源码第 72 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 56 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.LeagueDuel.PlayTurn()`](LeagueDuel.cs.md#symbol-e8cbe8f2353a)
 
@@ -352,7 +316,7 @@ private static readonly Lazy<Task<Type?>> Ready=new(()=>Task.Run(()=>{
 
 ## `NationalSpire.LeagueSolverLink.Dispose() — public void Dispose()`
 
-来源：源码第 76 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 60 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 

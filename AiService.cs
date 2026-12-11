@@ -124,8 +124,8 @@ public static partial class AiService
         {
             if (profile == AiRouting.Default) _sessionKey = value; else ProfileKeys[profile] = value;
             Diagnostics.Record("ai.credential.save-failed", new { deleting, available = HasKey, error = e.GetType().Name });
-            return deleting ? "本次启动已清除密钥；删除本机文件失败：" + e.GetType().Name
-                : "密钥暂存于本次启动；加密保存失败：" + e.GetType().Name;
+            return deleting ? "本次启动已清除密钥；清除本机记录失败：" + e.GetType().Name
+                : "密钥暂存于本次启动；本机保存失败：" + e.GetType().Name;
         }
     }
     public static bool HasKey => !string.IsNullOrWhiteSpace(CurrentKey);

@@ -41,7 +41,7 @@ internal partial class MarketTerminal : VBoxContainer
     private static readonly Lazy<ConfigFile> Preferences = new(() =>
     {
         var file = new ConfigFile();
-        file.Load(PreferencesPath);
+        PlayerPreferences.Load(file, PreferencesPath);
         return file;
     });
     private Label Label(string text, int size = 16, Color? color = null)
@@ -392,7 +392,7 @@ internal partial class MarketTerminal : VBoxContainer
     {
         if (_selected.Length == 0) return;
         if (!_watch.Add(_selected)) _watch.Remove(_selected);
-        Preferences.Value.SetValue(_identity, "watch", _watch.Order().ToArray()); Preferences.Value.Save(PreferencesPath); RefreshList();
+        Preferences.Value.SetValue(_identity, "watch", _watch.Order().ToArray()); PlayerPreferences.Save(Preferences.Value, PreferencesPath); RefreshList();
     }
     private void Submit(MarketOrder order) => _submit?.Invoke(order);
     internal void SetOrderMargin(decimal margin)

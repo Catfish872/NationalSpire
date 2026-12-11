@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../SOURCE_MAP.md)
 
-源码 SHA-256：`BE6870719D9DD6DA74E50B625F85B920318EBF0A9139881835A662EBC8ED5E1F`。来源：[源码](../../PortraitStyleReferences.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`FD4919EF6B663DE718B3BE9A1077FE8EE506E786CDBD4ABABC2E2CEE813A1597`。来源：[源码](../../PortraitStyleReferences.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -40,16 +40,16 @@
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
-**调用：** `Godot.OS.GetExecutablePath()`；`Godot.ProjectSettings.GlobalizePath(string)`；`System.Collections.Generic.IEnumerable<TSource>.FirstOrDefault<TSource>(System.Func<TSource, bool>)`；`System.IO.File.Exists(string?)`；`System.IO.Path.Combine(params string[])`；`System.IO.Path.Combine(string, string, string, string)`；`System.IO.Path.Combine(string, string)`；`System.IO.Path.GetDirectoryName(string?)`
+**调用：** [`NationalSpire.ScopedDataFiles.Exists(string)`](ScopedDataFiles.cs.md#symbol-5c206c49f7e2)；`Godot.OS.GetExecutablePath()`；`Godot.ProjectSettings.GlobalizePath(string)`；`System.Collections.Generic.IEnumerable<TSource>.FirstOrDefault<TSource>(System.Func<TSource, bool>)`；`System.IO.Path.Combine(params string[])`；`System.IO.Path.Combine(string, string, string, string)`；`System.IO.Path.Combine(string, string)`；`System.IO.Path.GetDirectoryName(string?)`
 
-**字段、属性、事件及方法组引用：** 无已绑定项目引用。
+**字段、属性、事件及方法组引用：** `NationalSpire.ScopedDataFiles.Exists(string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
 - `Godot.OS.GetExecutablePath()`；输入表达式：`OS.GetExecutablePath()`；返回值紧邻使用处：`ArgumentSyntax: OS.GetExecutablePath()`
 - `Godot.ProjectSettings.GlobalizePath(string)`；输入表达式：`ProjectSettings.GlobalizePath("res://")`；返回值紧邻使用处：`EqualsValueClauseSyntax: = ProjectSettings.GlobalizePath("res://")`
-- `System.Collections.Generic.IEnumerable<TSource>.FirstOrDefault<TSource>(System.Func<TSource, bool>)`；输入表达式：`candidates.FirstOrDefault(p => File.Exists(Path.Combine(p, "library.json")))`；返回值紧邻使用处：`BinaryExpressionSyntax: candidates.FirstOrDefault(p => File.Exists(Path.Combine(p, "library.json"))) ?? candidates[1]`
-- `System.IO.File.Exists(string?)`；输入表达式：`File.Exists(Path.Combine(p, "library.json"))`；返回值紧邻使用处：`SimpleLambdaExpressionSyntax: p => File.Exists(Path.Combine(p, "library.json"))`
+- `NationalSpire.ScopedDataFiles.Exists(string)`；输入表达式：`ScopedDataFiles.Exists(Path.Combine(p, "library.json"))`；返回值紧邻使用处：`SimpleLambdaExpressionSyntax: p => ScopedDataFiles.Exists(Path.Combine(p, "library.json"))`
+- `System.Collections.Generic.IEnumerable<TSource>.FirstOrDefault<TSource>(System.Func<TSource, bool>)`；输入表达式：`candidates.FirstOrDefault(p => ScopedDataFiles.Exists(Path.Combine(p, "library.json")))`；返回值紧邻使用处：`BinaryExpressionSyntax: candidates.FirstOrDefault(p => ScopedDataFiles.Exists(Path.Combine(p, "library.json"))) ?? candidates[1]`
 - `System.IO.Path.Combine(params string[])`；输入表达式：`Path.Combine(project, ".godot", "mono", "temp", "bin", "Debug", "portrait-style-library")`；返回值紧邻使用处：`ExpressionElementSyntax: Path.Combine(project, ".godot", "mono", "temp", "bin", "Debug", "portrait-style-library")`
 - `System.IO.Path.Combine(params string[])`；输入表达式：`Path.Combine(project, ".godot", "mono", "temp", "bin", "Release", "portrait-style-library")`；返回值紧邻使用处：`ExpressionElementSyntax: Path.Combine(project, ".godot", "mono", "temp", "bin", "Release", "portrait-style-library")`
 - `System.IO.Path.Combine(string, string, string, string)`；输入表达式：`Path.Combine(executable, "mods", "NationalSpire", "portrait-style-library")`；返回值紧邻使用处：`ExpressionElementSyntax: Path.Combine(executable, "mods", "NationalSpire", "portrait-style-library")`
@@ -111,9 +111,9 @@
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
-**调用：** [`NationalSpire.PortraitDesigns.SafeId(string)`](PortraitDesign.cs.md#symbol-7497548faaf1)；[`NationalSpire.PortraitStyleReferences.Bytes(NationalSpire.PortraitStyleImage, string?)`](PortraitStyleReferences.cs.md#symbol-79f6d9abc7df)；[`NationalSpire.PortraitStyleReferences.NormalizePrimary(NationalSpire.PortraitStyleGroup)`](PortraitStyleReferences.cs.md#symbol-d49e42385613)；[`NationalSpire.PortraitStyleReferences.ReadBytes(NationalSpire.PortraitStyleImage, string)`](PortraitStyleReferences.cs.md#symbol-305cedf5de7f)；[`NationalSpire.PortraitStyleReferences.Store(NationalSpire.PortraitStyleImage, byte[])`](PortraitStyleReferences.cs.md#symbol-0a6c9f2034e7)；`System.Collections.Generic.IEnumerable<TSource>.Any<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IEnumerable<TSource>.Count<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.Distinct<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.FirstOrDefault<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.Select<TSource, TResult>(System.Func<TSource, TResult>)`；`System.IO.File.Exists(string?)`；`System.IO.File.ReadAllText(string)`；`System.IO.InvalidDataException.InvalidDataException(string?)`；`System.IO.Path.Combine(string, string)`；`System.Text.Json.JsonSerializer.Deserialize<TValue>(string, System.Text.Json.JsonSerializerOptions?)`
+**调用：** [`NationalSpire.PortraitDesigns.SafeId(string)`](PortraitDesign.cs.md#symbol-7497548faaf1)；[`NationalSpire.PortraitStyleReferences.Bytes(NationalSpire.PortraitStyleImage, string?)`](PortraitStyleReferences.cs.md#symbol-79f6d9abc7df)；[`NationalSpire.PortraitStyleReferences.NormalizePrimary(NationalSpire.PortraitStyleGroup)`](PortraitStyleReferences.cs.md#symbol-d49e42385613)；[`NationalSpire.PortraitStyleReferences.ReadBytes(NationalSpire.PortraitStyleImage, string)`](PortraitStyleReferences.cs.md#symbol-305cedf5de7f)；[`NationalSpire.PortraitStyleReferences.Store(NationalSpire.PortraitStyleImage, byte[])`](PortraitStyleReferences.cs.md#symbol-0a6c9f2034e7)；[`NationalSpire.ScopedDataFiles.Exists(string)`](ScopedDataFiles.cs.md#symbol-5c206c49f7e2)；[`NationalSpire.ScopedDataFiles.ReadAllText(string)`](ScopedDataFiles.cs.md#symbol-bad4b84d58bc)；`System.Collections.Generic.IEnumerable<TSource>.Any<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IEnumerable<TSource>.Count<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.Distinct<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.FirstOrDefault<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.Select<TSource, TResult>(System.Func<TSource, TResult>)`；`System.IO.InvalidDataException.InvalidDataException(string?)`；`System.IO.Path.Combine(string, string)`；`System.Text.Json.JsonSerializer.Deserialize<TValue>(string, System.Text.Json.JsonSerializerOptions?)`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.PortraitDesign.SelectedStyleGroup`；`NationalSpire.PortraitDesign.StyleGroups`；`NationalSpire.PortraitDesign.StyleLibraryInitialized`；`NationalSpire.PortraitDesigns.Json`；`NationalSpire.PortraitDesigns.SafeId(string)`；`NationalSpire.PortraitStyleGroup.Id`；`NationalSpire.PortraitStyleGroup.Images`；`NationalSpire.PortraitStyleImage.Id`；`NationalSpire.PortraitStyleReferences.Bytes(NationalSpire.PortraitStyleImage, string?)`；`NationalSpire.PortraitStyleReferences.CacheDirectory`；`NationalSpire.PortraitStyleReferences.LibraryDirectory`；`NationalSpire.PortraitStyleReferences.NormalizePrimary(NationalSpire.PortraitStyleGroup)`；`NationalSpire.PortraitStyleReferences.ReadBytes(NationalSpire.PortraitStyleImage, string)`；`NationalSpire.PortraitStyleReferences.Store(NationalSpire.PortraitStyleImage, byte[])`
+**字段、属性、事件及方法组引用：** `NationalSpire.PortraitDesign.SelectedStyleGroup`；`NationalSpire.PortraitDesign.StyleGroups`；`NationalSpire.PortraitDesign.StyleLibraryInitialized`；`NationalSpire.PortraitDesigns.Json`；`NationalSpire.PortraitDesigns.SafeId(string)`；`NationalSpire.PortraitStyleGroup.Id`；`NationalSpire.PortraitStyleGroup.Images`；`NationalSpire.PortraitStyleImage.Id`；`NationalSpire.PortraitStyleReferences.Bytes(NationalSpire.PortraitStyleImage, string?)`；`NationalSpire.PortraitStyleReferences.CacheDirectory`；`NationalSpire.PortraitStyleReferences.LibraryDirectory`；`NationalSpire.PortraitStyleReferences.NormalizePrimary(NationalSpire.PortraitStyleGroup)`；`NationalSpire.PortraitStyleReferences.ReadBytes(NationalSpire.PortraitStyleImage, string)`；`NationalSpire.PortraitStyleReferences.Store(NationalSpire.PortraitStyleImage, byte[])`；`NationalSpire.ScopedDataFiles.Exists(string)`；`NationalSpire.ScopedDataFiles.ReadAllText(string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
@@ -122,6 +122,8 @@
 - `NationalSpire.PortraitStyleReferences.NormalizePrimary(NationalSpire.PortraitStyleGroup)`；输入表达式：`NormalizePrimary(group)`；返回值紧邻使用处：`ExpressionStatementSyntax: NormalizePrimary(group);`
 - `NationalSpire.PortraitStyleReferences.ReadBytes(NationalSpire.PortraitStyleImage, string)`；输入表达式：`ReadBytes(item, CacheDirectory)`；返回值紧邻使用处：`AssignmentExpressionSyntax: _ = ReadBytes(item, CacheDirectory)`
 - `NationalSpire.PortraitStyleReferences.Store(NationalSpire.PortraitStyleImage, byte[])`；输入表达式：`Store(item, Bytes(item, Path.Combine(source, "images")))`；返回值紧邻使用处：`ExpressionStatementSyntax: Store(item, Bytes(item, Path.Combine(source, "images")));`
+- `NationalSpire.ScopedDataFiles.Exists(string)`；输入表达式：`ScopedDataFiles.Exists(path)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !ScopedDataFiles.Exists(path)`
+- `NationalSpire.ScopedDataFiles.ReadAllText(string)`；输入表达式：`ScopedDataFiles.ReadAllText(path)`；返回值紧邻使用处：`ArgumentSyntax: ScopedDataFiles.ReadAllText(path)`
 - `System.Collections.Generic.IEnumerable<TSource>.Any<TSource>(System.Func<TSource, bool>)`；输入表达式：`groups.Any(g => !PortraitDesigns.SafeId(g.Id))`；返回值紧邻使用处：`BinaryExpressionSyntax: groups.Any(g => !PortraitDesigns.SafeId(g.Id)) || groups.Select(g => g.Id).Distinct().Count() != groups.Count`
 - `System.Collections.Generic.IEnumerable<TSource>.Count<TSource>()`；输入表达式：`group.Images.Select(i => i.Id).Distinct().Count()`；返回值紧邻使用处：`BinaryExpressionSyntax: group.Images.Select(i => i.Id).Distinct().Count() != group.Images.Count`
 - `System.Collections.Generic.IEnumerable<TSource>.Count<TSource>()`；输入表达式：`groups.Select(g => g.Id).Distinct().Count()`；返回值紧邻使用处：`BinaryExpressionSyntax: groups.Select(g => g.Id).Distinct().Count() != groups.Count`
@@ -130,14 +132,12 @@
 - `System.Collections.Generic.IEnumerable<TSource>.FirstOrDefault<TSource>()`；输入表达式：`groups.FirstOrDefault()`；返回值紧邻使用处：`ConditionalAccessExpressionSyntax: groups.FirstOrDefault()?.Id`
 - `System.Collections.Generic.IEnumerable<TSource>.Select<TSource, TResult>(System.Func<TSource, TResult>)`；输入表达式：`group.Images.Select(i => i.Id)`；返回值紧邻使用处：`MemberAccessExpressionSyntax: group.Images.Select(i => i.Id).Distinct`
 - `System.Collections.Generic.IEnumerable<TSource>.Select<TSource, TResult>(System.Func<TSource, TResult>)`；输入表达式：`groups.Select(g => g.Id)`；返回值紧邻使用处：`MemberAccessExpressionSyntax: groups.Select(g => g.Id).Distinct`
-- `System.IO.File.Exists(string?)`；输入表达式：`File.Exists(path)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !File.Exists(path)`
-- `System.IO.File.ReadAllText(string)`；输入表达式：`File.ReadAllText(path)`；返回值紧邻使用处：`ArgumentSyntax: File.ReadAllText(path)`
 - `System.IO.InvalidDataException.InvalidDataException(string?)`；输入表达式：`new InvalidDataException("参考组中存在重复图片。")`；返回值紧邻使用处：`ThrowStatementSyntax: throw new InvalidDataException("参考组中存在重复图片。");`
 - `System.IO.InvalidDataException.InvalidDataException(string?)`；输入表达式：`new InvalidDataException("画风参考库编号无效。")`；返回值紧邻使用处：`ThrowStatementSyntax: throw new InvalidDataException("画风参考库编号无效。");`
 - `System.IO.InvalidDataException.InvalidDataException(string?)`；输入表达式：`new InvalidDataException("画风参考库为空。")`；返回值紧邻使用处：`ThrowExpressionSyntax: throw new InvalidDataException("画风参考库为空。")`
 - `System.IO.Path.Combine(string, string)`；输入表达式：`Path.Combine(source, "images")`；返回值紧邻使用处：`ArgumentSyntax: Path.Combine(source, "images")`
 - `System.IO.Path.Combine(string, string)`；输入表达式：`Path.Combine(source, "library.json")`；返回值紧邻使用处：`EqualsValueClauseSyntax: = Path.Combine(source, "library.json")`
-- `System.Text.Json.JsonSerializer.Deserialize<TValue>(string, System.Text.Json.JsonSerializerOptions?)`；输入表达式：`JsonSerializer.Deserialize<List<PortraitStyleGroup>>(File.ReadAllText(path), PortraitDesigns.Json)`；返回值紧邻使用处：`BinaryExpressionSyntax: JsonSerializer.Deserialize<List<PortraitStyleGroup>>(File.ReadAllText(path), PortraitDesigns.Json) ?? throw new InvalidDataException("画风参考库为空。")`
+- `System.Text.Json.JsonSerializer.Deserialize<TValue>(string, System.Text.Json.JsonSerializerOptions?)`；输入表达式：`JsonSerializer.Deserialize<List<PortraitStyleGroup>>(ScopedDataFiles.ReadAllText(path), PortraitDesigns.Json)`；返回值紧邻使用处：`BinaryExpressionSyntax: JsonSerializer.Deserialize<List<PortraitStyleGroup>>(ScopedDataFiles.ReadAllText(path), PortraitDesigns.Json) ?? throw new InvalidDataException("画风参考库为空。")`
 
 **赋值（含属性/字段和局部值）：**
 
@@ -191,25 +191,25 @@
 
 **调用者：** [`NationalSpire.PortraitStyleReferences.EnsureLibrary(NationalSpire.PortraitDesign, string?)`](PortraitStyleReferences.cs.md#symbol-545c98f9afe4)；[`NationalSpire.PortraitStyleReferences.Import(NationalSpire.PortraitStyleGroup, string)`](PortraitStyleReferences.cs.md#symbol-1978611d6c14)
 
-**调用：** [`NationalSpire.PortraitStyleReferences.AssetPath(NationalSpire.PortraitStyleImage, string)`](PortraitStyleReferences.cs.md#symbol-a4ea2e81556b)；`string.Equals(string?, System.StringComparison)`；`System.Convert.ToHexString(byte[])`；`System.Guid.NewGuid()`；`System.Guid.ToString(string?)`；`System.IO.Directory.CreateDirectory(string)`；`System.IO.File.Delete(string)`；`System.IO.File.Exists(string?)`；`System.IO.File.Move(string, string, bool)`；`System.IO.File.ReadAllBytes(string)`；`System.IO.File.WriteAllBytes(string, byte[])`；`System.Security.Cryptography.SHA256.HashData(byte[])`
+**调用：** [`NationalSpire.PortraitStyleReferences.AssetPath(NationalSpire.PortraitStyleImage, string)`](PortraitStyleReferences.cs.md#symbol-a4ea2e81556b)；[`NationalSpire.ScopedDataFiles.Delete(string)`](ScopedDataFiles.cs.md#symbol-cc70ac134c17)；[`NationalSpire.ScopedDataFiles.EnsureFolder(string)`](ScopedDataFiles.cs.md#symbol-1604d5efab03)；[`NationalSpire.ScopedDataFiles.Exists(string)`](ScopedDataFiles.cs.md#symbol-5c206c49f7e2)；[`NationalSpire.ScopedDataFiles.Move(string, string, bool)`](ScopedDataFiles.cs.md#symbol-5f9d8a213e11)；[`NationalSpire.ScopedDataFiles.ReadAllBytes(string)`](ScopedDataFiles.cs.md#symbol-f81b5c502487)；[`NationalSpire.ScopedDataFiles.WriteAllBytes(string, byte[])`](ScopedDataFiles.cs.md#symbol-93aa4c30cbc4)；`string.Equals(string?, System.StringComparison)`；`System.Convert.ToHexString(byte[])`；`System.Guid.NewGuid()`；`System.Guid.ToString(string?)`；`System.Security.Cryptography.SHA256.HashData(byte[])`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.PortraitStyleImage.Id`；`NationalSpire.PortraitStyleReferences.AssetPath(NationalSpire.PortraitStyleImage, string)`；`NationalSpire.PortraitStyleReferences.CacheDirectory`
+**字段、属性、事件及方法组引用：** `NationalSpire.PortraitStyleImage.Id`；`NationalSpire.PortraitStyleReferences.AssetPath(NationalSpire.PortraitStyleImage, string)`；`NationalSpire.PortraitStyleReferences.CacheDirectory`；`NationalSpire.ScopedDataFiles.Delete(string)`；`NationalSpire.ScopedDataFiles.EnsureFolder(string)`；`NationalSpire.ScopedDataFiles.Exists(string)`；`NationalSpire.ScopedDataFiles.Move(string, string, bool)`；`NationalSpire.ScopedDataFiles.ReadAllBytes(string)`；`NationalSpire.ScopedDataFiles.WriteAllBytes(string, byte[])`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
 - `NationalSpire.PortraitStyleReferences.AssetPath(NationalSpire.PortraitStyleImage, string)`；输入表达式：`AssetPath(item, CacheDirectory)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = AssetPath(item, CacheDirectory)`
-- `string.Equals(string?, System.StringComparison)`；输入表达式：`Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).Equals(item.Id, StringComparison.OrdinalIgnoreCase)`；返回值紧邻使用处：`BinaryExpressionSyntax: File.Exists(path) && Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).Equals(item.Id, StringComparison.OrdinalIgnoreCase)`
-- `System.Convert.ToHexString(byte[])`；输入表达式：`Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)))`；返回值紧邻使用处：`MemberAccessExpressionSyntax: Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).Equals`
+- `NationalSpire.ScopedDataFiles.Delete(string)`；输入表达式：`ScopedDataFiles.Delete(temporary)`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.Delete(temporary);`
+- `NationalSpire.ScopedDataFiles.EnsureFolder(string)`；输入表达式：`ScopedDataFiles.EnsureFolder(CacheDirectory)`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.EnsureFolder(CacheDirectory);`
+- `NationalSpire.ScopedDataFiles.Exists(string)`；输入表达式：`ScopedDataFiles.Exists(path)`；返回值紧邻使用处：`BinaryExpressionSyntax: ScopedDataFiles.Exists(path) && Convert.ToHexString(SHA256.HashData(ScopedDataFiles.ReadAllBytes(path))).Equals(item.Id, StringComparison.OrdinalIgnoreCase)`
+- `NationalSpire.ScopedDataFiles.Exists(string)`；输入表达式：`ScopedDataFiles.Exists(temporary)`；返回值紧邻使用处：`IfStatementSyntax: if (ScopedDataFiles.Exists(temporary)) ScopedDataFiles.Delete(temporary);`
+- `NationalSpire.ScopedDataFiles.Move(string, string, bool)`；输入表达式：`ScopedDataFiles.Move(temporary, path, true)`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.Move(temporary, path, true);`
+- `NationalSpire.ScopedDataFiles.ReadAllBytes(string)`；输入表达式：`ScopedDataFiles.ReadAllBytes(path)`；返回值紧邻使用处：`ArgumentSyntax: ScopedDataFiles.ReadAllBytes(path)`
+- `NationalSpire.ScopedDataFiles.WriteAllBytes(string, byte[])`；输入表达式：`ScopedDataFiles.WriteAllBytes(temporary, bytes)`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.WriteAllBytes(temporary, bytes);`
+- `string.Equals(string?, System.StringComparison)`；输入表达式：`Convert.ToHexString(SHA256.HashData(ScopedDataFiles.ReadAllBytes(path))).Equals(item.Id, StringComparison.OrdinalIgnoreCase)`；返回值紧邻使用处：`BinaryExpressionSyntax: ScopedDataFiles.Exists(path) && Convert.ToHexString(SHA256.HashData(ScopedDataFiles.ReadAllBytes(path))).Equals(item.Id, StringComparison.OrdinalIgnoreCase)`
+- `System.Convert.ToHexString(byte[])`；输入表达式：`Convert.ToHexString(SHA256.HashData(ScopedDataFiles.ReadAllBytes(path)))`；返回值紧邻使用处：`MemberAccessExpressionSyntax: Convert.ToHexString(SHA256.HashData(ScopedDataFiles.ReadAllBytes(path))).Equals`
 - `System.Guid.NewGuid()`；输入表达式：`Guid.NewGuid()`；返回值紧邻使用处：`MemberAccessExpressionSyntax: Guid.NewGuid().ToString`
 - `System.Guid.ToString(string?)`；输入表达式：`Guid.NewGuid().ToString("N")`；返回值紧邻使用处：`BinaryExpressionSyntax: path + "." + Guid.NewGuid().ToString("N")`
-- `System.IO.Directory.CreateDirectory(string)`；输入表达式：`Directory.CreateDirectory(CacheDirectory)`；返回值紧邻使用处：`ExpressionStatementSyntax: Directory.CreateDirectory(CacheDirectory);`
-- `System.IO.File.Delete(string)`；输入表达式：`File.Delete(temporary)`；返回值紧邻使用处：`ExpressionStatementSyntax: File.Delete(temporary);`
-- `System.IO.File.Exists(string?)`；输入表达式：`File.Exists(path)`；返回值紧邻使用处：`BinaryExpressionSyntax: File.Exists(path) && Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).Equals(item.Id, StringComparison.OrdinalIgnoreCase)`
-- `System.IO.File.Exists(string?)`；输入表达式：`File.Exists(temporary)`；返回值紧邻使用处：`IfStatementSyntax: if (File.Exists(temporary)) File.Delete(temporary);`
-- `System.IO.File.Move(string, string, bool)`；输入表达式：`File.Move(temporary, path, true)`；返回值紧邻使用处：`ExpressionStatementSyntax: File.Move(temporary, path, true);`
-- `System.IO.File.ReadAllBytes(string)`；输入表达式：`File.ReadAllBytes(path)`；返回值紧邻使用处：`ArgumentSyntax: File.ReadAllBytes(path)`
-- `System.IO.File.WriteAllBytes(string, byte[])`；输入表达式：`File.WriteAllBytes(temporary, bytes)`；返回值紧邻使用处：`ExpressionStatementSyntax: File.WriteAllBytes(temporary, bytes);`
-- `System.Security.Cryptography.SHA256.HashData(byte[])`；输入表达式：`SHA256.HashData(File.ReadAllBytes(path))`；返回值紧邻使用处：`ArgumentSyntax: SHA256.HashData(File.ReadAllBytes(path))`
+- `System.Security.Cryptography.SHA256.HashData(byte[])`；输入表达式：`SHA256.HashData(ScopedDataFiles.ReadAllBytes(path))`；返回值紧邻使用处：`ArgumentSyntax: SHA256.HashData(ScopedDataFiles.ReadAllBytes(path))`
 
 **赋值（含属性/字段和局部值）：**
 
@@ -265,17 +265,17 @@
 
 **调用者：** [`NationalSpire.PortraitStyleReferences.Bytes(NationalSpire.PortraitStyleImage, string?)`](PortraitStyleReferences.cs.md#symbol-79f6d9abc7df)；[`NationalSpire.PortraitStyleReferences.EnsureLibrary(NationalSpire.PortraitDesign, string?)`](PortraitStyleReferences.cs.md#symbol-545c98f9afe4)；[`NationalSpire.PortraitStyleReferences.Thumbnail(NationalSpire.PortraitStyleImage)`](PortraitStyleReferences.cs.md#symbol-4569d1f013cf)
 
-**调用：** [`NationalSpire.PortraitStyleReferences.AssetPath(NationalSpire.PortraitStyleImage, string)`](PortraitStyleReferences.cs.md#symbol-a4ea2e81556b)；`string.Equals(string?, System.StringComparison)`；`System.Convert.ToHexString(byte[])`；`System.IO.File.Exists(string?)`；`System.IO.File.ReadAllBytes(string)`；`System.IO.FileNotFoundException.FileNotFoundException(string?)`；`System.IO.InvalidDataException.InvalidDataException(string?)`；`System.Security.Cryptography.SHA256.HashData(byte[])`
+**调用：** [`NationalSpire.PortraitStyleReferences.AssetPath(NationalSpire.PortraitStyleImage, string)`](PortraitStyleReferences.cs.md#symbol-a4ea2e81556b)；[`NationalSpire.ScopedDataFiles.Exists(string)`](ScopedDataFiles.cs.md#symbol-5c206c49f7e2)；[`NationalSpire.ScopedDataFiles.ReadAllBytes(string)`](ScopedDataFiles.cs.md#symbol-f81b5c502487)；`string.Equals(string?, System.StringComparison)`；`System.Convert.ToHexString(byte[])`；`System.IO.FileNotFoundException.FileNotFoundException(string?)`；`System.IO.InvalidDataException.InvalidDataException(string?)`；`System.Security.Cryptography.SHA256.HashData(byte[])`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.PortraitStyleImage.Id`；`NationalSpire.PortraitStyleImage.Name`；`NationalSpire.PortraitStyleReferences.AssetPath(NationalSpire.PortraitStyleImage, string)`
+**字段、属性、事件及方法组引用：** `NationalSpire.PortraitStyleImage.Id`；`NationalSpire.PortraitStyleImage.Name`；`NationalSpire.PortraitStyleReferences.AssetPath(NationalSpire.PortraitStyleImage, string)`；`NationalSpire.ScopedDataFiles.Exists(string)`；`NationalSpire.ScopedDataFiles.ReadAllBytes(string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
 - `NationalSpire.PortraitStyleReferences.AssetPath(NationalSpire.PortraitStyleImage, string)`；输入表达式：`AssetPath(item, directory)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = AssetPath(item, directory)`
+- `NationalSpire.ScopedDataFiles.Exists(string)`；输入表达式：`ScopedDataFiles.Exists(path)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !ScopedDataFiles.Exists(path)`
+- `NationalSpire.ScopedDataFiles.ReadAllBytes(string)`；输入表达式：`ScopedDataFiles.ReadAllBytes(path)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = ScopedDataFiles.ReadAllBytes(path)`
 - `string.Equals(string?, System.StringComparison)`；输入表达式：`Convert.ToHexString(SHA256.HashData(bytes)).Equals(item.Id, StringComparison.OrdinalIgnoreCase)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !Convert.ToHexString(SHA256.HashData(bytes)).Equals(item.Id, StringComparison.OrdinalIgnoreCase)`
 - `System.Convert.ToHexString(byte[])`；输入表达式：`Convert.ToHexString(SHA256.HashData(bytes))`；返回值紧邻使用处：`MemberAccessExpressionSyntax: Convert.ToHexString(SHA256.HashData(bytes)).Equals`
-- `System.IO.File.Exists(string?)`；输入表达式：`File.Exists(path)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !File.Exists(path)`
-- `System.IO.File.ReadAllBytes(string)`；输入表达式：`File.ReadAllBytes(path)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = File.ReadAllBytes(path)`
 - `System.IO.FileNotFoundException.FileNotFoundException(string?)`；输入表达式：`new FileNotFoundException($"参考图“{item.Name}”缺失，请重新导入。")`；返回值紧邻使用处：`ThrowStatementSyntax: throw new FileNotFoundException($"参考图“{item.Name}”缺失，请重新导入。");`
 - `System.IO.InvalidDataException.InvalidDataException(string?)`；输入表达式：`new InvalidDataException($"参考图“{item.Name}”内容已变化，请重新导入。")`；返回值紧邻使用处：`ThrowStatementSyntax: throw new InvalidDataException($"参考图“{item.Name}”内容已变化，请重新导入。");`
 - `System.Security.Cryptography.SHA256.HashData(byte[])`；输入表达式：`SHA256.HashData(bytes)`；返回值紧邻使用处：`ArgumentSyntax: SHA256.HashData(bytes)`

@@ -8,9 +8,9 @@ public static class NationalFortune
 
     public static (int Win, int Loss) Amount(string kind, int round) => kind switch
     {
-        "worldfinal" => round switch { 1 => (75, -75), 2 => (80, -80), 3 => (90, -90), 4 => (100, -100), 5 => (255, -255), _ => (0, 0) },
-        "continental" => round switch { 1 => (20, -20), 2 => (35, -35), 3 => (45, -45), 4 => (80, -80), _ => (0, 0) },
-        "worldcup" => round switch { 1 => (60, -60), 2 => (90, -90), 3 => (210, -210), _ => (0, 0) },
+        "worldfinal" => round switch { 1 => (83, -83), 2 => (86, -86), 3 => (89, -89), 4 => (94, -94), 5 => (95, -95), _ => (0, 0) },
+        "continental" => round switch { 1 => (30, -30), 2 => (32, -32), 3 => (33, -33), 4 => (36, -36), _ => (0, 0) },
+        "worldcup" => round switch { 1 => (88, -88), 2 => (92, -92), 3 => (94, -94), _ => (0, 0) },
         _ => (0, 0)
     };
 

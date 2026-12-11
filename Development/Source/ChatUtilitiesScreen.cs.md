@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../SOURCE_MAP.md)
 
-源码 SHA-256：`1928AD434A4B03BB7CA38FC57A4E2D1B4D35EE8EDD45D1FA4F72F7A545033DD6`。来源：[源码](../../ChatUtilitiesScreen.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`B9AC31EA88330D07A741470C9DB688248A6DDB5DAAE975484EB174DAF4299AC5`。来源：[源码](../../ChatUtilitiesScreen.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -44,33 +44,32 @@ private PopupMenu? _chatModelPopup;
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
-**调用：** [`NationalSpire.CareerScreen.PrivateButton(string, System.Action, float)`](PrivateMemoryScreen.cs.md#symbol-5378f7528eb3)；[`NationalSpire.CareerScreen.ShowCareerDialog(string, string, System.Func<bool>, string, System.Action<Godot.VBoxContainer>?, bool, bool, string, bool, Godot.StyleBoxFlat?, System.Action<Godot.HBoxContainer, Godot.Button, Godot.Button>?)`](CareerDialog.cs.md#symbol-df0355cc8433)；[`NationalSpire.ChatTranscript.Group(NationalSpire.CareerData, NationalSpire.GroupChat)`](ChatTranscript.cs.md#symbol-f3a90964e01d)；[`NationalSpire.ChatTranscript.Private(NationalSpire.CareerData, NationalSpire.PrivateConversation)`](ChatTranscript.cs.md#symbol-03037cb1cba8)；[`NationalSpire.ChatTranscript.Write(NationalSpire.CareerData, NationalSpire.ChatTranscript.Document, string)`](ChatTranscript.cs.md#symbol-a117ad117085)；[`NationalSpire.PrivateMessages.Conversation(NationalSpire.CareerData, string)`](PrivateMessages.cs.md#symbol-3712b7336055)；`Godot.Node.AddChild(Godot.Node, bool, Godot.Node.InternalMode)`；`Godot.OS.ShellShowInFileManager(string, bool)`；`Godot.ProjectSettings.GlobalizePath(string)`；`string.IsNullOrWhiteSpace(string?)`
+**调用：** [`NationalSpire.CareerScreen.PrivateButton(string, System.Action, float)`](PrivateMemoryScreen.cs.md#symbol-5378f7528eb3)；[`NationalSpire.CareerScreen.ShowCareerDialog(string, string, System.Func<bool>, string, System.Action<Godot.VBoxContainer>?, bool, bool, string, bool, Godot.StyleBoxFlat?, System.Action<Godot.HBoxContainer, Godot.Button, Godot.Button>?)`](CareerDialog.cs.md#symbol-df0355cc8433)；[`NationalSpire.ChatTranscript.Group(NationalSpire.CareerData, NationalSpire.GroupChat)`](ChatTranscript.cs.md#symbol-f3a90964e01d)；[`NationalSpire.ChatTranscript.Markdown(NationalSpire.CareerData, NationalSpire.ChatTranscript.Document)`](ChatTranscript.cs.md#symbol-1d0d44b593e7)；[`NationalSpire.ChatTranscript.Private(NationalSpire.CareerData, NationalSpire.PrivateConversation)`](ChatTranscript.cs.md#symbol-03037cb1cba8)；[`NationalSpire.PlayerExports.Reveal(string)`](PlayerExports.cs.md#symbol-a2d6ad31d71b)；[`NationalSpire.PlayerExports.Save(string, byte[], string)`](PlayerExports.cs.md#symbol-b5ef0927cc77)；[`NationalSpire.PrivateMessages.Conversation(NationalSpire.CareerData, string)`](PrivateMessages.cs.md#symbol-3712b7336055)；`Godot.Node.AddChild(Godot.Node, bool, Godot.Node.InternalMode)`；`System.Text.Encoding.GetBytes(string)`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.CareerScreen._privatePerson`；`NationalSpire.CareerScreen.CurrentGroup`；`NationalSpire.CareerScreen.PrivateButton(string, System.Action, float)`；`NationalSpire.CareerScreen.ShowCareerDialog(string, string, System.Func<bool>, string, System.Action<Godot.VBoxContainer>?, bool, bool, string, bool, Godot.StyleBoxFlat?, System.Action<Godot.HBoxContainer, Godot.Button, Godot.Button>?)`；`NationalSpire.CareerScreen.ViewData`；`NationalSpire.ChatTranscript.Document.Messages`；`NationalSpire.ChatTranscript.Group(NationalSpire.CareerData, NationalSpire.GroupChat)`；`NationalSpire.ChatTranscript.Private(NationalSpire.CareerData, NationalSpire.PrivateConversation)`；`NationalSpire.ChatTranscript.Write(NationalSpire.CareerData, NationalSpire.ChatTranscript.Document, string)`；`NationalSpire.PrivateMessages.Conversation(NationalSpire.CareerData, string)`；`NationalSpire.PromptTransfer.Desktop`
+**字段、属性、事件及方法组引用：** `NationalSpire.CareerScreen._privatePerson`；`NationalSpire.CareerScreen.CurrentGroup`；`NationalSpire.CareerScreen.PrivateButton(string, System.Action, float)`；`NationalSpire.CareerScreen.ShowCareerDialog(string, string, System.Func<bool>, string, System.Action<Godot.VBoxContainer>?, bool, bool, string, bool, Godot.StyleBoxFlat?, System.Action<Godot.HBoxContainer, Godot.Button, Godot.Button>?)`；`NationalSpire.CareerScreen.ViewData`；`NationalSpire.ChatTranscript.Document.Kind`；`NationalSpire.ChatTranscript.Document.Messages`；`NationalSpire.ChatTranscript.Group(NationalSpire.CareerData, NationalSpire.GroupChat)`；`NationalSpire.ChatTranscript.Markdown(NationalSpire.CareerData, NationalSpire.ChatTranscript.Document)`；`NationalSpire.ChatTranscript.Private(NationalSpire.CareerData, NationalSpire.PrivateConversation)`；`NationalSpire.PlayerExports.Reveal(string)`；`NationalSpire.PlayerExports.Save(string, byte[], string)`；`NationalSpire.PrivateMessages.Conversation(NationalSpire.CareerData, string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
-- `Godot.Node.AddChild(Godot.Node, bool, Godot.Node.InternalMode)`；输入表达式：`box.AddChild(PrivateButton("打开所在文件夹", () => OS.ShellShowInFileManager(path), 200))`；返回值紧邻使用处：`SimpleLambdaExpressionSyntax: box => box.AddChild(PrivateButton("打开所在文件夹", () => OS.ShellShowInFileManager(path), 200))`
-- `Godot.OS.ShellShowInFileManager(string, bool)`；输入表达式：`OS.ShellShowInFileManager(path)`；返回值紧邻使用处：`ParenthesizedLambdaExpressionSyntax: () => OS.ShellShowInFileManager(path)`
-- `Godot.ProjectSettings.GlobalizePath(string)`；输入表达式：`ProjectSettings.GlobalizePath("user://chat_exports")`；返回值紧邻使用处：`AssignmentExpressionSyntax: directory = ProjectSettings.GlobalizePath("user://chat_exports")`
-- `NationalSpire.CareerScreen.PrivateButton(string, System.Action, float)`；输入表达式：`PrivateButton("打开所在文件夹", () => OS.ShellShowInFileManager(path), 200)`；返回值紧邻使用处：`ArgumentSyntax: PrivateButton("打开所在文件夹", () => OS.ShellShowInFileManager(path), 200)`
+- `Godot.Node.AddChild(Godot.Node, bool, Godot.Node.InternalMode)`；输入表达式：`box.AddChild(PrivateButton("打开所在文件夹", () => PlayerExports.Reveal(path), 200))`；返回值紧邻使用处：`SimpleLambdaExpressionSyntax: box => box.AddChild(PrivateButton("打开所在文件夹", () => PlayerExports.Reveal(path), 200))`
+- `NationalSpire.CareerScreen.PrivateButton(string, System.Action, float)`；输入表达式：`PrivateButton("打开所在文件夹", () => PlayerExports.Reveal(path), 200)`；返回值紧邻使用处：`ArgumentSyntax: PrivateButton("打开所在文件夹", () => PlayerExports.Reveal(path), 200)`
 - `NationalSpire.CareerScreen.ShowCareerDialog(string, string, System.Func<bool>, string, System.Action<Godot.VBoxContainer>?, bool, bool, string, bool, Godot.StyleBoxFlat?, System.Action<Godot.HBoxContainer, Godot.Button, Godot.Button>?)`；输入表达式：`ShowCareerDialog("导出失败", e.Message, () => true, "关闭", showCancel: false)`；返回值紧邻使用处：`ExpressionStatementSyntax: ShowCareerDialog("导出失败", e.Message, () => true, "关闭", showCancel: false);`
-- `NationalSpire.CareerScreen.ShowCareerDialog(string, string, System.Func<bool>, string, System.Action<Godot.VBoxContainer>?, bool, bool, string, bool, Godot.StyleBoxFlat?, System.Action<Godot.HBoxContainer, Godot.Button, Godot.Button>?)`；输入表达式：`ShowCareerDialog("聊天记录已导出", $"已导出 {document.Messages.Count} 条消息。\n保存位置：{path}", () => true, "完成",                  box => box.AddChild(PrivateButton("打开所在文件夹", () => OS.ShellShowInFileManager(path), 200)), showCancel: false)`；返回值紧邻使用处：`ExpressionStatementSyntax: ShowCareerDialog("聊天记录已导出", $"已导出 {document.Messages.Count} 条消息。\n保存位置：{path}", () => true, "完成",                  box => box.AddChild(PrivateButton("打开所在文件夹", () => OS.ShellShowInFileManager(path), 200)), showCancel: false);`
+- `NationalSpire.CareerScreen.ShowCareerDialog(string, string, System.Func<bool>, string, System.Action<Godot.VBoxContainer>?, bool, bool, string, bool, Godot.StyleBoxFlat?, System.Action<Godot.HBoxContainer, Godot.Button, Godot.Button>?)`；输入表达式：`ShowCareerDialog("聊天记录已导出", $"已导出 {document.Messages.Count} 条消息。\n保存位置：{path}", () => true, "完成",                  box => box.AddChild(PrivateButton("打开所在文件夹", () => PlayerExports.Reveal(path), 200)), showCancel: false)`；返回值紧邻使用处：`ExpressionStatementSyntax: ShowCareerDialog("聊天记录已导出", $"已导出 {document.Messages.Count} 条消息。\n保存位置：{path}", () => true, "完成",                  box => box.AddChild(PrivateButton("打开所在文件夹", () => PlayerExports.Reveal(path), 200)), showCancel: false);`
 - `NationalSpire.ChatTranscript.Group(NationalSpire.CareerData, NationalSpire.GroupChat)`；输入表达式：`ChatTranscript.Group(data, group)`；返回值紧邻使用处：`ConditionalExpressionSyntax: CurrentGroup is { } group ? ChatTranscript.Group(data, group)                  : ChatTranscript.Private(data, PrivateMessages.Conversation(data, _privatePerson))`
+- `NationalSpire.ChatTranscript.Markdown(NationalSpire.CareerData, NationalSpire.ChatTranscript.Document)`；输入表达式：`ChatTranscript.Markdown(data, document)`；返回值紧邻使用处：`ArgumentSyntax: ChatTranscript.Markdown(data, document)`
 - `NationalSpire.ChatTranscript.Private(NationalSpire.CareerData, NationalSpire.PrivateConversation)`；输入表达式：`ChatTranscript.Private(data, PrivateMessages.Conversation(data, _privatePerson))`；返回值紧邻使用处：`ConditionalExpressionSyntax: CurrentGroup is { } group ? ChatTranscript.Group(data, group)                  : ChatTranscript.Private(data, PrivateMessages.Conversation(data, _privatePerson))`
-- `NationalSpire.ChatTranscript.Write(NationalSpire.CareerData, NationalSpire.ChatTranscript.Document, string)`；输入表达式：`ChatTranscript.Write(data, document, directory)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = ChatTranscript.Write(data, document, directory)`
+- `NationalSpire.PlayerExports.Reveal(string)`；输入表达式：`PlayerExports.Reveal(path)`；返回值紧邻使用处：`ParenthesizedLambdaExpressionSyntax: () => PlayerExports.Reveal(path)`
+- `NationalSpire.PlayerExports.Save(string, byte[], string)`；输入表达式：`PlayerExports.Save(document.Kind + "记录", System.Text.Encoding.UTF8.GetBytes(ChatTranscript.Markdown(data, document)), ".md")`；返回值紧邻使用处：`EqualsValueClauseSyntax: = PlayerExports.Save(document.Kind + "记录", System.Text.Encoding.UTF8.GetBytes(ChatTranscript.Markdown(data, document)), ".md")`
 - `NationalSpire.PrivateMessages.Conversation(NationalSpire.CareerData, string)`；输入表达式：`PrivateMessages.Conversation(data, _privatePerson)`；返回值紧邻使用处：`ArgumentSyntax: PrivateMessages.Conversation(data, _privatePerson)`
-- `string.IsNullOrWhiteSpace(string?)`；输入表达式：`string.IsNullOrWhiteSpace(directory)`；返回值紧邻使用处：`IfStatementSyntax: if (string.IsNullOrWhiteSpace(directory)) directory = ProjectSettings.GlobalizePath("user://chat_exports");`
+- `System.Text.Encoding.GetBytes(string)`；输入表达式：`System.Text.Encoding.UTF8.GetBytes(ChatTranscript.Markdown(data, document))`；返回值紧邻使用处：`ArgumentSyntax: System.Text.Encoding.UTF8.GetBytes(ChatTranscript.Markdown(data, document))`
 
 **赋值（含属性/字段和局部值）：**
 
-- `directory` = `ProjectSettings.GlobalizePath("user://chat_exports")`
 
 <a id="symbol-f49b1a0725a3"></a>
 
 ## `NationalSpire.CareerScreen.BuildChatModelButton(Godot.HBoxContainer) — private void BuildChatModelButton(HBoxContainer tools)`
 
-来源：源码第 29 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 27 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.CareerScreen.BuildPrivateComposerActions(Godot.VBoxContainer)`](PrivateMessageScreen.cs.md#symbol-a7be0d6513a6)
 
@@ -100,7 +99,7 @@ private PopupMenu? _chatModelPopup;
 
 ## `NationalSpire.CareerScreen.ConfigureModelPermission(Godot.Button) — private void ConfigureModelPermission(Button button)`
 
-来源：源码第 39 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 37 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.CareerScreen.BuildChatModelButton(Godot.HBoxContainer)`](ChatUtilitiesScreen.cs.md#symbol-f49b1a0725a3)；[`NationalSpire.CareerScreen.OpenDateSceneReady(string, bool, bool, System.Action?)`](DateSceneScreen.cs.md#symbol-bf30200a2448)
 
@@ -120,7 +119,7 @@ private PopupMenu? _chatModelPopup;
 
 ## `NationalSpire.CareerScreen.ShowChatModelPicker(Godot.Button, string) — private void ShowChatModelPicker(Button anchor, string task)`
 
-来源：源码第 45 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 43 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.CareerScreen.BuildChatModelButton(Godot.HBoxContainer)`](ChatUtilitiesScreen.cs.md#symbol-f49b1a0725a3)；[`NationalSpire.CareerScreen.OpenDateSceneReady(string, bool, bool, System.Action?)`](DateSceneScreen.cs.md#symbol-bf30200a2448)
 
@@ -145,7 +144,7 @@ private PopupMenu? _chatModelPopup;
 - `NationalSpire.AiRouting.ProfileId(NationalSpire.AiOptions, string)`；输入表达式：`AiRouting.ProfileId(data.Ai, task)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = AiRouting.ProfileId(data.Ai, task)`
 - `NationalSpire.CareerDropdownLayer.At(Godot.Control)`；输入表达式：`CareerDropdownLayer.At(anchor)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = CareerDropdownLayer.At(anchor)`
 - `NationalSpire.CareerDropdownLayer.Close()`；输入表达式：`dropdown.Close()`；返回值紧邻使用处：`ExpressionStatementSyntax: dropdown.Close();`
-- `NationalSpire.CareerDropdownLayer.Open(Godot.Button, Godot.PopupMenu, System.Action?)`；输入表达式：`dropdown.Open(anchor,popup,() => {             if (_chatModelPopup == popup) _chatModelPopup = null;             popup.QueueFree();         })`；返回值紧邻使用处：`ExpressionStatementSyntax: dropdown.Open(anchor,popup,() => {             if (_chatModelPopup == popup) _chatModelPopup = null;             popup.QueueFree();         });`
+- `NationalSpire.CareerDropdownLayer.Open(Godot.Button, Godot.PopupMenu, System.Action?)`；输入表达式：`dropdown.Open(anchor,popup,() => {              if (_chatModelPopup == popup) _chatModelPopup = null;              popup.QueueFree();          })`；返回值紧邻使用处：`ExpressionStatementSyntax: dropdown.Open(anchor,popup,() => {              if (_chatModelPopup == popup) _chatModelPopup = null;              popup.QueueFree();          });`
 - `NationalSpire.CareerDropdownLayer.Showing(Godot.Button)`；输入表达式：`dropdown.Showing(anchor)`；返回值紧邻使用处：`IfStatementSyntax: if (dropdown.Showing(anchor)) { dropdown.Close(); return; }`
 - `NationalSpire.CareerScreen.SaveAiSettings(NationalSpire.CareerData)`；输入表达式：`SaveAiSettings(ViewData)`；返回值紧邻使用处：`ParenthesizedLambdaExpressionSyntax: () => SaveAiSettings(ViewData)`
 - `NationalSpire.CareerScreen.ShowCareerDialog(string, string, System.Func<bool>, string, System.Action<Godot.VBoxContainer>?, bool, bool, string, bool, Godot.StyleBoxFlat?, System.Action<Godot.HBoxContainer, Godot.Button, Godot.Button>?)`；输入表达式：`ShowCareerDialog("方案未保存", e.Message, () => true, "关闭", showCancel: false)`；返回值紧邻使用处：`ExpressionStatementSyntax: ShowCareerDialog("方案未保存", e.Message, () => true, "关闭", showCancel: false);`

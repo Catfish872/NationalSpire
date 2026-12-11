@@ -154,13 +154,13 @@ LeagueTurnSearch 负责本回合候选、搜索宽度和预算；LeagueDuelScore
 
 构筑复核保留每场 game.log 中实际启动的本体版本。114 更换模拟内核，同时重建了镜面对决的适配与评分，因此本轮用 37 个流派分别对阵固定的力量战士和触媒毒猎，交换先后手。已经完成整套对照后，配方修改只复核对应流派；修改补丁加载或解除方式时，定向检查实际战斗和结算。先估算耗时，预计超过五分钟的检查须说明现有结果缺少哪项必要信息。第三方模组自身无法适配本体的错误归入该模组。
 
-内置 1.0.3 的局面转换入口为 CombatRootSnapshot.Capture 和 HotRootBuilder.BuildFromLive。维护时检查卡池导入、自定义关键词、当回合历史及多人的目标编号。用原版 AI 对阵实战打出职业牌的模组角色，核对实际回合、返回牌序、备用出牌次数及胜负。
+内置求解器的局面转换入口为 CombatRootSnapshot.Capture 和 HotRootBuilder.BuildFromLive。维护时检查卡池导入、自定义关键词、当回合历史及多人的目标编号。用原版 AI 对阵实战打出职业牌的模组角色，核对实际回合、返回牌序、备用出牌次数及胜负。
 
 复核入口为 LeaguePreview/Sparring.Run。设置 LEAGUE_PROJECTION_HERO=plain、installed 或 mod，搭配 LEAGUE_WHITE_DUEL=1；第一种只启用陪练工具与国运尖塔，后两种加载同一套职业模组，第三种实际使用其中的模组职业。比较同种子的传奇黑暗蓄能机器人的 solver-review.txt 和 fight.jsonl：核对球的激发值、每次搜索返回的整段牌序、游戏实际出牌及逐击伤害，并分别统计首次推演、后续推演与备用选牌次数。测试输出只在指定隔离目录时启用。
 
 | 顺序 | 实现位置 | 更新时必须对照的两端 |
 | --- | --- | --- |
-| 1．打包与加载 | [EnginePackage.targets](../Compatibility/LeagueSolver/EnginePackage.targets)、[LeagueSolver.csproj](../Compatibility/LeagueSolver/LeagueSolver.csproj)、[主项目](../NationalSpire.csproj)、[LeagueSolverLink](../LeagueSolverLink.cs) | 当前内置 CombatSolver 1.0.3、STS2-RitsuLib 0.6.16 的 0.114.0 组件。升级时同步核对下载地址、归档名、SHA-256、包内子目录及最终嵌入主 DLL 的资源。使用干净的构建中间目录确认实际打包版本。独立加载环境须共用游戏类型，但从内置包加载求解器及其辅助库；分别检查未订阅和同时订阅独立求解器的启动方式。 |
+| 1．打包与加载 | [EnginePackage.targets](../Compatibility/LeagueSolver/EnginePackage.targets)、[LeagueSolver.csproj](../Compatibility/LeagueSolver/LeagueSolver.csproj)、[主项目](../NationalSpire.csproj)、[LeagueSolverLink](../LeagueSolverLink.cs) | 游戏 115 通过清单加载 NationalSpire.CombatKernel.dll 和 NationalSpire.LeagueSolver.dll。RitsuLib 是单独安装的前置。EnginePackage.targets 固定上游提交及源码 SHA-256，BuildLeagueKernel.ps1 以本体和 RitsuLib 为引用，使用解释执行读取怪物字段。LinkLeagueKernel.ps1 使用 .NET ILLink，从对决适配器保留实际调用的方法，KernelRoots.xml 完整保留战斗内核的结构布局与反射入口。构建时保留游戏提供的类型检查，并取消独立求解器的 Windows 桌面通知。构建工具检查成品中的每个方法，发现原生调用就报告方法名。发布时携带上游 LICENSE 与 THIRD_PARTY_NOTICES。更新后检查最终程序集、独立求解器共存、玩家回合以及退出对决后解除补丁。 |
 | 2．实战局面交给推演 | [LeagueForecast](../Compatibility/LeagueSolver/LeagueForecast.cs)、[局面转换](../Compatibility/LeagueSolver/LeagueForecast.Projection.cs)、[对决规则](../Compatibility/LeagueSolver/LeagueForecast.DuelRules.cs) | 核对上游复制战场、逐击伤害模拟、回合历史和卡牌实例的入口；逐项检查生命、格挡、手牌与牌堆顺序、能量、星星、球、箭和召唤物。历史事件字段或归属变化时，用依赖计数的牌检查 AI 与真人各自的记录；读取成功但计数恒为零也会改变出牌。 |
 | 3．推演中途选择，实战执行同一选择 | [LeagueForecast.Choices](../Compatibility/LeagueSolver/LeagueForecast.Choices.cs)、[LeagueCardChoices](../LeagueCardChoices.cs)、[LeagueSolverLink](../LeagueSolverLink.cs) | 核对上游的待选请求、候选生成、分支重放，与游戏的手牌、牌堆、升级和选项列表。检查编号、升级等级、同名牌在候选中的次序和选择数量。用生存者弃奇巧、武装升级、全息影像取回弃牌区分三种来源；候选变化时应按实际列表重选。 |
 | 4．攻防与停止出牌 | [LeagueForecast](../Compatibility/LeagueSolver/LeagueForecast.cs)、[LeagueOwnTurnLoss](../LeagueOwnTurnLoss.cs)、[LeagueTurnPlan](../LeagueTurnPlan.cs)、[LeagueDuel](../LeagueDuel.cs) | 对照实战和模拟中伤害、能力层数及触发先后。撕裂、狱火、恶魔之舌应区分来袭意图和主动失血。普通灾厄按意图顺序消耗格挡，游戏先检查已有层数，再添加余量；末日降临在出牌时检查已有层数。分别检验玩家侧和敌方，游戏对双方执行自然处决的回调不同。区分求解器主动停手与推演失败后启用基础选牌；查看 `league-solver` 诊断和实际牌序，避免把基础选牌成功误记为求解器正常。 |
@@ -268,7 +268,7 @@ LeagueTurnSearch 负责本回合候选、搜索宽度和预算；LeagueDuelScore
 
 验收同时核对长期连续写入、不断创建新文件、单条大记录、重复错误、重新生成、生成及解析失败、退出重启、切换生涯、旧记录兼容和完整导出。涉及多人时验证客机收集、传输中断及重连。记录磁盘占用、文件数量、内存与耗时，比较原始输入和最终导出内容，列出实际覆盖范围、保留边界和未验证条件。本节为维护与验收要求，当前各入口的实现仍以负责章节和源码为准。
 
-当前实现由 LogStorage 统一管理私聊与约会、群聊、社区、周刊、随机事件、比赛、保存与多人同步、其他运行八个固定功能文件组，每组当前加四份历史，完整记录写入后在下一条之前轮换；固定性能文件覆盖写入。写入句柄按固定功能复用，每条刷新，首次打开及轮换后整理历史文件；清理失败在后续写入继续处理。新增日志必须复用该入口，并检查对应内存容器、导出、多人收集和退出释放。保留范围外的较早记录随轮换到期；导出时完整读取保留范围。写入暂不可用的队列范围、重试及统计见 DATA_CONTRACTS。开局观察继续使用比赛组，逐帧资源处理和非开局回调开销见 GAME_AND_UI。容量审计、逐项压力测试与性能原始资料位于维护者本地 LOG_DIAGNOSTIC_VERIFICATION.md；该原始验收文件不随公开架构文档发布。
+当前实现由 LogStorage 统一管理私聊与约会、群聊、社区、周刊、随机事件、比赛、保存与多人同步、其他运行八个固定功能文件组，每组当前加四份历史，完整记录写入后在下一条之前轮换；固定性能文件覆盖写入。游戏线程提交记录，后台按文件合并相邻记录，经 ModStorage 追加。维护时分别测量提交与写盘耗时，核对正式赛关门至进房的等待、八类导出原文、轮换边界和正常退出前的末条记录。新增日志必须复用该入口，并检查对应内存容器、导出、多人收集和退出释放。保留范围外的较早记录随轮换到期；导出时完整读取保留范围。写入暂不可用的队列范围、重试及统计见 DATA_CONTRACTS。开局观察继续使用比赛组，逐帧资源处理和非开局回调开销见 GAME_AND_UI。容量审计、逐项压力测试与性能原始资料位于维护者本地 LOG_DIAGNOSTIC_VERIFICATION.md；该原始验收文件不随公开架构文档发布。
 
 ## 完成与长期维护
 

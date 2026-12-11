@@ -17,7 +17,7 @@ public static partial class Diagnostics
             using (new LogMeasure(LogWork.Serialize, "event." + stage))
                 body = JsonSerializer.Serialize(new { utc = DateTimeOffset.UtcNow, version = ModVersion, context, attempt, stage, detail }, Json);
             body = Redact(body);
-            using var writing = new LogMeasure(LogWork.Write, "event." + stage);
+            using var writing = new LogMeasure(LogWork.Queue, "event." + stage);
             WriteLog("random-events.jsonl", body);
         }
         catch (Exception error) { Error("event.diagnostics", error); }

@@ -159,7 +159,7 @@ public partial class CareerScreen
         var card = Card(); _content.AddChild(card); Inner(card).AddChild(MentionText(data, slide.Body, 21, _ink, slide.People));
         if (CameoContent.FindStory(slide) is { } story)
         {
-            var video = Button("▶  珍贵历史影像  ↗", () => OS.ShellOpen(story.Video), 320);
+            var video = Button("▶  珍贵历史影像  ↗", () => MegaCrit.Sts2.Core.Modding.ModHelper.OpenLink(story.Video), 320);
             video.Name = "CameoHistoricalVideo";
             video.CustomMinimumSize = new Vector2(320, 76);
             video.AddThemeColorOverride("font_color", _gold);

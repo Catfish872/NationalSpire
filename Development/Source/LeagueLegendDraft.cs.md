@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../SOURCE_MAP.md)
 
-源码 SHA-256：`266EA6916757F4EC46BDA61368120997EA193EBEDA0258F60A9A319A2CFF9C5E`。来源：[源码](../../LeagueLegendDraft.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`6F2E117CAE841FEB6B73D1070F4365C96E250AA8E89779EB168B4B653C12F76E`。来源：[源码](../../LeagueLegendDraft.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -32,7 +32,7 @@ private static readonly Dictionary<string,Kit> Kits=new(){
         ["黑暗蓄能"]=new("2COOLHEADED 2HOTFIX 2DUALCAST 2HOLOGRAM 2TURBO 2COMPILE_DRIVER 2CHARGE_BATTERY","2DARKNESS 2SHADOW_SHIELD 2LOOP 2SKIM 2OVERCLOCK","2CONSUMING_SHADOW 2MULTI_CAST REBOOT","QUADCAST","QUADCAST 2DARKNESS 2SHADOW_SHIELD 2COOLHEADED"),
         ["召唤与灾厄"]=new("2UNLEASH 2BODYGUARD 2GRAVE_WARDEN 2INVOKE 2SCOURGE 2NEGATIVE_PULSE 2WISP","2DEATHBRINGER 2SHROUD 2NO_ESCAPE 2DIRGE 2COUNTDOWN","2NEUROSURGE REANIMATE END_OF_DAYS TIMES_UP","PROTECTOR","PROTECTOR 2NEUROSURGE 2NO_ESCAPE"),
         ["低费过渡"]=new("2SOLAR_STRIKE 2GLOW 2FALLING_STAR 2CLOAK_OF_STARS 2HIDDEN_CACHE 2GATHER_LIGHT 2GUIDING_STAR","2LUNAR_BLAST GAMMA_BLAST 2BLACK_HOLE 2GLIMMER ALIGNMENT 2RADIATE","2BIG_BANG 2GOLD_AXE MASTER_OF_STRATEGY","THE_SEALED_THRONE","2BIG_BANG 2LUNAR_BLAST 2BLACK_HOLE"),
-        ["拉伸防守"]=new("2DEEP_STRETCH 2CHO_BARBS 2CHO_READY 2KI_CHANT 2WAH_SWEEP 2KI_WHIP 2WAH_HAMMER","HIDDEN_ROOTS HARMONIC_SHIELD 2CHO_KI 2WAH_CHO 2CHO_LIMBS SONG_PATH STEADY_CADENCE","2CHO_CHORUS MOTIF WAH_CHO_KI CODA","LOST_LUTE","LOST_LUTE 2CHO_CHORUS MOTIF"),
+        ["拉伸防守"]=new("2DEEP_STRETCH 2CHO_BARBS 2CHO_READY 2KI_CHANT 2WAH_SWEEP 2KI_WHIP 2WAH_HAMMER","HIDDEN_ROOTS 2HARMONIC_SHIELD CHO_KI WAH_CHO 2CHO_LIMBS SONG_PATH 2VIOLENT_CHORD","CHO_CHORUS WAH_SYMPHONY MOTIF WAH_CHO_KI CODA","LOST_LUTE","LOST_LUTE 2VIOLENT_CHORD MOTIF 2HARMONIC_SHIELD"),
         ["力量连击"]=new("2SWORD_BOOMERANG 2TWIN_STRIKE 2POMMEL_STRIKE 2THUNDERCLAP 2SETUP_STRIKE 2SHRUG_IT_OFF 2ANGER","2WHIRLWIND 2INFLAME 2BLOODLETTING 2BATTLE_TRANCE 2DISMANTLE","2ONE_TWO_PUNCH 2OFFERING DEMON_FORM","BRIGHTEST_FLAME","2ONE_TWO_PUNCH 2POMMEL_STRIKE 2INFLAME"),
         ["充能球连锁"]=new("2DUALCAST 2COOLHEADED 2BALL_LIGHTNING 2COMPILE_DRIVER 2ZAP 2HOLOGRAM 2TURBO","2GLACIER 2DARKNESS 2TEMPEST 2DOUBLE_ENERGY 2MIND_BLAST","2DEFRAGMENT 2RAINBOW MULTI_CAST","QUADCAST","2MIND_BLAST 2DEFRAGMENT 2DUALCAST"),
         ["持续召唤"]=new("2UNLEASH 2AFTERLIFE 2BODYGUARD 2INVOKE 2GRAVE_WARDEN 2WISP 2POKE","2DIRGE 2RIGHT_HAND_HAND 2CAPTURE_SPIRIT SIC_EM 2CALCIFY PARSE","2SQUEEZE NEUROSURGE ANOINTED DEVOUR_LIFE","PROTECTOR","PROTECTOR ANOINTED NEUROSURGE 2INVOKE"),
@@ -83,7 +83,7 @@ private static readonly Dictionary<string,string[][]> Alternatives=new(){
 
 **调用者：** [`NationalSpire.LeagueLadder.BuildFor(MegaCrit.Sts2.Core.Models.CharacterModel, System.Random, int, string, bool)`](LeagueLadder.cs.md#symbol-005dadfed015)
 
-**调用：** [`Add(NationalSpire.LeagueCards.Entry)`](LeagueLegendDraft.cs.md#symbol-9bb4c7e3110e)；[`NationalSpire.LeagueArchetypes.CanSupportAnother(string, System.Collections.Generic.Dictionary<string, int>)`](LeagueArchetypes.cs.md#symbol-4a2f709b2968)；[`NationalSpire.LeagueCards.Fixed(NationalSpire.LeagueCards.Entry, string?)`](LeagueCards.cs.md#symbol-b5fd3c07325e)；[`NationalSpire.LeagueLegendDraft.Expand(string)`](LeagueLegendDraft.cs.md#symbol-3aa7ddd8a690)；[`Required(string)`](LeagueLegendDraft.cs.md#symbol-92fc49c0f961)；`System.Collections.Generic.Dictionary<TKey, TValue>.Dictionary()`；`System.Collections.Generic.Dictionary<TKey, TValue>.Remove(TKey)`；`System.Collections.Generic.Dictionary<TKey, TValue>.TryGetValue(TKey, out TValue)`；`System.Collections.Generic.HashSet<T>.Contains(T)`；`System.Collections.Generic.IEnumerable<int>.Sum()`；`System.Collections.Generic.IEnumerable<TSource>.Count<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.GroupBy<TSource, TKey>(System.Func<TSource, TKey>)`；`System.Collections.Generic.IEnumerable<TSource>.OrderBy<TSource, TKey>(System.Func<TSource, TKey>, System.Collections.Generic.IComparer<TKey>?)`；`System.Collections.Generic.IEnumerable<TSource>.SelectMany<TSource, TResult>(System.Func<TSource, System.Collections.Generic.IEnumerable<TResult>>)`；`System.Collections.Generic.IEnumerable<TSource>.ToArray<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.ToDictionary<TSource, TKey, TElement>(System.Func<TSource, TKey>, System.Func<TSource, TElement>)`；`System.Collections.Generic.IEnumerable<TSource>.ToDictionary<TSource, TKey>(System.Func<TSource, TKey>)`；`System.Collections.Generic.IEnumerable<TSource>.ToList<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.Where<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>.GetValueOrDefault<TKey, TValue>(TKey)`；`System.Linq.Enumerable.Repeat<TResult>(TResult, int)`；`System.Random.Next(int)`
+**调用：** [`Add(NationalSpire.LeagueCards.Entry)`](LeagueLegendDraft.cs.md#symbol-467df85ba967)；[`NationalSpire.LeagueArchetypes.CanSupportAnother(string, System.Collections.Generic.Dictionary<string, int>)`](LeagueArchetypes.cs.md#symbol-4a2f709b2968)；[`NationalSpire.LeagueCards.Fixed(NationalSpire.LeagueCards.Entry, string?)`](LeagueCards.cs.md#symbol-b5fd3c07325e)；[`NationalSpire.LeagueLegendDraft.Expand(string)`](LeagueLegendDraft.cs.md#symbol-3aa7ddd8a690)；[`Required(string)`](LeagueLegendDraft.cs.md#symbol-b0bd25593c45)；`System.Collections.Generic.Dictionary<TKey, TValue>.Dictionary()`；`System.Collections.Generic.Dictionary<TKey, TValue>.Remove(TKey)`；`System.Collections.Generic.Dictionary<TKey, TValue>.TryGetValue(TKey, out TValue)`；`System.Collections.Generic.HashSet<T>.Contains(T)`；`System.Collections.Generic.IEnumerable<int>.Sum()`；`System.Collections.Generic.IEnumerable<TSource>.Count<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.GroupBy<TSource, TKey>(System.Func<TSource, TKey>)`；`System.Collections.Generic.IEnumerable<TSource>.OrderBy<TSource, TKey>(System.Func<TSource, TKey>, System.Collections.Generic.IComparer<TKey>?)`；`System.Collections.Generic.IEnumerable<TSource>.SelectMany<TSource, TResult>(System.Func<TSource, System.Collections.Generic.IEnumerable<TResult>>)`；`System.Collections.Generic.IEnumerable<TSource>.ToArray<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.ToDictionary<TSource, TKey, TElement>(System.Func<TSource, TKey>, System.Func<TSource, TElement>)`；`System.Collections.Generic.IEnumerable<TSource>.ToDictionary<TSource, TKey>(System.Func<TSource, TKey>)`；`System.Collections.Generic.IEnumerable<TSource>.ToList<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.Where<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>.GetValueOrDefault<TKey, TValue>(TKey)`；`System.Linq.Enumerable.Repeat<TResult>(TResult, int)`；`System.Random.Next(int)`
 
 **字段、属性、事件及方法组引用：** `Add(NationalSpire.LeagueCards.Entry)`；`NationalSpire.LeagueArchetypes.CanSupportAnother(string, System.Collections.Generic.Dictionary<string, int>)`；`NationalSpire.LeagueArchetypes.Engine.Draw`；`NationalSpire.LeagueArchetypes.Engine.Energy`；`NationalSpire.LeagueArchetypes.Engines`；`NationalSpire.LeagueArchetypes.Plan.Role`；`NationalSpire.LeagueArchetypes.Plan.Title`；`NationalSpire.LeagueCards.DeckSize`；`NationalSpire.LeagueCards.Entry.Group`；`NationalSpire.LeagueCards.Entry.Id`；`NationalSpire.LeagueCards.Entry.Model`；`NationalSpire.LeagueCards.Entry.Tier`；`NationalSpire.LeagueCards.Fixed(NationalSpire.LeagueCards.Entry, string?)`；`NationalSpire.LeagueCards.NeutralLimit`；`NationalSpire.LeagueLegendDraft.Alternatives`；`NationalSpire.LeagueLegendDraft.Expand(string)`；`NationalSpire.LeagueLegendDraft.Kit.Ancient`；`NationalSpire.LeagueLegendDraft.Kit.Blues`；`NationalSpire.LeagueLegendDraft.Kit.Commons`；`NationalSpire.LeagueLegendDraft.Kit.Forge`；`NationalSpire.LeagueLegendDraft.Kit.Golds`；`NationalSpire.LeagueLegendDraft.Kits`；`Required(string)`
 
@@ -126,7 +126,7 @@ private static readonly Dictionary<string,string[][]> Alternatives=new(){
 **赋值（含属性/字段和局部值）：**
 
 
-<a id="symbol-9bb4c7e3110e"></a>
+<a id="symbol-467df85ba967"></a>
 
 ## `Add(NationalSpire.LeagueCards.Entry) — void Add(LeagueCards.Entry c)`
 
@@ -146,7 +146,7 @@ private static readonly Dictionary<string,string[][]> Alternatives=new(){
 
 - `counts[c.Id]` = `counts.GetValueOrDefault(c.Id)+1`
 
-<a id="symbol-92fc49c0f961"></a>
+<a id="symbol-b0bd25593c45"></a>
 
 ## `Required(string) — int Required(string id)`
 

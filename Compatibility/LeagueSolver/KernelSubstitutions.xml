@@ -1,0 +1,8 @@
+<linker>
+  <assembly fullname="NationalSpire.CombatKernel">
+    <!-- 对决结束由国运尖塔显示赛果。独立求解器用于 Windows 任务栏的通知只属于独立版。 -->
+    <type fullname="CombatSolver.SearchCompletionNotifier">
+      <method signature="System.Void Notify(CombatSolver.SearchCompletionNotificationKind)" body="stub" />
+    </type>
+  </assembly>
+</linker>

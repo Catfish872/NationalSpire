@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../SOURCE_MAP.md)
 
-源码 SHA-256：`D01054DBDE309121494AD95E601FFCD762943FCD0859FFED2DD5610494BC6C2C`。来源：[源码](../../AiService.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`559155E5D7DD4C8380486748B16D3109C809404E0BB065B8B4A49EC59B8576FD`。来源：[源码](../../AiService.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -280,7 +280,7 @@ private static readonly Dictionary<string, string> ProfileKeys = new();
 
 来源：源码第 102 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`Load(string, bool)`](AiSettingsPanel.cs.md#symbol-f044eec7c485)；[`NationalSpire.AiService.ConnectionForProfile(NationalSpire.AiOptions, string)`](AiService.cs.md#symbol-d7b7bc856ce2)；[`NationalSpire.AiService.FetchModelsAsync(string, string?, string)`](AiModels.cs.md#symbol-142ecf753d1d)；[`NationalSpire.AiService.HasProfileKey(string)`](AiService.cs.md#symbol-79f735f59baf)；[`NationalSpire.AiSettingsPanel.BuildConnections(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action?, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?, System.Action<System.Func<bool>>?, string, System.Action<string>?)`](AiSettingsPanel.cs.md#symbol-b76dbe11f063)
+**调用者：** [`Load(string, bool)`](AiSettingsPanel.cs.md#symbol-c6f5bf01adfa)；[`NationalSpire.AiService.ConnectionForProfile(NationalSpire.AiOptions, string)`](AiService.cs.md#symbol-d7b7bc856ce2)；[`NationalSpire.AiService.FetchModelsAsync(string, string?, string)`](AiModels.cs.md#symbol-142ecf753d1d)；[`NationalSpire.AiService.HasProfileKey(string)`](AiService.cs.md#symbol-79f735f59baf)；[`NationalSpire.AiSettingsPanel.BuildConnections(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action?, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?, System.Action<System.Func<bool>>?, string, System.Action<string>?)`](AiSettingsPanel.cs.md#symbol-b76dbe11f063)
 
 **调用：** [`NationalSpire.AiSettingsStore.ReadKey(string)`](AiSettingsStore.cs.md#symbol-ca446a961f94)；`System.Collections.Generic.Dictionary<TKey, TValue>.TryGetValue(TKey, out TValue)`
 
@@ -300,7 +300,7 @@ private static readonly Dictionary<string, string> ProfileKeys = new();
 
 来源：源码第 104 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`CommitKey()`](AiSettingsPanel.cs.md#symbol-ab639b5e3e54)；[`CommitProfile()`](AiSettingsPanel.cs.md#symbol-1775dfc3d79a)；[`NationalSpire.AiSettingsPanel.BuildConnections(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action?, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?, System.Action<System.Func<bool>>?, string, System.Action<string>?)`](AiSettingsPanel.cs.md#symbol-b76dbe11f063)
+**调用者：** [`CommitKey()`](AiSettingsPanel.cs.md#symbol-ab639b5e3e54)；[`CommitProfile()`](AiSettingsPanel.cs.md#symbol-3eed45268f45)；[`NationalSpire.AiSettingsPanel.BuildConnections(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action?, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?, System.Action<System.Func<bool>>?, string, System.Action<string>?)`](AiSettingsPanel.cs.md#symbol-b76dbe11f063)
 
 **调用：** [`NationalSpire.AiService.ProfileKey(string)`](AiService.cs.md#symbol-96c9adf50cfa)；`string.IsNullOrWhiteSpace(string?)`
 

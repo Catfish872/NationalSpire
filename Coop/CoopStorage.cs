@@ -53,7 +53,7 @@ public sealed class CoopStorage(string root)
     public Task<string> ImportArchiveAsync(byte[] bytes) => Task.Run(() => ImportArchive(bytes));
     public async Task<List<Checkpoint>> ListAsync()
     {
-        string[] dirs = await Task.Run(() => Directory.Exists(Root) ? Directory.GetDirectories(Root) : []);
+        string[] dirs = await Task.Run(() => ScopedDataFiles.Folders(Root));
         var result = new List<Checkpoint>();
         foreach (string dir in dirs)
             try { result.Add(await LoadAsync(Path.GetFileName(dir))); } catch { }
@@ -69,8 +69,7 @@ public sealed class CoopStorage(string root)
     }
     public IEnumerable<Checkpoint> List()
     {
-        if (!Directory.Exists(Root)) yield break;
-        foreach (var dir in Directory.GetDirectories(Root))
+        foreach (var dir in ScopedDataFiles.Folders(Root))
         {
             Checkpoint? cp = null;
             try { cp = Load(Path.GetFileName(dir)); } catch { }
@@ -102,26 +101,29 @@ public sealed class CoopStorage(string root)
         using var zip = new ZipArchive(new MemoryStream(bytes), ZipArchiveMode.Read);
         using var source = (zip.GetEntry("world.json") ?? throw new InvalidDataException("没有多人生涯内容。")).Open();
         using var buffer = new MemoryStream(); source.CopyTo(buffer); var world = CoopJson.Read<CoopWorld>(buffer.ToArray());
-        if (world.Schema != 1 || !Guid.TryParseExact(world.Id, "N", out _) || world.Owner == 0 || world.Members.Count < 2 || world.Members.Select(m => m.SteamId).Distinct().Count() != world.Members.Count || world.World.People.Count == 0) throw new InvalidDataException("多人生涯结构无效。");
+        bool validRoster = world.Members.Count >= 2 || (world.Members.Count == 1 && world.Members[0].SteamId == world.Owner);
+        if (world.Schema != 1 || !Guid.TryParseExact(world.Id, "N", out _) || world.Owner == 0 || !validRoster || world.Members.Select(m => m.SteamId).Distinct().Count() != world.Members.Count || world.World.People.Count == 0) throw new InvalidDataException("多人生涯结构无效。");
         byte[]? run = null;
         if (zip.GetEntry("run.bin") is { } native) { using var stream = native.Open(); using var target = new MemoryStream(); stream.CopyTo(target); run = target.ToArray(); }
         if (world.Run is { Phase: "running", Terminal: null } && run == null) throw new InvalidDataException("比赛存档缺失。");
         lock (DirectoriesGate)
         {
-            if (Directory.Exists(DirectoryFor(world.Id)) || Work(world.Id).Writes > 0)
+            if (ScopedDataFiles.HasFolder(DirectoryFor(world.Id)) || Work(world.Id).Writes > 0)
             { world.Id = Guid.NewGuid().ToString("N"); world.World.WorldId = world.Id; }
-            Directory.CreateDirectory(DirectoryFor(world.Id));
+            ScopedDataFiles.EnsureFolder(DirectoryFor(world.Id));
+            Work(world.Id).Writes++;
         }
-        world.Proposal = null; Save(world, run); return world.Id;
+        try { world.Proposal = null; Save(world, run); return world.Id; }
+        finally { lock (DirectoriesGate) Work(world.Id).Writes--; }
     }
     public void BackupBeforeDevelopment(CoopWorld world, byte[]? run)
     {
         lock (Work(world.Id).Gate)
         {
         string dir = Path.Combine(DirectoryFor(world.Id), "pre-development3");
-        Directory.CreateDirectory(dir);
+        ScopedDataFiles.EnsureFolder(dir);
         string file = Path.Combine(dir, "world.json");
-        if (File.Exists(file)) return;
+        if (ScopedDataFiles.Exists(file)) return;
         if (run != null) Durable(Path.Combine(dir, "run.bin"), run);
         Durable(file, CoopJson.PublicBytes(world));
         }
@@ -134,10 +136,10 @@ public sealed class CoopStorage(string root)
         string source = Path.GetFullPath(DirectoryFor(id));
         string rootPath = Path.GetFullPath(Root).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
         if (!source.StartsWith(rootPath, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("存档路径无效。");
-        if (!Directory.Exists(source)) return;
-        if ((File.GetAttributes(source) & FileAttributes.ReparsePoint) != 0) throw new InvalidDataException("不能删除重定向目录。");
-        string deleted = Path.Combine(Root, ".deleted"); Directory.CreateDirectory(deleted);
-        Directory.Move(source, Path.Combine(deleted, id + "-" + Guid.NewGuid().ToString("N")));
+        if (!ScopedDataFiles.HasFolder(source)) return;
+        if (!ScopedDataFiles.IsScoped(source) && (File.GetAttributes(source) & FileAttributes.ReparsePoint) != 0) throw new InvalidDataException("不能删除重定向目录。");
+        string deleted = Path.Combine(Root, ".deleted"); ScopedDataFiles.EnsureFolder(deleted);
+        ScopedDataFiles.MoveFolder(source, Path.Combine(deleted, id + "-" + Guid.NewGuid().ToString("N")));
         }
     }
     public void Save(CoopWorld world, byte[]? run)
@@ -149,7 +151,8 @@ public sealed class CoopStorage(string root)
         using (UiPerformance.Measure(UiPerformance.Work.CoopSerialize)) bytes = CoopJson.PublicBytes(world.CheckpointHeader(id));
         lock (Work(world.Id).Gate)
         {
-        Directory.CreateDirectory(checkpoint);
+        using var update = ScopedDataFiles.BeginUpdate(dir);
+        ScopedDataFiles.EnsureFolder(checkpoint);
         using (UiPerformance.Measure(UiPerformance.Work.CoopWriteWorld)) Durable(Path.Combine(checkpoint, "world.json"), bytes);
         if (run != null) using (UiPerformance.Measure(UiPerformance.Work.CoopWriteRun)) Durable(Path.Combine(checkpoint, "run.bin"), run);
         Manifest manifest;
@@ -158,16 +161,20 @@ public sealed class CoopStorage(string root)
         using (UiPerformance.Measure(UiPerformance.Work.CoopManifest))
         {
             Durable(next, CoopJson.Bytes(manifest));
-            if (File.Exists(current)) File.Replace(next, current, Path.Combine(dir, "previous.json"));
-            else File.Move(next, current);
+            if (ScopedDataFiles.IsScoped(current)) {
+                if (ScopedDataFiles.Exists(current)) ScopedDataFiles.Copy(current, Path.Combine(dir, "previous.json"), true);
+                ScopedDataFiles.Move(next, current, true);
+            }
+            else if (File.Exists(current)) File.Replace(next, current, Path.Combine(dir, "previous.json"));
+            else ScopedDataFiles.Move(next, current);
         }
         // 保留当前与上一份完整检查点，不无限积累每次操作的副本。
         using var cleanup = UiPerformance.Measure(UiPerformance.Work.CoopCleanup);
         var keep = new HashSet<string> { id };
-        try { keep.Add(CoopJson.Read<Manifest>(File.ReadAllBytes(Path.Combine(dir, "previous.json"))).Directory); } catch { }
-        foreach (var old in Directory.GetDirectories(dir))
+        try { keep.Add(CoopJson.Read<Manifest>(ScopedDataFiles.ReadAllBytes(Path.Combine(dir, "previous.json"))).Directory); } catch { }
+        foreach (var old in ScopedDataFiles.Folders(dir))
             if (Guid.TryParseExact(Path.GetFileName(old), "N", out _) && !keep.Contains(Path.GetFileName(old)))
-                try { Directory.Delete(old, true); } catch { }
+                try { ScopedDataFiles.DeleteFolder(old); } catch { }
         }
     }
     public Checkpoint Load(string id)
@@ -180,10 +187,10 @@ public sealed class CoopStorage(string root)
         {
             try
             {
-                var m = CoopJson.Read<Manifest>(File.ReadAllBytes(Path.Combine(dir, name)));
+                var m = CoopJson.Read<Manifest>(ScopedDataFiles.ReadAllBytes(Path.Combine(dir, name)));
                 if (!Guid.TryParseExact(m.Directory, "N", out _)) continue;
-                string cp = Path.Combine(dir, m.Directory); byte[] bytes = File.ReadAllBytes(Path.Combine(cp, "world.json"));
-                byte[]? run = m.RunHash.Length == 0 ? null : File.ReadAllBytes(Path.Combine(cp, "run.bin"));
+                string cp = Path.Combine(dir, m.Directory); byte[] bytes = ScopedDataFiles.ReadAllBytes(Path.Combine(cp, "world.json"));
+                byte[]? run = m.RunHash.Length == 0 ? null : ScopedDataFiles.ReadAllBytes(Path.Combine(cp, "run.bin"));
                 candidates.Add((m, bytes, run));
             }
             catch (Exception e) when (e is IOException or JsonException or InvalidDataException) { }
@@ -207,6 +214,7 @@ public sealed class CoopStorage(string root)
     }
     private static void Durable(string file, byte[] bytes)
     {
+        if (ScopedDataFiles.IsScoped(file)) { ScopedDataFiles.WriteAllBytes(file, bytes); return; }
         using var stream = new FileStream(file, FileMode.Create, FileAccess.Write, FileShare.None, 65536, FileOptions.WriteThrough);
         stream.Write(bytes); stream.Flush(true);
     }

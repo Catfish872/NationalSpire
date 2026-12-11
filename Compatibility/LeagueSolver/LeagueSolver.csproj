@@ -13,16 +13,22 @@
   <Import Project="EnginePackage.targets" />
   <ItemGroup>
     <Compile Include="../../LeagueOwnTurnLoss.cs" Link="LeagueOwnTurnLoss.cs" />
-    <Reference Include="CombatSolver" HintPath="$(EngineRoot)/solver/CombatSolver.dll" Private="false" />
+    <Reference Include="NationalSpire.CombatKernel" HintPath="$(PackageRoot)/$(KernelFile)" Private="false" />
     <Reference Include="0Harmony" HintPath="$(Sts2DataDir)/0Harmony.dll" Private="false" />
     <Reference Include="sts2" HintPath="$(Sts2DataDir)/sts2.dll" Private="false" />
     <Reference Include="GodotSharp" HintPath="$(Sts2DataDir)/GodotSharp.dll" Private="false" />
+    <PackageDownload Include="Microsoft.NET.ILLink.Tasks" Version="[9.0.12]" />
     <PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="all" />
-    <Publicize Include="CombatSolver" IncludeVirtualMembers="false" IncludeCompilerGeneratedMembers="false" />
+    <Publicize Include="NationalSpire.CombatKernel" IncludeVirtualMembers="false" IncludeCompilerGeneratedMembers="false" />
   </ItemGroup>
   <Target Name="RemoveGodotGenerators" BeforeTargets="CoreCompile">
     <ItemGroup>
       <Analyzer Remove="@(Analyzer)" Condition="'%(Analyzer.Filename)' == 'Godot.SourceGenerators'" />
     </ItemGroup>
+  </Target>
+  <Target Name="LinkLeagueEngine" AfterTargets="Build" Inputs="$(TargetPath);$(PackageRoot)/$(KernelFile);$(MSBuildProjectDirectory)/LinkLeagueKernel.ps1;$(MSBuildProjectDirectory)/KernelRoots.xml;$(MSBuildProjectDirectory)/KernelSubstitutions.xml" Outputs="$(TargetDir)$(KernelFile);$(TargetDir)CombatSolver-LICENSE.txt;$(TargetDir)CombatSolver-THIRD_PARTY_NOTICES.txt">
+    <Exec Command="pwsh -NoProfile -File &quot;$(MSBuildProjectDirectory)/LinkLeagueKernel.ps1&quot; -UpstreamProject &quot;$(KernelRoot)/CombatSolver.csproj&quot; -Linker &quot;$(NuGetPackageRoot)/microsoft.net.illink.tasks/9.0.12/tools/net9.0/illink.dll&quot; -Adapter &quot;$(TargetPath)&quot; -Kernel &quot;$(PackageRoot)/$(KernelFile)&quot; -GameDir &quot;$(Sts2Dir)&quot; -Output &quot;$(TargetDir)$(KernelFile)&quot;" />
+    <Copy SourceFiles="$(KernelRoot)/LICENSE" DestinationFiles="$(TargetDir)CombatSolver-LICENSE.txt" />
+    <Copy SourceFiles="$(KernelRoot)/THIRD_PARTY_NOTICES.md" DestinationFiles="$(TargetDir)CombatSolver-THIRD_PARTY_NOTICES.txt" />
   </Target>
 </Project>

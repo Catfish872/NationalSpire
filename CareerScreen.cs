@@ -1104,7 +1104,7 @@ public partial class CareerScreen : Control, IScreenContext
         actions.AddThemeConstantOverride("h_separation",10); actions.AddThemeConstantOverride("v_separation",8); db.AddChild(actions);
         actions.AddChild(Button("切换、导入与导出生涯", OpenCareerLibrary, 208));
         actions.AddChild(Button("刷新游戏战绩", () => { PlayerArchive.Invalidate(); Notice("游戏战绩已刷新。", false); }, 156));
-        var export = Button("导出问题报告", () => { try { ShowDiagnosticFile(CareerStore.ExportDiagnostics()); } catch (Exception e) { GD.PushWarning(e.ToString()); Notice("问题报告未能保存，请检查文件夹的写入权限。", true); } }, 156);
+        var export = Button("导出问题报告", () => { try { ShowExportFile(CareerStore.ExportDiagnostics()); } catch (Exception e) { GD.PushWarning(e.ToString()); Notice("问题报告未能保存，请检查文件夹的写入权限。", true); } }, 156);
         export.TooltipText = "打包当前生涯、运行日志和近期 AI 对话，供反馈问题时附上。密钥会自动隐藏。";
         actions.AddChild(export);
         actions.AddChild(Button("重置当前生涯", () => { _confirmReset = true; Render(); }, 156));

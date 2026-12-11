@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../SOURCE_MAP.md)
 
-源码 SHA-256：`3AB50E1BBD8547A11EDB12EE458043A5A4F006BAC5BAF0953E89004FEB1535B7`。来源：[源码](../../AiSettingsPanel.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`A8D3332CD43B7F4C13900E3BF93AD8F3E89ACBC12D054A9E4951BFF5669BFAB0`。来源：[源码](../../AiSettingsPanel.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -118,7 +118,7 @@ internal static readonly int[] RivalLevels = [100,1000,10000];
 
 **调用者：** [`Connections()`](NpcGenerationScreen.cs.md#symbol-8d81b4fdb19f)；[`NationalSpire.AiSettingsPanel.Build(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?)`](AiSettingsPanel.cs.md#symbol-8fb9cbc85381)
 
-**调用：** [`Button(string, System.Action)`](AiSettingsPanel.cs.md#symbol-d482ee858c30)；[`CommitProfile()`](AiSettingsPanel.cs.md#symbol-1775dfc3d79a)；[`Current()`](AiSettingsPanel.cs.md#symbol-53fd03c97673)；[`Dirty()`](AiSettingsPanel.cs.md#symbol-103ee1fa0510)；[`FilterModels()`](AiSettingsPanel.cs.md#symbol-721049da4f26)；[`Input(string, string, string)`](AiSettingsPanel.cs.md#symbol-578f800a6ad0)；[`InvalidateModels()`](AiSettingsPanel.cs.md#symbol-3cca71ead418)；[`Load(string, bool)`](AiSettingsPanel.cs.md#symbol-f044eec7c485)；[`NationalSpire.AiRouting.Ensure(NationalSpire.AiOptions)`](AiRouting.cs.md#symbol-7a203ffde56e)；[`NationalSpire.AiService.FailureReason(System.Exception)`](AiService.cs.md#symbol-a50bcbf6dda5)；[`NationalSpire.AiService.FetchModelsAsync(string, string?, string)`](AiModels.cs.md#symbol-142ecf753d1d)；[`NationalSpire.AiService.HasProfileKey(string)`](AiService.cs.md#symbol-79f735f59baf)；[`NationalSpire.AiService.ProfileKey(string)`](AiService.cs.md#symbol-96c9adf50cfa)；[`NationalSpire.AiSettingsPanel.Columns(Godot.VBoxContainer)`](AiSettingsPanel.cs.md#symbol-c1842fa7a32e)；[`NationalSpire.AiTaskRoutePicker.Configure(NationalSpire.AiOptions, string, System.Action, System.Action<string, bool>)`](AiTaskRoutePicker.cs.md#symbol-7a35c2ddf3d1)；[`NationalSpire.PlayerFacingText.AiStatus(string)`](PlayerFacingText.cs.md#symbol-6179a4a56aad)；[`NationalSpire.PlayerFacingText.LongError(string)`](PlayerFacingText.cs.md#symbol-f9422d3b8971)；[`Number(string, string, int, int, int, System.Action<int>)`](AiSettingsPanel.cs.md#symbol-185a628b9480)；[`RefreshProfiles()`](AiSettingsPanel.cs.md#symbol-01b2ed7fba1d)；[`RefreshRoutes()`](AiSettingsPanel.cs.md#symbol-8253e29fb1a6)；[`Save()`](AiSettingsPanel.cs.md#symbol-bc2a2e9d0b43)；[`Switch(System.Action)`](AiSettingsPanel.cs.md#symbol-d155806084de)；[`Text(string)`](AiSettingsPanel.cs.md#symbol-88dc9a4b46ff)；`Godot.CheckBox.CheckBox()`；`Godot.Control.AddThemeColorOverride(Godot.StringName, Godot.Color)`；`Godot.Control.AddThemeFontSizeOverride(Godot.StringName, int)`；`Godot.GodotObject.IsInstanceValid(Godot.GodotObject?)`；`Godot.GodotObject.IsQueuedForDeletion()`；`Godot.HBoxContainer.HBoxContainer()`；`Godot.Label.Label()`；`Godot.LineEdit.LineEdit()`；`Godot.Node.AddChild(Godot.Node, bool, Godot.Node.InternalMode)`；`Godot.OptionButton.GetItemMetadata(int)`；`Godot.OptionButton.OptionButton()`；`Godot.TextEdit.TextEdit()`；`Godot.Variant.AsString()`；`Godot.VBoxContainer.VBoxContainer()`；`Godot.Vector2.Vector2(float, float)`；`NationalSpire.AiTaskRoutePicker.AiTaskRoutePicker()`；`NationalSpire.BroadcastButton.BroadcastButton()`；`string.IsNullOrWhiteSpace(string?)`；`string.Trim()`；`System.Action.Invoke()`（委托实际目标见流程文档）；`System.Action<T>.Invoke(T)`（委托实际目标见流程文档）；`System.Action<T1, T2>.Invoke(T1, T2)`（委托实际目标见流程文档）；`System.Collections.Generic.Dictionary<TKey, TValue>.ContainsKey(TKey)`；`System.Collections.Generic.List<T>.Add(T)`；`System.Collections.Generic.List<T>.List()`
+**调用：** [`Button(string, System.Action)`](AiSettingsPanel.cs.md#symbol-d482ee858c30)；[`CommitProfile()`](AiSettingsPanel.cs.md#symbol-3eed45268f45)；[`Current()`](AiSettingsPanel.cs.md#symbol-644b3a9164bb)；[`Dirty()`](AiSettingsPanel.cs.md#symbol-51324090e187)；[`FilterModels()`](AiSettingsPanel.cs.md#symbol-f53b1f7010a4)；[`Input(string, string, string)`](AiSettingsPanel.cs.md#symbol-578f800a6ad0)；[`InvalidateModels()`](AiSettingsPanel.cs.md#symbol-b6599d9cbfef)；[`Load(string, bool)`](AiSettingsPanel.cs.md#symbol-c6f5bf01adfa)；[`NationalSpire.AiRouting.Ensure(NationalSpire.AiOptions)`](AiRouting.cs.md#symbol-7a203ffde56e)；[`NationalSpire.AiService.FailureReason(System.Exception)`](AiService.cs.md#symbol-a50bcbf6dda5)；[`NationalSpire.AiService.FetchModelsAsync(string, string?, string)`](AiModels.cs.md#symbol-142ecf753d1d)；[`NationalSpire.AiService.HasProfileKey(string)`](AiService.cs.md#symbol-79f735f59baf)；[`NationalSpire.AiService.ProfileKey(string)`](AiService.cs.md#symbol-96c9adf50cfa)；[`NationalSpire.AiSettingsPanel.Columns(Godot.VBoxContainer)`](AiSettingsPanel.cs.md#symbol-c1842fa7a32e)；[`NationalSpire.AiTaskRoutePicker.Configure(NationalSpire.AiOptions, string, System.Action, System.Action<string, bool>)`](AiTaskRoutePicker.cs.md#symbol-7a35c2ddf3d1)；[`NationalSpire.PlayerFacingText.AiStatus(string)`](PlayerFacingText.cs.md#symbol-6179a4a56aad)；[`NationalSpire.PlayerFacingText.LongError(string)`](PlayerFacingText.cs.md#symbol-f9422d3b8971)；[`Number(string, string, int, int, int, System.Action<int>)`](AiSettingsPanel.cs.md#symbol-185a628b9480)；[`RefreshProfiles()`](AiSettingsPanel.cs.md#symbol-9b80e5e373b7)；[`RefreshRoutes()`](AiSettingsPanel.cs.md#symbol-09b0249aa6cc)；[`Save()`](AiSettingsPanel.cs.md#symbol-bc2a2e9d0b43)；[`Switch(System.Action)`](AiSettingsPanel.cs.md#symbol-e9fa873cf2f9)；[`Text(string)`](AiSettingsPanel.cs.md#symbol-88dc9a4b46ff)；`Godot.CheckBox.CheckBox()`；`Godot.Control.AddThemeColorOverride(Godot.StringName, Godot.Color)`；`Godot.Control.AddThemeFontSizeOverride(Godot.StringName, int)`；`Godot.GodotObject.IsInstanceValid(Godot.GodotObject?)`；`Godot.GodotObject.IsQueuedForDeletion()`；`Godot.HBoxContainer.HBoxContainer()`；`Godot.Label.Label()`；`Godot.LineEdit.LineEdit()`；`Godot.Node.AddChild(Godot.Node, bool, Godot.Node.InternalMode)`；`Godot.OptionButton.GetItemMetadata(int)`；`Godot.OptionButton.OptionButton()`；`Godot.TextEdit.TextEdit()`；`Godot.Variant.AsString()`；`Godot.VBoxContainer.VBoxContainer()`；`Godot.Vector2.Vector2(float, float)`；`NationalSpire.AiTaskRoutePicker.AiTaskRoutePicker()`；`NationalSpire.BroadcastButton.BroadcastButton()`；`string.IsNullOrWhiteSpace(string?)`；`string.Trim()`；`System.Action.Invoke()`（委托实际目标见流程文档）；`System.Action<T>.Invoke(T)`（委托实际目标见流程文档）；`System.Action<T1, T2>.Invoke(T1, T2)`（委托实际目标见流程文档）；`System.Collections.Generic.Dictionary<TKey, TValue>.ContainsKey(TKey)`；`System.Collections.Generic.List<T>.Add(T)`；`System.Collections.Generic.List<T>.List()`
 
 **字段、属性、事件及方法组引用：** `(string Id, string Name).Id`；`Button(string, System.Action)`；`CommitProfile()`；`Current()`；`Dirty()`；`FilterModels()`；`Input(string, string, string)`；`InvalidateModels()`；`Load(string, bool)`；`NationalSpire.AiConnectionProfile.Endpoint`；`NationalSpire.AiConnectionProfile.Model`；`NationalSpire.AiConnectionProfile.Name`；`NationalSpire.AiOptions.ConnectionProfiles`；`NationalSpire.AiOptions.Enabled`；`NationalSpire.AiOptions.MaxConcurrentRequests`；`NationalSpire.AiOptions.MaximumNewsPostCount`；`NationalSpire.AiOptions.MaxNewsPosts`；`NationalSpire.AiOptions.MinimumIntervalSeconds`；`NationalSpire.AiOptions.RequestTimeoutMinutes`；`NationalSpire.AiOptions.TaskProfiles`；`NationalSpire.AiRouting.Default`；`NationalSpire.AiRouting.Ensure(NationalSpire.AiOptions)`；`NationalSpire.AiRouting.Tasks`；`NationalSpire.AiService.FailureReason(System.Exception)`；`NationalSpire.AiService.FetchModelsAsync(string, string?, string)`；`NationalSpire.AiService.HasProfileKey(string)`；`NationalSpire.AiService.ProfileKey(string)`；`NationalSpire.AiService.Status`；`NationalSpire.AiSettingsPanel.Columns(Godot.VBoxContainer)`；`NationalSpire.AiTaskRoutePicker.Configure(NationalSpire.AiOptions, string, System.Action, System.Action<string, bool>)`；`NationalSpire.CareerVisuals.Gold`；`NationalSpire.PlayerFacingText.AiStatus(string)`；`NationalSpire.PlayerFacingText.LongError(string)`；`Number(string, string, int, int, int, System.Action<int>)`；`RefreshProfiles()`；`RefreshRoutes()`；`Save()`；`Switch(System.Action)`；`Text(string)`
 
@@ -215,7 +215,7 @@ internal static readonly int[] RivalLevels = [100,1000,10000];
 - `Text(string)`；输入表达式：`Text("当前状态：" + PlayerFacingText.AiStatus(AiService.Status))`；返回值紧邻使用处：`EqualsValueClauseSyntax: = Text("当前状态：" + PlayerFacingText.AiStatus(AiService.Status))`
 - `Text(string)`；输入表达式：`Text("连接方案")`；返回值紧邻使用处：`MemberAccessExpressionSyntax: Text("连接方案").AddThemeColorOverride`
 - `Text(string)`；输入表达式：`Text("使用当前填写的密钥查询，留空时使用已保存密钥。")`；返回值紧邻使用处：`EqualsValueClauseSyntax: = Text("使用当前填写的密钥查询，留空时使用已保存密钥。")`
-- `Text(string)`；输入表达式：`Text("API 密钥（加密保存在本机）")`；返回值紧邻使用处：`ExpressionStatementSyntax: Text("API 密钥（加密保存在本机）");`
+- `Text(string)`；输入表达式：`Text("API 密钥（仅保存在本机）")`；返回值紧邻使用处：`ExpressionStatementSyntax: Text("API 密钥（仅保存在本机）");`
 
 **赋值（含属性/字段和局部值）：**
 
@@ -474,7 +474,7 @@ internal static readonly int[] RivalLevels = [100,1000,10000];
 
 来源：源码第 96 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`CommitProfile()`](AiSettingsPanel.cs.md#symbol-1775dfc3d79a)
+**调用者：** [`CommitProfile()`](AiSettingsPanel.cs.md#symbol-3eed45268f45)
 
 **调用：** [`NationalSpire.AiService.HasProfileKey(string)`](AiService.cs.md#symbol-79f735f59baf)；[`NationalSpire.AiService.PersistKey(string, string)`](AiService.cs.md#symbol-017daf4a239c)；`string.IsNullOrWhiteSpace(string?)`；`string.Trim()`；`System.Action<T1, T2>.Invoke(T1, T2)`（委托实际目标见流程文档）
 
@@ -495,7 +495,7 @@ internal static readonly int[] RivalLevels = [100,1000,10000];
 - `key!.Text` = `""`
 - `key.PlaceholderText` = `AiService.HasProfileKey(selected) ? "已保存，留空保留当前密钥" : "请输入 API 密钥"`
 
-<a id="symbol-721049da4f26"></a>
+<a id="symbol-f53b1f7010a4"></a>
 
 ## `FilterModels() — void FilterModels()`
 
@@ -523,13 +523,13 @@ internal static readonly int[] RivalLevels = [100,1000,10000];
 - `filtered` = `models.Where(m => m.Contains(filter.Text.Trim(), StringComparison.OrdinalIgnoreCase)).ToArray()`
 - `picker.Disabled` = `filtered.Length == 0`
 
-<a id="symbol-3cca71ead418"></a>
+<a id="symbol-b6599d9cbfef"></a>
 
 ## `InvalidateModels() — void InvalidateModels()`
 
 来源：源码第 137 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`Load(string, bool)`](AiSettingsPanel.cs.md#symbol-f044eec7c485)；[`NationalSpire.AiSettingsPanel.BuildConnections(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action?, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?, System.Action<System.Func<bool>>?, string, System.Action<string>?)`](AiSettingsPanel.cs.md#symbol-b76dbe11f063)
+**调用者：** [`Load(string, bool)`](AiSettingsPanel.cs.md#symbol-c6f5bf01adfa)；[`NationalSpire.AiSettingsPanel.BuildConnections(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action?, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?, System.Action<System.Func<bool>>?, string, System.Action<string>?)`](AiSettingsPanel.cs.md#symbol-b76dbe11f063)
 
 **调用：** 无已绑定显式调用。
 
@@ -545,7 +545,7 @@ internal static readonly int[] RivalLevels = [100,1000,10000];
 - `models` = `[]`
 - `modelStatus.Text` = `"地址或密钥已修改，请重新获取模型列表。"`
 
-<a id="symbol-53fd03c97673"></a>
+<a id="symbol-644b3a9164bb"></a>
 
 ## `Current() — bool Current()`
 
@@ -566,7 +566,7 @@ internal static readonly int[] RivalLevels = [100,1000,10000];
 **赋值（含属性/字段和局部值）：**
 
 
-<a id="symbol-1775dfc3d79a"></a>
+<a id="symbol-3eed45268f45"></a>
 
 ## `CommitProfile() — bool CommitProfile()`
 
@@ -574,7 +574,7 @@ internal static readonly int[] RivalLevels = [100,1000,10000];
 
 **调用者：** [`NationalSpire.AiSettingsPanel.BuildConnections(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action?, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?, System.Action<System.Func<bool>>?, string, System.Action<string>?)`](AiSettingsPanel.cs.md#symbol-b76dbe11f063)
 
-**调用：** [`CommitKey()`](AiSettingsPanel.cs.md#symbol-ab639b5e3e54)；[`NationalSpire.AiService.HasProfileKey(string)`](AiService.cs.md#symbol-79f735f59baf)；[`NationalSpire.Diagnostics.Record(string, object)`](Diagnostics.cs.md#symbol-1b5632793cd0)；[`RefreshProfiles()`](AiSettingsPanel.cs.md#symbol-01b2ed7fba1d)；[`RefreshRoutes()`](AiSettingsPanel.cs.md#symbol-8253e29fb1a6)；`NationalSpire.AiConnectionProfile.AiConnectionProfile()`；`string.IsNullOrWhiteSpace(string?)`；`string.Trim()`；`System.Action.Invoke()`（委托实际目标见流程文档）；`System.Action<T1, T2>.Invoke(T1, T2)`（委托实际目标见流程文档）；`System.ArgumentException.ArgumentException(string?)`；`System.Collections.Generic.Dictionary<TKey, TValue>.Remove(TKey)`；`System.Collections.Generic.IEnumerable<TSource>.Any<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>.GetValueOrDefault<TKey, TValue>(TKey)`；`System.Exception.GetType()`；`System.Func<TResult>.Invoke()`（委托实际目标见流程文档）；`System.Uri.TryCreate(string?, System.UriKind, out System.Uri?)`
+**调用：** [`CommitKey()`](AiSettingsPanel.cs.md#symbol-ab639b5e3e54)；[`NationalSpire.AiService.HasProfileKey(string)`](AiService.cs.md#symbol-79f735f59baf)；[`NationalSpire.Diagnostics.Record(string, object)`](Diagnostics.cs.md#symbol-1b5632793cd0)；[`RefreshProfiles()`](AiSettingsPanel.cs.md#symbol-9b80e5e373b7)；[`RefreshRoutes()`](AiSettingsPanel.cs.md#symbol-09b0249aa6cc)；`NationalSpire.AiConnectionProfile.AiConnectionProfile()`；`string.IsNullOrWhiteSpace(string?)`；`string.Trim()`；`System.Action.Invoke()`（委托实际目标见流程文档）；`System.Action<T1, T2>.Invoke(T1, T2)`（委托实际目标见流程文档）；`System.ArgumentException.ArgumentException(string?)`；`System.Collections.Generic.Dictionary<TKey, TValue>.Remove(TKey)`；`System.Collections.Generic.IEnumerable<TSource>.Any<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>.GetValueOrDefault<TKey, TValue>(TKey)`；`System.Exception.GetType()`；`System.Func<TResult>.Invoke()`（委托实际目标见流程文档）；`System.Uri.TryCreate(string?, System.UriKind, out System.Uri?)`
 
 **字段、属性、事件及方法组引用：** `<anonymous type: bool enabled, bool available>.available`；`<anonymous type: bool enabled, bool available>.enabled`；`<anonymous type: bool enteredCredential, bool available>.available`；`<anonymous type: bool enteredCredential, bool available>.enteredCredential`；`<anonymous type: string error>.error`；`<anonymous type: string reason>.reason`；`CommitKey()`；`NationalSpire.AiConnectionProfile.Endpoint`；`NationalSpire.AiConnectionProfile.Model`；`NationalSpire.AiConnectionProfile.Name`；`NationalSpire.AiOptions.ConnectionProfiles`；`NationalSpire.AiOptions.Enabled`；`NationalSpire.AiOptions.Endpoint`；`NationalSpire.AiOptions.Model`；`NationalSpire.AiRouting.Default`；`NationalSpire.AiService.HasKey`；`NationalSpire.AiService.HasProfileKey(string)`；`NationalSpire.Diagnostics.Record(string, object)`；`RefreshProfiles()`；`RefreshRoutes()`
 
@@ -622,13 +622,13 @@ internal static readonly int[] RivalLevels = [100,1000,10000];
 - `options.Model` = `prior.Model`
 - `valid` = `false`
 
-<a id="symbol-8253e29fb1a6"></a>
+<a id="symbol-09b0249aa6cc"></a>
 
 ## `RefreshRoutes() — void RefreshRoutes()`
 
 来源：源码第 222 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`CommitProfile()`](AiSettingsPanel.cs.md#symbol-1775dfc3d79a)；[`Load(string, bool)`](AiSettingsPanel.cs.md#symbol-f044eec7c485)；[`NationalSpire.AiSettingsPanel.BuildConnections(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action?, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?, System.Action<System.Func<bool>>?, string, System.Action<string>?)`](AiSettingsPanel.cs.md#symbol-b76dbe11f063)
+**调用者：** [`CommitProfile()`](AiSettingsPanel.cs.md#symbol-3eed45268f45)；[`Load(string, bool)`](AiSettingsPanel.cs.md#symbol-c6f5bf01adfa)；[`NationalSpire.AiSettingsPanel.BuildConnections(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action?, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?, System.Action<System.Func<bool>>?, string, System.Action<string>?)`](AiSettingsPanel.cs.md#symbol-b76dbe11f063)
 
 **调用：** [`NationalSpire.AiTaskRoutePicker.Refresh()`](AiTaskRoutePicker.cs.md#symbol-8a208d29fd78)
 
@@ -644,13 +644,13 @@ internal static readonly int[] RivalLevels = [100,1000,10000];
 - `loading` = `false`
 - `loading` = `true`
 
-<a id="symbol-01b2ed7fba1d"></a>
+<a id="symbol-9b80e5e373b7"></a>
 
 ## `RefreshProfiles() — void RefreshProfiles()`
 
 来源：源码第 228 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`CommitProfile()`](AiSettingsPanel.cs.md#symbol-1775dfc3d79a)；[`Load(string, bool)`](AiSettingsPanel.cs.md#symbol-f044eec7c485)；[`NationalSpire.AiSettingsPanel.BuildConnections(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action?, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?, System.Action<System.Func<bool>>?, string, System.Action<string>?)`](AiSettingsPanel.cs.md#symbol-b76dbe11f063)；[`Switch(System.Action)`](AiSettingsPanel.cs.md#symbol-d155806084de)
+**调用者：** [`CommitProfile()`](AiSettingsPanel.cs.md#symbol-3eed45268f45)；[`Load(string, bool)`](AiSettingsPanel.cs.md#symbol-c6f5bf01adfa)；[`NationalSpire.AiSettingsPanel.BuildConnections(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action?, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?, System.Action<System.Func<bool>>?, string, System.Action<string>?)`](AiSettingsPanel.cs.md#symbol-b76dbe11f063)；[`Switch(System.Action)`](AiSettingsPanel.cs.md#symbol-e9fa873cf2f9)
 
 **调用：** `Godot.OptionButton.AddItem(string, int)`；`Godot.OptionButton.Clear()`；`Godot.OptionButton.Select(int)`；`Godot.OptionButton.SetItemMetadata(int, Godot.Variant)`
 
@@ -670,13 +670,13 @@ internal static readonly int[] RivalLevels = [100,1000,10000];
 - `loading` = `false`
 - `loading` = `true`
 
-<a id="symbol-103ee1fa0510"></a>
+<a id="symbol-51324090e187"></a>
 
 ## `Dirty() — bool Dirty()`
 
 来源：源码第 236 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`NationalSpire.AiSettingsPanel.BuildConnections(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action?, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?, System.Action<System.Func<bool>>?, string, System.Action<string>?)`](AiSettingsPanel.cs.md#symbol-b76dbe11f063)；[`Switch(System.Action)`](AiSettingsPanel.cs.md#symbol-d155806084de)
+**调用者：** [`NationalSpire.AiSettingsPanel.BuildConnections(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action?, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?, System.Action<System.Func<bool>>?, string, System.Action<string>?)`](AiSettingsPanel.cs.md#symbol-b76dbe11f063)；[`Switch(System.Action)`](AiSettingsPanel.cs.md#symbol-e9fa873cf2f9)
 
 **调用：** `string.IsNullOrWhiteSpace(string?)`
 
@@ -689,7 +689,7 @@ internal static readonly int[] RivalLevels = [100,1000,10000];
 **赋值（含属性/字段和局部值）：**
 
 
-<a id="symbol-f044eec7c485"></a>
+<a id="symbol-c6f5bf01adfa"></a>
 
 ## `Load(string, bool) — void Load(string id, bool fresh)`
 
@@ -697,7 +697,7 @@ internal static readonly int[] RivalLevels = [100,1000,10000];
 
 **调用者：** [`NationalSpire.AiSettingsPanel.BuildConnections(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action?, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?, System.Action<System.Func<bool>>?, string, System.Action<string>?)`](AiSettingsPanel.cs.md#symbol-b76dbe11f063)
 
-**调用：** [`InvalidateModels()`](AiSettingsPanel.cs.md#symbol-3cca71ead418)；[`NationalSpire.AiRouting.NextName(NationalSpire.AiOptions)`](AiRouting.cs.md#symbol-761de1a86dc4)；[`NationalSpire.AiService.ProfileKey(string)`](AiService.cs.md#symbol-96c9adf50cfa)；[`RefreshProfiles()`](AiSettingsPanel.cs.md#symbol-01b2ed7fba1d)；[`RefreshRoutes()`](AiSettingsPanel.cs.md#symbol-8253e29fb1a6)；`string.IsNullOrWhiteSpace(string?)`；`System.Action<T>.Invoke(T)`（委托实际目标见流程文档）；`System.Guid.NewGuid()`；`System.Guid.ToString(string?)`
+**调用：** [`InvalidateModels()`](AiSettingsPanel.cs.md#symbol-b6599d9cbfef)；[`NationalSpire.AiRouting.NextName(NationalSpire.AiOptions)`](AiRouting.cs.md#symbol-761de1a86dc4)；[`NationalSpire.AiService.ProfileKey(string)`](AiService.cs.md#symbol-96c9adf50cfa)；[`RefreshProfiles()`](AiSettingsPanel.cs.md#symbol-9b80e5e373b7)；[`RefreshRoutes()`](AiSettingsPanel.cs.md#symbol-09b0249aa6cc)；`string.IsNullOrWhiteSpace(string?)`；`System.Action<T>.Invoke(T)`（委托实际目标见流程文档）；`System.Guid.NewGuid()`；`System.Guid.ToString(string?)`
 
 **字段、属性、事件及方法组引用：** `InvalidateModels()`；`NationalSpire.AiConnectionProfile.Endpoint`；`NationalSpire.AiConnectionProfile.Model`；`NationalSpire.AiConnectionProfile.Name`；`NationalSpire.AiOptions.ConnectionProfiles`；`NationalSpire.AiRouting.NextName(NationalSpire.AiOptions)`；`NationalSpire.AiService.ProfileKey(string)`；`RefreshProfiles()`；`RefreshRoutes()`
 
@@ -725,7 +725,7 @@ internal static readonly int[] RivalLevels = [100,1000,10000];
 - `profileName.Text` = `fresh ? AiRouting.NextName(options) : source.Name`
 - `selected` = `fresh ? Guid.NewGuid().ToString("N") : id`
 
-<a id="symbol-d155806084de"></a>
+<a id="symbol-e9fa873cf2f9"></a>
 
 ## `Switch(System.Action) — void Switch(Action action)`
 
@@ -733,7 +733,7 @@ internal static readonly int[] RivalLevels = [100,1000,10000];
 
 **调用者：** [`NationalSpire.AiSettingsPanel.BuildConnections(Godot.VBoxContainer, NationalSpire.AiOptions, System.Action, System.Action, System.Action?, System.Action<string, bool>, System.Action?, string, System.Action<System.Action>?, System.Action<System.Func<bool>>?, string, System.Action<string>?)`](AiSettingsPanel.cs.md#symbol-b76dbe11f063)
 
-**调用：** [`Dirty()`](AiSettingsPanel.cs.md#symbol-103ee1fa0510)；[`RefreshProfiles()`](AiSettingsPanel.cs.md#symbol-01b2ed7fba1d)；`System.Action.Invoke()`（委托实际目标见流程文档）；`System.Action<T>.Invoke(T)`（委托实际目标见流程文档）
+**调用：** [`Dirty()`](AiSettingsPanel.cs.md#symbol-51324090e187)；[`RefreshProfiles()`](AiSettingsPanel.cs.md#symbol-9b80e5e373b7)；`System.Action.Invoke()`（委托实际目标见流程文档）；`System.Action<T>.Invoke(T)`（委托实际目标见流程文档）
 
 **字段、属性、事件及方法组引用：** `Dirty()`；`RefreshProfiles()`
 

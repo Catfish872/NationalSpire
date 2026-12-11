@@ -29,11 +29,11 @@ public sealed record CareerTeamMember(string Id, string Name, string Character, 
 
 public partial class CareerScreen
 {
-    private void ShowDiagnosticFile(string path)
+    private void ShowExportFile(string path)
     {
-        var result = Godot.OS.ShellShowInFileManager(path);
+        PlayerExports.Reveal(path);
         if (Godot.GodotObject.IsInstanceValid(this))
-            Notice(result == Godot.Error.Ok ? "问题报告已导出，文件夹已打开。" : "报告已保存，文件夹未能打开：" + path, false);
+            Notice("文件已导出至 " + path, false);
     }
     private void AddMultiplayerReportButton(Godot.VBoxContainer box)
     {
@@ -43,7 +43,7 @@ public partial class CareerScreen
         {
             if (button == null || button.Disabled) return;
             button.Disabled = true; button.Text = session.Host ? "正在收集队友日志…" : "正在导出…";
-            try { ShowDiagnosticFile(await session.Export()); }
+            try { ShowExportFile(await session.Export()); }
             catch (Exception e) { if (Godot.GodotObject.IsInstanceValid(this)) Notice("报告导出失败：" + e.Message, true); }
             finally { if (Godot.GodotObject.IsInstanceValid(button)) { button.Disabled = false; button.Text = session.Host ? "导出全队问题报告" : "导出本机问题报告"; } }
         }, 280);

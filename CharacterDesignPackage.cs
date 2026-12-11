@@ -25,7 +25,7 @@ public static class CharacterDesignPackage
         public string Hash { get; set; } = "";
     }
     public sealed record Imported(CareerPerson Person, Manifest Metadata, PortraitDesign Design, Dictionary<string, byte[]> Images);
-    public static string Write(CareerData data, CareerPerson person, PlayerAvatar avatar, string directory, PortraitDesign? sourceDesign = null, DateSceneAssets? sourceAssets = null)
+    public static string Write(CareerData data, CareerPerson person, PlayerAvatar avatar, string? directory, PortraitDesign? sourceDesign = null, DateSceneAssets? sourceAssets = null)
     {
         var design = sourceDesign ?? PortraitDesignStore.Read(PortraitDesignStore.FilePath(data, person.Id), person.Id) ?? PortraitDesigns.Create(data, person.Id, person);
         if (PortraitDesigns.Error(design) is { } error) throw new InvalidDataException(error);
@@ -39,7 +39,7 @@ public static class CharacterDesignPackage
             {
                 if (!PortraitDesigns.SafeId(id)) throw new InvalidDataException("立绘编号无效。");
                 string file = $"sprites/{outfit}/{id}.png";
-                byte[] bytes = File.ReadAllBytes(DateSceneAssetStore.BlobPath(hash));
+                byte[] bytes = ScopedDataFiles.ReadAllBytes(DateSceneAssetStore.BlobPath(hash));
                 if (DateSceneAssetStore.Hash(bytes) != hash) throw new InvalidDataException("立绘缓存校验失败，请重新导入：" + id);
                 using var image = DateSceneAssetStore.ReadImage(bytes, true);
                 manifest.Sprites.Add(new() { Outfit = outfit, Id = id, Emotion = DateSceneAssetStore.EmotionForSprite(design, id) ?? id, File = file, Hash = hash }); images.Add(file, bytes);
@@ -48,17 +48,25 @@ public static class CharacterDesignPackage
         byte[] card = CharacterCardPng.Export(data, person, avatar);
         byte[] metadata = JsonSerializer.SerializeToUtf8Bytes(manifest, PortraitDesigns.Json);
         if (images.Count > 500 || images.Values.Sum(b => (long)b.Length) + card.Length + metadata.Length > MaxTotal || metadata.Length > MaxMetadata) throw new InvalidDataException("角色设计包过大，请精简立绘后重试。");
+        void WriteEntries(ZipArchive archive)
+        {
+            void Add(string file, byte[] bytes) { using var stream = archive.CreateEntry(file, CompressionLevel.Optimal).Open(); stream.Write(bytes); }
+            Add("character.png", card); Add("character-design.json", metadata);
+            foreach (var (file, bytes) in images) Add(file, bytes);
+        }
+        if (directory == null)
+            return PlayerExports.SaveZip("角色设计-" + person.PublicName, output =>
+            {
+                using var archive = new ZipArchive(output, ZipArchiveMode.Create, true);
+                WriteEntries(archive);
+            });
         Directory.CreateDirectory(directory);
         string safe = string.Concat(person.PublicName.Take(36).Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c));
         string path = Path.Combine(directory, "国运尖塔-角色设计-" + safe + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmssfff") + "-" + Guid.NewGuid().ToString("N")[..6] + ".zip"), temp = path + ".tmp";
         try
         {
             using (var archive = ZipFile.Open(temp, ZipArchiveMode.Create))
-            {
-                void Add(string file, byte[] bytes) { using var stream = archive.CreateEntry(file, CompressionLevel.Optimal).Open(); stream.Write(bytes); }
-                Add("character.png", card); Add("character-design.json", metadata);
-                foreach (var (file, bytes) in images) Add(file, bytes);
-            }
+                WriteEntries(archive);
             File.Move(temp, path); return path;
         }
         finally { if (File.Exists(temp)) File.Delete(temp); }
@@ -152,7 +160,7 @@ public static class CharacterDesignPackage
         }
         public Installation(CareerData data, string person, PortraitDesign design, DateSceneAssets assets)
         {
-            foreach (string path in new[] { PortraitDesignStore.FilePath(data, person), DateSceneAssetStore.PathFor(data, person) }) _before[path] = File.Exists(path) ? File.ReadAllBytes(path) : null;
+            foreach (string path in new[] { PortraitDesignStore.FilePath(data, person), DateSceneAssetStore.PathFor(data, person) }) _before[path] = ScopedDataFiles.Exists(path) ? ScopedDataFiles.ReadAllBytes(path) : null;
             try
             {
                 PortraitDesignStore.Save(PortraitDesignStore.FilePath(data, person), design);
@@ -166,8 +174,8 @@ public static class CharacterDesignPackage
             if (_committed) return;
             foreach (var (path, bytes) in _before)
             {
-                if (bytes == null) { if (File.Exists(path)) File.Delete(path); }
-                else { string temp = path + ".restore.tmp"; File.WriteAllBytes(temp, bytes); File.Move(temp, path, true); }
+                if (bytes == null) { if (ScopedDataFiles.Exists(path)) ScopedDataFiles.Delete(path); }
+                else { string temp = path + ".restore.tmp"; ScopedDataFiles.WriteAllBytes(temp, bytes); ScopedDataFiles.Move(temp, path, true); }
             }
             _committed = true;
         }

@@ -29,6 +29,9 @@ foreach ($entry in @(
     @('LICENSE-LUCIDE.txt', (Join-Path $repo 'Art/Affection/LICENSE-LUCIDE.txt')),
     @('BACKGROUND-SOURCES.txt', (Join-Path $repo 'date-backgrounds/SOURCES.txt'))
 )) { $files[$entry[0]] = [IO.File]::ReadAllBytes($entry[1]) }
+foreach ($name in @($manifest.extra_dlls) + @('CombatSolver-LICENSE.txt', 'CombatSolver-THIRD_PARTY_NOTICES.txt')) {
+    $files[$name] = [IO.File]::ReadAllBytes((Join-Path (Split-Path $DllPath) $name))
+}
 $utf8 = [Text.UTF8Encoding]::new($false)
 $files['BUILD-INFO.txt'] = $utf8.GetBytes(([ordered]@{
     version=$manifest.version; build=$BuildLabel; dllSha256=$dllHash
@@ -44,7 +47,7 @@ NationalSpire / GalTheSpire2 · $($manifest.version) 覆盖升级兼容版
 构建：$BuildLabel
 
 安装与升级
-1. 保存进度并退出《杀戮尖塔2》。
+1. 启用 RitsuLib 0.6.16 或更新版本，保存进度并退出《杀戮尖塔2》。
 2. 将此 ZIP 直接解压到游戏目录的 mods 文件夹，选择替换全部同名文件。
 3. 确认文件位置为 mods/NationalSpire/NationalSpire.dll，然后启动游戏。
 

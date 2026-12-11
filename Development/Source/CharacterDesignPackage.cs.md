@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../SOURCE_MAP.md)
 
-源码 SHA-256：`826701296DFD6033AFC506B29A6BA57C5B8DF28EC4E3F58D5F67FE4A2279AA66`。来源：[源码](../../CharacterDesignPackage.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`AB0B9081159D094A7FA1423962BDC91D38A5A3ED6FD244AB760A449F04DF74A6`。来源：[源码](../../CharacterDesignPackage.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -217,21 +217,18 @@ private bool _committed;
 
 <a id="symbol-a0889fe0f5f4"></a>
 
-## `NationalSpire.CharacterDesignPackage.Write(NationalSpire.CareerData, NationalSpire.CareerPerson, NationalSpire.PlayerAvatar, string, NationalSpire.PortraitDesign?, NationalSpire.DateSceneAssets?) — public static string Write(CareerData data, CareerPerson person, PlayerAvatar avatar, string directory, PortraitDesign? sourceDesign = null, DateSceneAssets? sourceAssets = null)`
+## `NationalSpire.CharacterDesignPackage.Write(NationalSpire.CareerData, NationalSpire.CareerPerson, NationalSpire.PlayerAvatar, string?, NationalSpire.PortraitDesign?, NationalSpire.DateSceneAssets?) — public static string Write(CareerData data, CareerPerson person, PlayerAvatar avatar, string? directory, PortraitDesign? sourceDesign = null, DateSceneAssets? sourceAssets = null)`
 
 来源：源码第 28 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.CareerScreen.OpenCharacterCardCore(NationalSpire.CareerData, string?, NationalSpire.CareerPerson?, NationalSpire.CharacterDesignPackage.Imported?)`](CharacterCardScreen.cs.md#symbol-c2fe452ad056)；[`NationalSpire.CareerScreen.OpenDateAssets(NationalSpire.CareerData, string)`](DateSceneAssetScreen.cs.md#symbol-a45b4a628cd5)
 
-**调用：** [`Add(string, byte[])`](CharacterDesignPackage.cs.md#symbol-8cd4ca879ff5)；[`NationalSpire.CharacterCardPng.Export(NationalSpire.CareerData, NationalSpire.CareerPerson, NationalSpire.PlayerAvatar)`](CharacterCardPng.cs.md#symbol-e9bb5cec943f)；[`NationalSpire.DateSceneAssetStore.BlobPath(string)`](DateSceneAssets.cs.md#symbol-1b33c2ffb1f6)；[`NationalSpire.DateSceneAssetStore.EmotionForSprite(NationalSpire.PortraitDesign, string)`](DateSceneAssets.cs.md#symbol-5b7cd1e95015)；[`NationalSpire.DateSceneAssetStore.Hash(byte[])`](DateSceneAssets.cs.md#symbol-e8871d339d39)；[`NationalSpire.DateSceneAssetStore.Read(NationalSpire.CareerData, string)`](DateSceneAssets.cs.md#symbol-57fe620f4cc9)；[`NationalSpire.DateSceneAssetStore.ReadImage(byte[], bool)`](DateSceneAssets.cs.md#symbol-5cd819ad6952)；[`NationalSpire.PortraitDesigns.Create(NationalSpire.CareerData, string, NationalSpire.CareerPerson?)`](PortraitDesign.cs.md#symbol-8afe4d7864a5)；[`NationalSpire.PortraitDesigns.Error(NationalSpire.PortraitDesign)`](PortraitDesign.cs.md#symbol-4591e55fbd90)；[`NationalSpire.PortraitDesigns.SafeId(string)`](PortraitDesign.cs.md#symbol-7497548faaf1)；[`NationalSpire.PortraitDesignStore.FilePath(NationalSpire.CareerData, string)`](PortraitDesignStore.cs.md#symbol-8db102d73ed8)；[`NationalSpire.PortraitDesignStore.Read(string, string)`](PortraitDesignStore.cs.md#symbol-2eeba99f517d)；`NationalSpire.CharacterDesignPackage.Binding.Binding()`；`NationalSpire.CharacterDesignPackage.Manifest.Manifest()`；`string.Concat<T>(System.Collections.Generic.IEnumerable<T>)`；`System.Collections.Generic.Dictionary<TKey, TValue>.Add(TKey, TValue)`；`System.Collections.Generic.Dictionary<TKey, TValue>.Dictionary()`；`System.Collections.Generic.IEnumerable<TSource>.Contains<TSource>(TSource)`；`System.Collections.Generic.IEnumerable<TSource>.Select<TSource, TResult>(System.Func<TSource, TResult>)`；`System.Collections.Generic.IEnumerable<TSource>.Sum<TSource>(System.Func<TSource, long>)`；`System.Collections.Generic.IEnumerable<TSource>.Take<TSource>(int)`；`System.Collections.Generic.List<T>.Add(T)`；`System.DateTime.ToString(string?)`；`System.Guid.NewGuid()`；`System.Guid.ToString(string?)`；`System.IO.Compression.ZipFile.Open(string, System.IO.Compression.ZipArchiveMode)`；`System.IO.Directory.CreateDirectory(string)`；`System.IO.File.Delete(string)`；`System.IO.File.Exists(string?)`；`System.IO.File.Move(string, string)`；`System.IO.File.ReadAllBytes(string)`；`System.IO.InvalidDataException.InvalidDataException(string?)`；`System.IO.Path.Combine(string, string)`；`System.IO.Path.GetInvalidFileNameChars()`；`System.Text.Json.JsonSerializer.SerializeToUtf8Bytes<TValue>(TValue, System.Text.Json.JsonSerializerOptions?)`
+**调用：** [`NationalSpire.CharacterCardPng.Export(NationalSpire.CareerData, NationalSpire.CareerPerson, NationalSpire.PlayerAvatar)`](CharacterCardPng.cs.md#symbol-e9bb5cec943f)；[`NationalSpire.DateSceneAssetStore.BlobPath(string)`](DateSceneAssets.cs.md#symbol-1b33c2ffb1f6)；[`NationalSpire.DateSceneAssetStore.EmotionForSprite(NationalSpire.PortraitDesign, string)`](DateSceneAssets.cs.md#symbol-5b7cd1e95015)；[`NationalSpire.DateSceneAssetStore.Hash(byte[])`](DateSceneAssets.cs.md#symbol-e8871d339d39)；[`NationalSpire.DateSceneAssetStore.Read(NationalSpire.CareerData, string)`](DateSceneAssets.cs.md#symbol-57fe620f4cc9)；[`NationalSpire.DateSceneAssetStore.ReadImage(byte[], bool)`](DateSceneAssets.cs.md#symbol-5cd819ad6952)；[`NationalSpire.PlayerExports.SaveZip(string, System.Action<System.IO.Stream>)`](PlayerExports.cs.md#symbol-f3fcaaf5784c)；[`NationalSpire.PortraitDesigns.Create(NationalSpire.CareerData, string, NationalSpire.CareerPerson?)`](PortraitDesign.cs.md#symbol-8afe4d7864a5)；[`NationalSpire.PortraitDesigns.Error(NationalSpire.PortraitDesign)`](PortraitDesign.cs.md#symbol-4591e55fbd90)；[`NationalSpire.PortraitDesigns.SafeId(string)`](PortraitDesign.cs.md#symbol-7497548faaf1)；[`NationalSpire.PortraitDesignStore.FilePath(NationalSpire.CareerData, string)`](PortraitDesignStore.cs.md#symbol-8db102d73ed8)；[`NationalSpire.PortraitDesignStore.Read(string, string)`](PortraitDesignStore.cs.md#symbol-2eeba99f517d)；[`NationalSpire.ScopedDataFiles.ReadAllBytes(string)`](ScopedDataFiles.cs.md#symbol-f81b5c502487)；[`WriteEntries(System.IO.Compression.ZipArchive)`](CharacterDesignPackage.cs.md#symbol-67f31f53ad11)；`NationalSpire.CharacterDesignPackage.Binding.Binding()`；`NationalSpire.CharacterDesignPackage.Manifest.Manifest()`；`string.Concat<T>(System.Collections.Generic.IEnumerable<T>)`；`System.Collections.Generic.Dictionary<TKey, TValue>.Add(TKey, TValue)`；`System.Collections.Generic.Dictionary<TKey, TValue>.Dictionary()`；`System.Collections.Generic.IEnumerable<TSource>.Contains<TSource>(TSource)`；`System.Collections.Generic.IEnumerable<TSource>.Select<TSource, TResult>(System.Func<TSource, TResult>)`；`System.Collections.Generic.IEnumerable<TSource>.Sum<TSource>(System.Func<TSource, long>)`；`System.Collections.Generic.IEnumerable<TSource>.Take<TSource>(int)`；`System.Collections.Generic.List<T>.Add(T)`；`System.DateTime.ToString(string?)`；`System.Guid.NewGuid()`；`System.Guid.ToString(string?)`；`System.IO.Compression.ZipArchive.ZipArchive(System.IO.Stream, System.IO.Compression.ZipArchiveMode, bool)`；`System.IO.Compression.ZipFile.Open(string, System.IO.Compression.ZipArchiveMode)`；`System.IO.Directory.CreateDirectory(string)`；`System.IO.File.Delete(string)`；`System.IO.File.Exists(string?)`；`System.IO.File.Move(string, string)`；`System.IO.InvalidDataException.InvalidDataException(string?)`；`System.IO.Path.Combine(string, string)`；`System.IO.Path.GetInvalidFileNameChars()`；`System.Text.Json.JsonSerializer.SerializeToUtf8Bytes<TValue>(TValue, System.Text.Json.JsonSerializerOptions?)`
 
-**字段、属性、事件及方法组引用：** `Add(string, byte[])`；`NationalSpire.CareerPerson.Id`；`NationalSpire.CareerPerson.PublicName`；`NationalSpire.CharacterCardPng.Export(NationalSpire.CareerData, NationalSpire.CareerPerson, NationalSpire.PlayerAvatar)`；`NationalSpire.CharacterDesignPackage.Binding.Emotion`；`NationalSpire.CharacterDesignPackage.Binding.File`；`NationalSpire.CharacterDesignPackage.Binding.Hash`；`NationalSpire.CharacterDesignPackage.Binding.Id`；`NationalSpire.CharacterDesignPackage.Binding.Outfit`；`NationalSpire.CharacterDesignPackage.Manifest.DefaultEmotionId`；`NationalSpire.CharacterDesignPackage.Manifest.Design`；`NationalSpire.CharacterDesignPackage.Manifest.SelectedOutfit`；`NationalSpire.CharacterDesignPackage.Manifest.Sprites`；`NationalSpire.CharacterDesignPackage.MaxMetadata`；`NationalSpire.CharacterDesignPackage.MaxTotal`；`NationalSpire.DateSceneAssets.Outfits`；`NationalSpire.DateSceneAssetStore.BlobPath(string)`；`NationalSpire.DateSceneAssetStore.EmotionForSprite(NationalSpire.PortraitDesign, string)`；`NationalSpire.DateSceneAssetStore.Hash(byte[])`；`NationalSpire.DateSceneAssetStore.Read(NationalSpire.CareerData, string)`；`NationalSpire.DateSceneAssetStore.ReadImage(byte[], bool)`；`NationalSpire.PortraitDesign.DefaultEmotionId`；`NationalSpire.PortraitDesign.SelectedOutfit`；`NationalSpire.PortraitDesigns.Create(NationalSpire.CareerData, string, NationalSpire.CareerPerson?)`；`NationalSpire.PortraitDesigns.Error(NationalSpire.PortraitDesign)`；`NationalSpire.PortraitDesigns.Json`；`NationalSpire.PortraitDesigns.SafeId(string)`；`NationalSpire.PortraitDesignStore.FilePath(NationalSpire.CareerData, string)`；`NationalSpire.PortraitDesignStore.Read(string, string)`
+**字段、属性、事件及方法组引用：** `NationalSpire.CareerPerson.Id`；`NationalSpire.CareerPerson.PublicName`；`NationalSpire.CharacterCardPng.Export(NationalSpire.CareerData, NationalSpire.CareerPerson, NationalSpire.PlayerAvatar)`；`NationalSpire.CharacterDesignPackage.Binding.Emotion`；`NationalSpire.CharacterDesignPackage.Binding.File`；`NationalSpire.CharacterDesignPackage.Binding.Hash`；`NationalSpire.CharacterDesignPackage.Binding.Id`；`NationalSpire.CharacterDesignPackage.Binding.Outfit`；`NationalSpire.CharacterDesignPackage.Manifest.DefaultEmotionId`；`NationalSpire.CharacterDesignPackage.Manifest.Design`；`NationalSpire.CharacterDesignPackage.Manifest.SelectedOutfit`；`NationalSpire.CharacterDesignPackage.Manifest.Sprites`；`NationalSpire.CharacterDesignPackage.MaxMetadata`；`NationalSpire.CharacterDesignPackage.MaxTotal`；`NationalSpire.DateSceneAssets.Outfits`；`NationalSpire.DateSceneAssetStore.BlobPath(string)`；`NationalSpire.DateSceneAssetStore.EmotionForSprite(NationalSpire.PortraitDesign, string)`；`NationalSpire.DateSceneAssetStore.Hash(byte[])`；`NationalSpire.DateSceneAssetStore.Read(NationalSpire.CareerData, string)`；`NationalSpire.DateSceneAssetStore.ReadImage(byte[], bool)`；`NationalSpire.PlayerExports.SaveZip(string, System.Action<System.IO.Stream>)`；`NationalSpire.PortraitDesign.DefaultEmotionId`；`NationalSpire.PortraitDesign.SelectedOutfit`；`NationalSpire.PortraitDesigns.Create(NationalSpire.CareerData, string, NationalSpire.CareerPerson?)`；`NationalSpire.PortraitDesigns.Error(NationalSpire.PortraitDesign)`；`NationalSpire.PortraitDesigns.Json`；`NationalSpire.PortraitDesigns.SafeId(string)`；`NationalSpire.PortraitDesignStore.FilePath(NationalSpire.CareerData, string)`；`NationalSpire.PortraitDesignStore.Read(string, string)`；`NationalSpire.ScopedDataFiles.ReadAllBytes(string)`；`WriteEntries(System.IO.Compression.ZipArchive)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
-- `Add(string, byte[])`；输入表达式：`Add("character-design.json", metadata)`；返回值紧邻使用处：`ExpressionStatementSyntax: Add("character-design.json", metadata);`
-- `Add(string, byte[])`；输入表达式：`Add("character.png", card)`；返回值紧邻使用处：`ExpressionStatementSyntax: Add("character.png", card);`
-- `Add(string, byte[])`；输入表达式：`Add(file, bytes)`；返回值紧邻使用处：`ExpressionStatementSyntax: Add(file, bytes);`
 - `NationalSpire.CharacterCardPng.Export(NationalSpire.CareerData, NationalSpire.CareerPerson, NationalSpire.PlayerAvatar)`；输入表达式：`CharacterCardPng.Export(data, person, avatar)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = CharacterCardPng.Export(data, person, avatar)`
 - `NationalSpire.CharacterDesignPackage.Binding.Binding()`；输入表达式：`new() { Outfit = outfit, Id = id, Emotion = DateSceneAssetStore.EmotionForSprite(design, id) ?? id, File = file, Hash = hash }`；返回值紧邻使用处：`ArgumentSyntax: new() { Outfit = outfit, Id = id, Emotion = DateSceneAssetStore.EmotionForSprite(design, id) ?? id, File = file, Hash = hash }`
 - `NationalSpire.CharacterDesignPackage.Manifest.Manifest()`；输入表达式：`new Manifest { DefaultEmotionId = design.DefaultEmotionId, SelectedOutfit = design.SelectedOutfit, Design = design }`；返回值紧邻使用处：`EqualsValueClauseSyntax: = new Manifest { DefaultEmotionId = design.DefaultEmotionId, SelectedOutfit = design.SelectedOutfit, Design = design }`
@@ -240,12 +237,14 @@ private bool _committed;
 - `NationalSpire.DateSceneAssetStore.Hash(byte[])`；输入表达式：`DateSceneAssetStore.Hash(bytes)`；返回值紧邻使用处：`BinaryExpressionSyntax: DateSceneAssetStore.Hash(bytes) != hash`
 - `NationalSpire.DateSceneAssetStore.Read(NationalSpire.CareerData, string)`；输入表达式：`DateSceneAssetStore.Read(data, person.Id)`；返回值紧邻使用处：`BinaryExpressionSyntax: sourceAssets ?? DateSceneAssetStore.Read(data, person.Id)`
 - `NationalSpire.DateSceneAssetStore.ReadImage(byte[], bool)`；输入表达式：`DateSceneAssetStore.ReadImage(bytes, true)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = DateSceneAssetStore.ReadImage(bytes, true)`
+- `NationalSpire.PlayerExports.SaveZip(string, System.Action<System.IO.Stream>)`；输入表达式：`PlayerExports.SaveZip("角色设计-" + person.PublicName, output =>              {                  using var archive = new ZipArchive(output, ZipArchiveMode.Create, true);                  WriteEntries(archive);              })`；返回值紧邻使用处：`ReturnStatementSyntax: return PlayerExports.SaveZip("角色设计-" + person.PublicName, output =>              {                  using var archive = new ZipArchive(output, ZipArchiveMode.Create, true);                  WriteEntries(archive);              });`
 - `NationalSpire.PortraitDesigns.Create(NationalSpire.CareerData, string, NationalSpire.CareerPerson?)`；输入表达式：`PortraitDesigns.Create(data, person.Id, person)`；返回值紧邻使用处：`BinaryExpressionSyntax: PortraitDesignStore.Read(PortraitDesignStore.FilePath(data, person.Id), person.Id) ?? PortraitDesigns.Create(data, person.Id, person)`
 - `NationalSpire.PortraitDesigns.Error(NationalSpire.PortraitDesign)`；输入表达式：`PortraitDesigns.Error(design)`；返回值紧邻使用处：`IsPatternExpressionSyntax: PortraitDesigns.Error(design) is { } error`
 - `NationalSpire.PortraitDesigns.SafeId(string)`；输入表达式：`PortraitDesigns.SafeId(id)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !PortraitDesigns.SafeId(id)`
 - `NationalSpire.PortraitDesigns.SafeId(string)`；输入表达式：`PortraitDesigns.SafeId(outfit)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !PortraitDesigns.SafeId(outfit)`
 - `NationalSpire.PortraitDesignStore.FilePath(NationalSpire.CareerData, string)`；输入表达式：`PortraitDesignStore.FilePath(data, person.Id)`；返回值紧邻使用处：`ArgumentSyntax: PortraitDesignStore.FilePath(data, person.Id)`
 - `NationalSpire.PortraitDesignStore.Read(string, string)`；输入表达式：`PortraitDesignStore.Read(PortraitDesignStore.FilePath(data, person.Id), person.Id)`；返回值紧邻使用处：`BinaryExpressionSyntax: PortraitDesignStore.Read(PortraitDesignStore.FilePath(data, person.Id), person.Id) ?? PortraitDesigns.Create(data, person.Id, person)`
+- `NationalSpire.ScopedDataFiles.ReadAllBytes(string)`；输入表达式：`ScopedDataFiles.ReadAllBytes(DateSceneAssetStore.BlobPath(hash))`；返回值紧邻使用处：`EqualsValueClauseSyntax: = ScopedDataFiles.ReadAllBytes(DateSceneAssetStore.BlobPath(hash))`
 - `string.Concat<T>(System.Collections.Generic.IEnumerable<T>)`；输入表达式：`string.Concat(person.PublicName.Take(36).Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c))`；返回值紧邻使用处：`EqualsValueClauseSyntax: = string.Concat(person.PublicName.Take(36).Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c))`
 - `System.Collections.Generic.Dictionary<TKey, TValue>.Add(TKey, TValue)`；输入表达式：`images.Add(file, bytes)`；返回值紧邻使用处：`ExpressionStatementSyntax: images.Add(file, bytes);`
 - `System.Collections.Generic.Dictionary<TKey, TValue>.Dictionary()`；输入表达式：`new Dictionary<string, byte[]>()`；返回值紧邻使用处：`EqualsValueClauseSyntax: = new Dictionary<string, byte[]>()`
@@ -257,12 +256,12 @@ private bool _committed;
 - `System.DateTime.ToString(string?)`；输入表达式：`DateTime.Now.ToString("yyyyMMdd-HHmmssfff")`；返回值紧邻使用处：`BinaryExpressionSyntax: "国运尖塔-角色设计-" + safe + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmssfff")`
 - `System.Guid.NewGuid()`；输入表达式：`Guid.NewGuid()`；返回值紧邻使用处：`MemberAccessExpressionSyntax: Guid.NewGuid().ToString`
 - `System.Guid.ToString(string?)`；输入表达式：`Guid.NewGuid().ToString("N")`；返回值紧邻使用处：`ElementAccessExpressionSyntax: Guid.NewGuid().ToString("N")[..6]`
+- `System.IO.Compression.ZipArchive.ZipArchive(System.IO.Stream, System.IO.Compression.ZipArchiveMode, bool)`；输入表达式：`new ZipArchive(output, ZipArchiveMode.Create, true)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = new ZipArchive(output, ZipArchiveMode.Create, true)`
 - `System.IO.Compression.ZipFile.Open(string, System.IO.Compression.ZipArchiveMode)`；输入表达式：`ZipFile.Open(temp, ZipArchiveMode.Create)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = ZipFile.Open(temp, ZipArchiveMode.Create)`
 - `System.IO.Directory.CreateDirectory(string)`；输入表达式：`Directory.CreateDirectory(directory)`；返回值紧邻使用处：`ExpressionStatementSyntax: Directory.CreateDirectory(directory);`
 - `System.IO.File.Delete(string)`；输入表达式：`File.Delete(temp)`；返回值紧邻使用处：`ExpressionStatementSyntax: File.Delete(temp);`
 - `System.IO.File.Exists(string?)`；输入表达式：`File.Exists(temp)`；返回值紧邻使用处：`IfStatementSyntax: if (File.Exists(temp)) File.Delete(temp);`
 - `System.IO.File.Move(string, string)`；输入表达式：`File.Move(temp, path)`；返回值紧邻使用处：`ExpressionStatementSyntax: File.Move(temp, path);`
-- `System.IO.File.ReadAllBytes(string)`；输入表达式：`File.ReadAllBytes(DateSceneAssetStore.BlobPath(hash))`；返回值紧邻使用处：`EqualsValueClauseSyntax: = File.ReadAllBytes(DateSceneAssetStore.BlobPath(hash))`
 - `System.IO.InvalidDataException.InvalidDataException(string?)`；输入表达式：`new InvalidDataException("角色设计包过大，请精简立绘后重试。")`；返回值紧邻使用处：`ThrowStatementSyntax: throw new InvalidDataException("角色设计包过大，请精简立绘后重试。");`
 - `System.IO.InvalidDataException.InvalidDataException(string?)`；输入表达式：`new InvalidDataException("立绘编号无效。")`；返回值紧邻使用处：`ThrowStatementSyntax: throw new InvalidDataException("立绘编号无效。");`
 - `System.IO.InvalidDataException.InvalidDataException(string?)`；输入表达式：`new InvalidDataException("立绘缓存校验失败，请重新导入：" + id)`；返回值紧邻使用处：`ThrowStatementSyntax: throw new InvalidDataException("立绘缓存校验失败，请重新导入：" + id);`
@@ -271,6 +270,7 @@ private bool _committed;
 - `System.IO.Path.Combine(string, string)`；输入表达式：`Path.Combine(directory, "国运尖塔-角色设计-" + safe + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmssfff") + "-" + Guid.NewGuid().ToString("N")[..6] + ".zip")`；返回值紧邻使用处：`EqualsValueClauseSyntax: = Path.Combine(directory, "国运尖塔-角色设计-" + safe + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmssfff") + "-" + Guid.NewGuid().ToString("N")[..6] + ".zip")`
 - `System.IO.Path.GetInvalidFileNameChars()`；输入表达式：`Path.GetInvalidFileNameChars()`；返回值紧邻使用处：`MemberAccessExpressionSyntax: Path.GetInvalidFileNameChars().Contains`
 - `System.Text.Json.JsonSerializer.SerializeToUtf8Bytes<TValue>(TValue, System.Text.Json.JsonSerializerOptions?)`；输入表达式：`JsonSerializer.SerializeToUtf8Bytes(manifest, PortraitDesigns.Json)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = JsonSerializer.SerializeToUtf8Bytes(manifest, PortraitDesigns.Json)`
+- `WriteEntries(System.IO.Compression.ZipArchive)`；输入表达式：`WriteEntries(archive)`；返回值紧邻使用处：`ExpressionStatementSyntax: WriteEntries(archive);`
 
 **赋值（含属性/字段和局部值）：**
 
@@ -283,13 +283,34 @@ private bool _committed;
 - `Outfit` = `outfit`
 - `SelectedOutfit` = `design.SelectedOutfit`
 
-<a id="symbol-8cd4ca879ff5"></a>
+<a id="symbol-67f31f53ad11"></a>
+
+## `WriteEntries(System.IO.Compression.ZipArchive) — void WriteEntries(ZipArchive archive)`
+
+来源：源码第 51 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+
+**调用者：** [`NationalSpire.CharacterDesignPackage.Write(NationalSpire.CareerData, NationalSpire.CareerPerson, NationalSpire.PlayerAvatar, string?, NationalSpire.PortraitDesign?, NationalSpire.DateSceneAssets?)`](CharacterDesignPackage.cs.md#symbol-a0889fe0f5f4)
+
+**调用：** [`Add(string, byte[])`](CharacterDesignPackage.cs.md#symbol-7c35c6010d47)
+
+**字段、属性、事件及方法组引用：** `Add(string, byte[])`
+
+**调用输入与返回值使用（源码表达式，不推测运行条件）：**
+
+- `Add(string, byte[])`；输入表达式：`Add("character-design.json", metadata)`；返回值紧邻使用处：`ExpressionStatementSyntax: Add("character-design.json", metadata);`
+- `Add(string, byte[])`；输入表达式：`Add("character.png", card)`；返回值紧邻使用处：`ExpressionStatementSyntax: Add("character.png", card);`
+- `Add(string, byte[])`；输入表达式：`Add(file, bytes)`；返回值紧邻使用处：`ExpressionStatementSyntax: Add(file, bytes);`
+
+**赋值（含属性/字段和局部值）：**
+
+
+<a id="symbol-7c35c6010d47"></a>
 
 ## `Add(string, byte[]) — void Add(string file, byte[] bytes)`
 
-来源：源码第 58 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 53 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`NationalSpire.CharacterDesignPackage.Write(NationalSpire.CareerData, NationalSpire.CareerPerson, NationalSpire.PlayerAvatar, string, NationalSpire.PortraitDesign?, NationalSpire.DateSceneAssets?)`](CharacterDesignPackage.cs.md#symbol-a0889fe0f5f4)
+**调用者：** [`WriteEntries(System.IO.Compression.ZipArchive)`](CharacterDesignPackage.cs.md#symbol-67f31f53ad11)
 
 **调用：** `System.IO.Compression.ZipArchive.CreateEntry(string, System.IO.Compression.CompressionLevel)`；`System.IO.Compression.ZipArchiveEntry.Open()`；`System.IO.Stream.Write(System.ReadOnlySpan<byte>)`
 
@@ -308,7 +329,7 @@ private bool _committed;
 
 ## `NationalSpire.CharacterDesignPackage.Read(NationalSpire.CareerData, string, bool) — public static Imported Read(CareerData data, string path, bool portraitsOnly = false)`
 
-来源：源码第 68 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 76 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.NpcGeneration.ImportBatch.ImportBatch(NationalSpire.CareerData, NationalSpire.NpcGenerationSetup, NationalSpire.CareerData?)`](NpcGenerationSetup.cs.md#symbol-5a833e369893)；[`NationalSpire.PortraitPackageImport.Read(NationalSpire.CareerData?, string, NationalSpire.PortraitDesign)`](PortraitPackageImport.cs.md#symbol-f3684b8edd44)
 
@@ -330,11 +351,11 @@ private bool _committed;
 
 ## `NationalSpire.CharacterDesignPackage.Read(NationalSpire.CareerData, System.IO.Stream, bool) — public static Imported Read(CareerData data, Stream source, bool portraitsOnly = false)`
 
-来源：源码第 74 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 82 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.AppearanceLibrary.Import(NationalSpire.CareerData, string, NationalSpire.CharacterDesignPackage.Imported?)`](AppearanceLibrary.cs.md#symbol-e5bd2a2cd1b7)；[`NationalSpire.AppearanceLibrary.Load(NationalSpire.CareerData, NationalSpire.AppearanceLibrary.Entry)`](AppearanceLibrary.cs.md#symbol-310593b772c6)；[`NationalSpire.CharacterDesignPackage.Read(NationalSpire.CareerData, string, bool)`](CharacterDesignPackage.cs.md#symbol-fbaf14871e47)
 
-**调用：** [`Bytes(string, int)`](CharacterDesignPackage.cs.md#symbol-52832b072c83)；[`NationalSpire.CharacterCardPng.Import(NationalSpire.CareerData, byte[], System.Func<byte[], NationalSpire.PlayerAvatar>?)`](CharacterCardPng.cs.md#symbol-c7101cd02992)；[`NationalSpire.CharacterCards.New(NationalSpire.CareerData)`](CharacterCards.cs.md#symbol-3514413c59e6)；[`NationalSpire.CharacterDesignPackage.MatchesEmotion(string, string)`](CharacterDesignPackage.cs.md#symbol-f2236512ce7f)；[`NationalSpire.CharacterDesignPackage.Property(System.Text.Json.JsonElement, string)`](CharacterDesignPackage.cs.md#symbol-fcd3b05c7145)；[`NationalSpire.DateSceneAssetStore.Hash(byte[])`](DateSceneAssets.cs.md#symbol-e8871d339d39)；[`NationalSpire.DateSceneAssetStore.ReadImage(byte[], bool)`](DateSceneAssets.cs.md#symbol-5cd819ad6952)；[`NationalSpire.PortraitDesigns.Create(NationalSpire.CareerData, string, NationalSpire.CareerPerson?)`](PortraitDesign.cs.md#symbol-8afe4d7864a5)；[`NationalSpire.PortraitDesigns.Error(NationalSpire.PortraitDesign)`](PortraitDesign.cs.md#symbol-4591e55fbd90)；[`NationalSpire.PortraitDesigns.SafeId(string)`](PortraitDesign.cs.md#symbol-7497548faaf1)；`NationalSpire.CharacterDesignPackage.Imported.Imported(NationalSpire.CareerPerson, NationalSpire.CharacterDesignPackage.Manifest, NationalSpire.PortraitDesign, System.Collections.Generic.Dictionary<string, byte[]>)`；`NationalSpire.PortraitEmotion.PortraitEmotion()`；`NationalSpire.PortraitOutfit.PortraitOutfit()`；`string.Contains(char)`；`string.Split(char, System.StringSplitOptions)`；`string.StartsWith(char)`；`System.Collections.Generic.Dictionary<TKey, TValue>.Add(TKey, TValue)`；`System.Collections.Generic.Dictionary<TKey, TValue>.Dictionary()`；`System.Collections.Generic.Dictionary<TKey, TValue>.Dictionary(System.Collections.Generic.IEqualityComparer<TKey>?)`；`System.Collections.Generic.Dictionary<TKey, TValue>.TryAdd(TKey, TValue)`；`System.Collections.Generic.HashSet<T>.Add(T)`；`System.Collections.Generic.HashSet<T>.HashSet()`；`System.Collections.Generic.IEnumerable<TSource>.Any<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IEnumerable<TSource>.Append<TSource>(TSource)`；`System.Collections.Generic.IEnumerable<TSource>.Distinct<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.FirstOrDefault<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IEnumerable<TSource>.OrderByDescending<TSource, TKey>(System.Func<TSource, TKey>)`；`System.Collections.Generic.IEnumerable<TSource>.Select<TSource, TResult>(System.Func<TSource, TResult>)`；`System.Collections.Generic.IEnumerable<TSource>.Sum<TSource>(System.Func<TSource, long>)`；`System.Collections.Generic.List<T>.Add(T)`；`System.Collections.Generic.List<T>.List()`；`System.IO.Compression.ZipArchive.ZipArchive(System.IO.Stream, System.IO.Compression.ZipArchiveMode, bool)`；`System.IO.InvalidDataException.InvalidDataException(string?)`；`System.Text.Json.JsonDocument.Parse(System.ReadOnlyMemory<byte>, System.Text.Json.JsonDocumentOptions)`；`System.Text.Json.JsonElement.EnumerateArray()`；`System.Text.Json.JsonElement.GetString()`；`System.Text.Json.JsonSerializer.Deserialize<TValue>(System.ReadOnlySpan<byte>, System.Text.Json.JsonSerializerOptions?)`
+**调用：** [`Bytes(string, int)`](CharacterDesignPackage.cs.md#symbol-769e5ae1c677)；[`NationalSpire.CharacterCardPng.Import(NationalSpire.CareerData, byte[], System.Func<byte[], NationalSpire.PlayerAvatar>?)`](CharacterCardPng.cs.md#symbol-c7101cd02992)；[`NationalSpire.CharacterCards.New(NationalSpire.CareerData)`](CharacterCards.cs.md#symbol-3514413c59e6)；[`NationalSpire.CharacterDesignPackage.MatchesEmotion(string, string)`](CharacterDesignPackage.cs.md#symbol-f2236512ce7f)；[`NationalSpire.CharacterDesignPackage.Property(System.Text.Json.JsonElement, string)`](CharacterDesignPackage.cs.md#symbol-fcd3b05c7145)；[`NationalSpire.DateSceneAssetStore.Hash(byte[])`](DateSceneAssets.cs.md#symbol-e8871d339d39)；[`NationalSpire.DateSceneAssetStore.ReadImage(byte[], bool)`](DateSceneAssets.cs.md#symbol-5cd819ad6952)；[`NationalSpire.PortraitDesigns.Create(NationalSpire.CareerData, string, NationalSpire.CareerPerson?)`](PortraitDesign.cs.md#symbol-8afe4d7864a5)；[`NationalSpire.PortraitDesigns.Error(NationalSpire.PortraitDesign)`](PortraitDesign.cs.md#symbol-4591e55fbd90)；[`NationalSpire.PortraitDesigns.SafeId(string)`](PortraitDesign.cs.md#symbol-7497548faaf1)；`NationalSpire.CharacterDesignPackage.Imported.Imported(NationalSpire.CareerPerson, NationalSpire.CharacterDesignPackage.Manifest, NationalSpire.PortraitDesign, System.Collections.Generic.Dictionary<string, byte[]>)`；`NationalSpire.PortraitEmotion.PortraitEmotion()`；`NationalSpire.PortraitOutfit.PortraitOutfit()`；`string.Contains(char)`；`string.Split(char, System.StringSplitOptions)`；`string.StartsWith(char)`；`System.Collections.Generic.Dictionary<TKey, TValue>.Add(TKey, TValue)`；`System.Collections.Generic.Dictionary<TKey, TValue>.Dictionary()`；`System.Collections.Generic.Dictionary<TKey, TValue>.Dictionary(System.Collections.Generic.IEqualityComparer<TKey>?)`；`System.Collections.Generic.Dictionary<TKey, TValue>.TryAdd(TKey, TValue)`；`System.Collections.Generic.HashSet<T>.Add(T)`；`System.Collections.Generic.HashSet<T>.HashSet()`；`System.Collections.Generic.IEnumerable<TSource>.Any<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IEnumerable<TSource>.Append<TSource>(TSource)`；`System.Collections.Generic.IEnumerable<TSource>.Distinct<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.FirstOrDefault<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IEnumerable<TSource>.OrderByDescending<TSource, TKey>(System.Func<TSource, TKey>)`；`System.Collections.Generic.IEnumerable<TSource>.Select<TSource, TResult>(System.Func<TSource, TResult>)`；`System.Collections.Generic.IEnumerable<TSource>.Sum<TSource>(System.Func<TSource, long>)`；`System.Collections.Generic.List<T>.Add(T)`；`System.Collections.Generic.List<T>.List()`；`System.IO.Compression.ZipArchive.ZipArchive(System.IO.Stream, System.IO.Compression.ZipArchiveMode, bool)`；`System.IO.InvalidDataException.InvalidDataException(string?)`；`System.Text.Json.JsonDocument.Parse(System.ReadOnlyMemory<byte>, System.Text.Json.JsonDocumentOptions)`；`System.Text.Json.JsonElement.EnumerateArray()`；`System.Text.Json.JsonElement.GetString()`；`System.Text.Json.JsonSerializer.Deserialize<TValue>(System.ReadOnlySpan<byte>, System.Text.Json.JsonSerializerOptions?)`
 
 **字段、属性、事件及方法组引用：** `Bytes(string, int)`；`NationalSpire.AvatarImages.FromCardPng(byte[])`；`NationalSpire.CareerPerson.Id`；`NationalSpire.CharacterCardPng.Import(NationalSpire.CareerData, byte[], System.Func<byte[], NationalSpire.PlayerAvatar>?)`；`NationalSpire.CharacterCards.New(NationalSpire.CareerData)`；`NationalSpire.CharacterDesignPackage.Binding.Emotion`；`NationalSpire.CharacterDesignPackage.Binding.File`；`NationalSpire.CharacterDesignPackage.Binding.Hash`；`NationalSpire.CharacterDesignPackage.Binding.Id`；`NationalSpire.CharacterDesignPackage.Binding.Outfit`；`NationalSpire.CharacterDesignPackage.Manifest.DefaultEmotionId`；`NationalSpire.CharacterDesignPackage.Manifest.Design`；`NationalSpire.CharacterDesignPackage.Manifest.Format`；`NationalSpire.CharacterDesignPackage.Manifest.SelectedOutfit`；`NationalSpire.CharacterDesignPackage.Manifest.Sprites`；`NationalSpire.CharacterDesignPackage.Manifest.Version`；`NationalSpire.CharacterDesignPackage.MatchesEmotion(string, string)`；`NationalSpire.CharacterDesignPackage.MaxMetadata`；`NationalSpire.CharacterDesignPackage.MaxTotal`；`NationalSpire.CharacterDesignPackage.Property(System.Text.Json.JsonElement, string)`；`NationalSpire.DateSceneAssetStore.Hash(byte[])`；`NationalSpire.DateSceneAssetStore.ReadImage(byte[], bool)`；`NationalSpire.PortraitDesign.DefaultEmotionId`；`NationalSpire.PortraitDesign.Emotions`；`NationalSpire.PortraitDesign.Outfits`；`NationalSpire.PortraitDesign.PersonId`；`NationalSpire.PortraitDesign.SelectedOutfit`；`NationalSpire.PortraitDesign.StyleLibraryInitialized`；`NationalSpire.PortraitDesigns.Create(NationalSpire.CareerData, string, NationalSpire.CareerPerson?)`；`NationalSpire.PortraitDesigns.Error(NationalSpire.PortraitDesign)`；`NationalSpire.PortraitDesigns.Json`；`NationalSpire.PortraitDesigns.SafeId(string)`；`NationalSpire.PortraitEmotion.Id`；`NationalSpire.PortraitEmotion.Name`；`NationalSpire.PortraitOutfit.Id`；`NationalSpire.PortraitOutfit.Name`
 
@@ -422,11 +443,11 @@ private bool _committed;
 - `Name` = `id == "default" ? "日常套装" : "套装" + (design.Outfits.Count + 1)`
 - `Name` = `id`
 
-<a id="symbol-52832b072c83"></a>
+<a id="symbol-769e5ae1c677"></a>
 
 ## `Bytes(string, int) — byte[] Bytes(string file, int limit)`
 
-来源：源码第 84 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 92 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.CharacterDesignPackage.Read(NationalSpire.CareerData, System.IO.Stream, bool)`](CharacterDesignPackage.cs.md#symbol-abec8cae7c17)
 
@@ -452,7 +473,7 @@ private bool _committed;
 
 ## `NationalSpire.CharacterDesignPackage.Property(System.Text.Json.JsonElement, string) — private static JsonElement? Property(JsonElement item, string name)`
 
-来源：源码第 133 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 141 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.CharacterDesignPackage.Read(NationalSpire.CareerData, System.IO.Stream, bool)`](CharacterDesignPackage.cs.md#symbol-abec8cae7c17)
 
@@ -475,7 +496,7 @@ private bool _committed;
 
 ## `NationalSpire.CharacterDesignPackage.MatchesEmotion(string, string) — private static bool MatchesEmotion(string id, string emotion)`
 
-来源：源码第 135 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 143 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.CharacterDesignPackage.Read(NationalSpire.CareerData, System.IO.Stream, bool)`](CharacterDesignPackage.cs.md#symbol-abec8cae7c17)
 
@@ -495,7 +516,7 @@ private bool _committed;
 
 ## `NationalSpire.CharacterDesignPackage.Installation.Installation(NationalSpire.CareerData, NationalSpire.CharacterDesignPackage.Imported) — public Installation(CareerData data, Imported package) : this(data, package.Person.Id, package.Design, PackageAssets(package))`
 
-来源：源码第 141 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 149 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`InstallDraft()`](CharacterCardScreen.cs.md#symbol-a07f380dfb1d)；[`NationalSpire.NpcGeneration.ImportBatch.ImportBatch(NationalSpire.CareerData, NationalSpire.NpcGenerationSetup, NationalSpire.CareerData?)`](NpcGenerationSetup.cs.md#symbol-5a833e369893)
 
@@ -515,7 +536,7 @@ private bool _committed;
 
 ## `NationalSpire.CharacterDesignPackage.Installation.PackageAssets(NationalSpire.CharacterDesignPackage.Imported) — public static DateSceneAssets PackageAssets(Imported package)`
 
-来源：源码第 142 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 150 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.CareerScreen.OpenCharacterCardCore(NationalSpire.CareerData, string?, NationalSpire.CareerPerson?, NationalSpire.CharacterDesignPackage.Imported?)`](CharacterCardScreen.cs.md#symbol-c2fe452ad056)；[`NationalSpire.CharacterDesignPackage.Installation.Installation(NationalSpire.CareerData, NationalSpire.CharacterDesignPackage.Imported)`](CharacterDesignPackage.cs.md#symbol-f40a9f8b3b92)
 
@@ -540,13 +561,13 @@ private bool _committed;
 
 ## `NationalSpire.CharacterDesignPackage.Installation.Installation(NationalSpire.CareerData, string, NationalSpire.PortraitDesign, NationalSpire.DateSceneAssets) — public Installation(CareerData data, string person, PortraitDesign design, DateSceneAssets assets)`
 
-来源：源码第 153 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 161 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`ImportSprites()`](DateSceneAssetScreen.cs.md#symbol-9567cf21af7e)；[`InstallDraft()`](CharacterCardScreen.cs.md#symbol-a07f380dfb1d)；[`NationalSpire.AppearanceLibrary.Apply(NationalSpire.CareerData, string, NationalSpire.AppearanceLibrary.Package)`](AppearanceLibrary.cs.md#symbol-35fa453dd634)；[`NationalSpire.CharacterDesignPackage.Installation.Installation(NationalSpire.CareerData, NationalSpire.CharacterDesignPackage.Imported)`](CharacterDesignPackage.cs.md#symbol-f40a9f8b3b92)；[`NationalSpire.DatePresentation.Save(NationalSpire.CareerData, System.Collections.Generic.IReadOnlyList<NationalSpire.DatePresentation.Selection>)`](DatePresentation.cs.md#symbol-6b2ede6c9f6f)；[`NationalSpire.OpeningLibrary.Apply(NationalSpire.CareerData, NationalSpire.CareerData, System.Collections.Generic.IEnumerable<NationalSpire.OpeningRole>, System.Collections.Generic.List<NationalSpire.CharacterDesignPackage.Installation>)`](OpeningLibrary.cs.md#symbol-08b1eb3bfbc4)
 
-**调用：** [`NationalSpire.CharacterDesignPackage.Installation.Dispose()`](CharacterDesignPackage.cs.md#symbol-9c5c348e084c)；[`NationalSpire.DateSceneAssetStore.PathFor(NationalSpire.CareerData, string)`](DateSceneAssets.cs.md#symbol-81bb8bd9a964)；[`NationalSpire.DateSceneAssetStore.Save(NationalSpire.CareerData, string, NationalSpire.DateSceneAssets)`](DateSceneAssets.cs.md#symbol-2bf1f40a912e)；[`NationalSpire.PortraitDesignStore.FilePath(NationalSpire.CareerData, string)`](PortraitDesignStore.cs.md#symbol-8db102d73ed8)；[`NationalSpire.PortraitDesignStore.Save(string, NationalSpire.PortraitDesign)`](PortraitDesignStore.cs.md#symbol-2f8c936a01d4)；`System.IO.File.Exists(string?)`；`System.IO.File.ReadAllBytes(string)`
+**调用：** [`NationalSpire.CharacterDesignPackage.Installation.Dispose()`](CharacterDesignPackage.cs.md#symbol-9c5c348e084c)；[`NationalSpire.DateSceneAssetStore.PathFor(NationalSpire.CareerData, string)`](DateSceneAssets.cs.md#symbol-81bb8bd9a964)；[`NationalSpire.DateSceneAssetStore.Save(NationalSpire.CareerData, string, NationalSpire.DateSceneAssets)`](DateSceneAssets.cs.md#symbol-2bf1f40a912e)；[`NationalSpire.PortraitDesignStore.FilePath(NationalSpire.CareerData, string)`](PortraitDesignStore.cs.md#symbol-8db102d73ed8)；[`NationalSpire.PortraitDesignStore.Save(string, NationalSpire.PortraitDesign)`](PortraitDesignStore.cs.md#symbol-2f8c936a01d4)；[`NationalSpire.ScopedDataFiles.Exists(string)`](ScopedDataFiles.cs.md#symbol-5c206c49f7e2)；[`NationalSpire.ScopedDataFiles.ReadAllBytes(string)`](ScopedDataFiles.cs.md#symbol-f81b5c502487)
 
-**字段、属性、事件及方法组引用：** `NationalSpire.CharacterDesignPackage.Installation._before`；`NationalSpire.CharacterDesignPackage.Installation.Dispose()`；`NationalSpire.DateSceneAssetStore.PathFor(NationalSpire.CareerData, string)`；`NationalSpire.DateSceneAssetStore.Save(NationalSpire.CareerData, string, NationalSpire.DateSceneAssets)`；`NationalSpire.PortraitDesignStore.FilePath(NationalSpire.CareerData, string)`；`NationalSpire.PortraitDesignStore.Save(string, NationalSpire.PortraitDesign)`
+**字段、属性、事件及方法组引用：** `NationalSpire.CharacterDesignPackage.Installation._before`；`NationalSpire.CharacterDesignPackage.Installation.Dispose()`；`NationalSpire.DateSceneAssetStore.PathFor(NationalSpire.CareerData, string)`；`NationalSpire.DateSceneAssetStore.Save(NationalSpire.CareerData, string, NationalSpire.DateSceneAssets)`；`NationalSpire.PortraitDesignStore.FilePath(NationalSpire.CareerData, string)`；`NationalSpire.PortraitDesignStore.Save(string, NationalSpire.PortraitDesign)`；`NationalSpire.ScopedDataFiles.Exists(string)`；`NationalSpire.ScopedDataFiles.ReadAllBytes(string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
@@ -556,18 +577,18 @@ private bool _committed;
 - `NationalSpire.PortraitDesignStore.FilePath(NationalSpire.CareerData, string)`；输入表达式：`PortraitDesignStore.FilePath(data, person)`；返回值紧邻使用处：`ArgumentSyntax: PortraitDesignStore.FilePath(data, person)`
 - `NationalSpire.PortraitDesignStore.FilePath(NationalSpire.CareerData, string)`；输入表达式：`PortraitDesignStore.FilePath(data, person)`；返回值紧邻使用处：`InitializerExpressionSyntax: { PortraitDesignStore.FilePath(data, person), DateSceneAssetStore.PathFor(data, person) }`
 - `NationalSpire.PortraitDesignStore.Save(string, NationalSpire.PortraitDesign)`；输入表达式：`PortraitDesignStore.Save(PortraitDesignStore.FilePath(data, person), design)`；返回值紧邻使用处：`ExpressionStatementSyntax: PortraitDesignStore.Save(PortraitDesignStore.FilePath(data, person), design);`
-- `System.IO.File.Exists(string?)`；输入表达式：`File.Exists(path)`；返回值紧邻使用处：`ConditionalExpressionSyntax: File.Exists(path) ? File.ReadAllBytes(path) : null`
-- `System.IO.File.ReadAllBytes(string)`；输入表达式：`File.ReadAllBytes(path)`；返回值紧邻使用处：`ConditionalExpressionSyntax: File.Exists(path) ? File.ReadAllBytes(path) : null`
+- `NationalSpire.ScopedDataFiles.Exists(string)`；输入表达式：`ScopedDataFiles.Exists(path)`；返回值紧邻使用处：`ConditionalExpressionSyntax: ScopedDataFiles.Exists(path) ? ScopedDataFiles.ReadAllBytes(path) : null`
+- `NationalSpire.ScopedDataFiles.ReadAllBytes(string)`；输入表达式：`ScopedDataFiles.ReadAllBytes(path)`；返回值紧邻使用处：`ConditionalExpressionSyntax: ScopedDataFiles.Exists(path) ? ScopedDataFiles.ReadAllBytes(path) : null`
 
 **赋值（含属性/字段和局部值）：**
 
-- `_before[path]` = `File.Exists(path) ? File.ReadAllBytes(path) : null`
+- `_before[path]` = `ScopedDataFiles.Exists(path) ? ScopedDataFiles.ReadAllBytes(path) : null`
 
 <a id="symbol-6147750def14"></a>
 
 ## `NationalSpire.CharacterDesignPackage.Installation.Commit() — public void Commit()`
 
-来源：源码第 163 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 171 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`ImportSprites()`](DateSceneAssetScreen.cs.md#symbol-9567cf21af7e)；[`NationalSpire.AppearanceLibrary.Apply(NationalSpire.CareerData, string, NationalSpire.AppearanceLibrary.Package)`](AppearanceLibrary.cs.md#symbol-35fa453dd634)；[`NationalSpire.DatePresentation.Save(NationalSpire.CareerData, System.Collections.Generic.IReadOnlyList<NationalSpire.DatePresentation.Selection>)`](DatePresentation.cs.md#symbol-6b2ede6c9f6f)；[`NationalSpire.NpcGeneration.ImportBatch.Commit()`](NpcGenerationSetup.cs.md#symbol-9e8174232934)；[`ShowSavedCard()`](CharacterCardScreen.cs.md#symbol-b8738fabd73d)
 
@@ -586,20 +607,20 @@ private bool _committed;
 
 ## `NationalSpire.CharacterDesignPackage.Installation.Dispose() — public void Dispose()`
 
-来源：源码第 164 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 172 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`CloseEditor()`](CharacterCardScreen.cs.md#symbol-d6450a66380d)；[`NationalSpire.CareerScreen.OpenCharacterCardCore(NationalSpire.CareerData, string?, NationalSpire.CareerPerson?, NationalSpire.CharacterDesignPackage.Imported?)`](CharacterCardScreen.cs.md#symbol-c2fe452ad056)；[`NationalSpire.CharacterDesignPackage.Installation.Installation(NationalSpire.CareerData, string, NationalSpire.PortraitDesign, NationalSpire.DateSceneAssets)`](CharacterDesignPackage.cs.md#symbol-27a8ea8feef4)；[`NationalSpire.DatePresentation.Save(NationalSpire.CareerData, System.Collections.Generic.IReadOnlyList<NationalSpire.DatePresentation.Selection>)`](DatePresentation.cs.md#symbol-6b2ede6c9f6f)；[`NationalSpire.NpcGeneration.ImportBatch.Dispose()`](NpcGenerationSetup.cs.md#symbol-91acee9b5250)
 
-**调用：** `System.IO.File.Delete(string)`；`System.IO.File.Exists(string?)`；`System.IO.File.Move(string, string, bool)`；`System.IO.File.WriteAllBytes(string, byte[])`
+**调用：** [`NationalSpire.ScopedDataFiles.Delete(string)`](ScopedDataFiles.cs.md#symbol-cc70ac134c17)；[`NationalSpire.ScopedDataFiles.Exists(string)`](ScopedDataFiles.cs.md#symbol-5c206c49f7e2)；[`NationalSpire.ScopedDataFiles.Move(string, string, bool)`](ScopedDataFiles.cs.md#symbol-5f9d8a213e11)；[`NationalSpire.ScopedDataFiles.WriteAllBytes(string, byte[])`](ScopedDataFiles.cs.md#symbol-93aa4c30cbc4)
 
-**字段、属性、事件及方法组引用：** `NationalSpire.CharacterDesignPackage.Installation._before`；`NationalSpire.CharacterDesignPackage.Installation._committed`
+**字段、属性、事件及方法组引用：** `NationalSpire.CharacterDesignPackage.Installation._before`；`NationalSpire.CharacterDesignPackage.Installation._committed`；`NationalSpire.ScopedDataFiles.Delete(string)`；`NationalSpire.ScopedDataFiles.Exists(string)`；`NationalSpire.ScopedDataFiles.Move(string, string, bool)`；`NationalSpire.ScopedDataFiles.WriteAllBytes(string, byte[])`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
-- `System.IO.File.Delete(string)`；输入表达式：`File.Delete(path)`；返回值紧邻使用处：`ExpressionStatementSyntax: File.Delete(path);`
-- `System.IO.File.Exists(string?)`；输入表达式：`File.Exists(path)`；返回值紧邻使用处：`IfStatementSyntax: if (File.Exists(path)) File.Delete(path);`
-- `System.IO.File.Move(string, string, bool)`；输入表达式：`File.Move(temp, path, true)`；返回值紧邻使用处：`ExpressionStatementSyntax: File.Move(temp, path, true);`
-- `System.IO.File.WriteAllBytes(string, byte[])`；输入表达式：`File.WriteAllBytes(temp, bytes)`；返回值紧邻使用处：`ExpressionStatementSyntax: File.WriteAllBytes(temp, bytes);`
+- `NationalSpire.ScopedDataFiles.Delete(string)`；输入表达式：`ScopedDataFiles.Delete(path)`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.Delete(path);`
+- `NationalSpire.ScopedDataFiles.Exists(string)`；输入表达式：`ScopedDataFiles.Exists(path)`；返回值紧邻使用处：`IfStatementSyntax: if (ScopedDataFiles.Exists(path)) ScopedDataFiles.Delete(path);`
+- `NationalSpire.ScopedDataFiles.Move(string, string, bool)`；输入表达式：`ScopedDataFiles.Move(temp, path, true)`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.Move(temp, path, true);`
+- `NationalSpire.ScopedDataFiles.WriteAllBytes(string, byte[])`；输入表达式：`ScopedDataFiles.WriteAllBytes(temp, bytes)`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.WriteAllBytes(temp, bytes);`
 
 **赋值（含属性/字段和局部值）：**
 
@@ -609,9 +630,9 @@ private bool _committed;
 
 ## `NationalSpire.CharacterDesignPackage.ExportDirectory() — public static string ExportDirectory()`
 
-来源：源码第 175 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 183 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`NationalSpire.CareerScreen.OpenCharacterCardCore(NationalSpire.CareerData, string?, NationalSpire.CareerPerson?, NationalSpire.CharacterDesignPackage.Imported?)`](CharacterCardScreen.cs.md#symbol-c2fe452ad056)；[`NationalSpire.CareerScreen.OpenDateAssets(NationalSpire.CareerData, string)`](DateSceneAssetScreen.cs.md#symbol-a45b4a628cd5)
+**调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
 **调用：** `Godot.ProjectSettings.GlobalizePath(string)`；`System.Environment.GetFolderPath(System.Environment.SpecialFolder)`
 

@@ -45,8 +45,8 @@ public static partial class LeagueNativeMatch {
             Team.Add(new(bot,cards,rng.Next(),rival.Name,rival.Tier,LeagueLadder.UpgradePlan(cards,plan,rival.Tier,rng),pending){PersonId=rival.PersonId,Exit=_mirrorExit.Token,OpeningMax=hp,OpeningHp=hp,SetupCards=plan.Anchors});
         }
         Current=Team[0];var lead=world.Members.Single(m=>m.SteamId==session.Self);var first=Team[0];
-        if(CareerScreen.Current is {} screen)await screen.OpeningGate(appointment?.Event ?? "镜面对决   /   团体匹配",CareerAvatars.ForPerson(world.World,lead.PersonId),LeagueLadder.Tier(lead.Life.League.Rating),
-            world.Name,string.Join(" · ",world.Members.Where(m=>record.Characters.ContainsKey(m.SteamId)).Select(m=>m.Name)),new(first.Rival.Character.IconTexture,CareerVisuals.Teal,first.OpponentName),first.Tier,"联赛对手",string.Join(" · ",Team.Select(f=>f.OpponentName)),_opener?"对手先手":"你方先手",Begin);
+        if(CareerScreen.Current is {} screen)await screen.OpeningGate(appointment?.Event ?? "镜面对决   /   团体匹配",CareerAvatars.ForPerson(world.World,lead.PersonId),CareerScreen.LeagueIdentity(LeagueLadder.Tier(lead.Life.League.Rating)),
+            world.Name,string.Join(" · ",world.Members.Where(m=>record.Characters.ContainsKey(m.SteamId)).Select(m=>m.Name)),new(first.Rival.Character.IconTexture,CareerVisuals.Teal,first.OpponentName),CareerScreen.LeagueIdentity(first.Tier),"联赛对手",string.Join(" · ",Team.Select(f=>f.OpponentName)),_opener?"对手先手":"你方先手",Begin);
         else await Begin();
         async Task Begin(){
             game.RemoteCursorContainer.Initialize(lobby.InputSynchronizer,roster.Select(p=>p.NetId));

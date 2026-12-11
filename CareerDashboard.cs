@@ -204,20 +204,33 @@ public partial class CareerScreen
         _pageTitle.AddThemeFontOverride("font", CareerVisuals.InterfaceText(tracking: 2));
         header.AddChild(_pageTitle);
         _breadcrumb = Text("", 15, _muted); _breadcrumb.Hide(); header.AddChild(_breadcrumb);
-        if (_multiplayer != null) header.AddChild(CaptionButton("队伍", () => { var team = _multiplayer; Close(); team.OpenRoom(); }));
         var dateSlot = new MarginContainer { SizeFlagsVertical = SizeFlags.ShrinkCenter };
         dateSlot.AddThemeConstantOverride("margin_bottom", 12);
         dateSlot.AddThemeConstantOverride("margin_right", HomeColumnGap - headerGap);
         header.AddChild(dateSlot);
+        const int dateFontSize = 16;
+        Container dateRow = dateSlot;
+        if (_multiplayer is { } team)
+        {
+            var row = new HBoxContainer();
+            row.AddThemeConstantOverride("separation", headerGap);
+            dateSlot.AddChild(row);
+            dateRow = row;
+            var room = FramedAction("队伍", () => { Close(); team.OpenRoom(); }, width: 84, height: 42, quiet: true, ink: _gold);
+            room.AddThemeFontSizeOverride("font_size", dateFontSize);
+            ButtonIcon(room, "arrow-up-right", 15, trailing: true);
+            room.AddThemeColorOverride("icon_normal_color", _gold);
+            row.AddChild(room);
+        }
         _seasonDate = TextLink("", () =>
         {
             if (_privateOverlay != null || _tab != "日程" || _calendarMode != "当日" || _selectedDay != ViewData.Day) OpenCalendarDay(ViewData.Day);
-        },16);
+        },dateFontSize);
         _seasonDate.Name = "SeasonDate"; _seasonDate.TooltipText = "查看今天的日程";
         _seasonDate.Alignment = HorizontalAlignment.Right;
         _seasonDate.SizeFlagsHorizontal = SizeFlags.ShrinkEnd;
         _seasonDate.CustomMinimumSize = new(0, 30);
-        _seasonDate.AddThemeColorOverride("font_color",_muted); dateSlot.AddChild(_seasonDate);
+        _seasonDate.AddThemeColorOverride("font_color",_muted); dateRow.AddChild(_seasonDate);
         var utilities = HomeButtonPair("HeaderUtilities");
         utilities.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         header.AddChild(utilities);

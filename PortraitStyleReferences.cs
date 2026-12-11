@@ -19,7 +19,7 @@ public static class PortraitStyleReferences
                 Path.Combine(executable, "mods", "NationalSpire", "portrait-style-library"),
                 Path.Combine(project, ".godot", "mono", "temp", "bin", "Debug", "portrait-style-library"),
                 Path.Combine(project, ".godot", "mono", "temp", "bin", "Release", "portrait-style-library")];
-            return candidates.FirstOrDefault(p => File.Exists(Path.Combine(p, "library.json"))) ?? candidates[1];
+            return candidates.FirstOrDefault(p => ScopedDataFiles.Exists(Path.Combine(p, "library.json"))) ?? candidates[1];
         }
     }
     public static PortraitStyleGroup? Selected(PortraitDesign design) => design.SelectedStyleGroup.Length == 0 ? null
@@ -32,8 +32,8 @@ public static class PortraitStyleReferences
     {
         if (design.StyleLibraryInitialized || design.StyleGroups.Count > 0) return;
         string source = directory ?? LibraryDirectory, path = Path.Combine(source, "library.json");
-        if (!File.Exists(path)) return;
-        var groups = JsonSerializer.Deserialize<List<PortraitStyleGroup>>(File.ReadAllText(path), PortraitDesigns.Json) ?? throw new InvalidDataException("画风参考库为空。");
+        if (!ScopedDataFiles.Exists(path)) return;
+        var groups = JsonSerializer.Deserialize<List<PortraitStyleGroup>>(ScopedDataFiles.ReadAllText(path), PortraitDesigns.Json) ?? throw new InvalidDataException("画风参考库为空。");
         if (groups.Any(g => !PortraitDesigns.SafeId(g.Id)) || groups.Select(g => g.Id).Distinct().Count() != groups.Count) throw new InvalidDataException("画风参考库编号无效。");
         foreach (var group in groups)
         {
@@ -61,11 +61,11 @@ public static class PortraitStyleReferences
     }
     private static void Store(PortraitStyleImage item, byte[] bytes)
     {
-        Directory.CreateDirectory(CacheDirectory); string path = AssetPath(item, CacheDirectory);
-        if (File.Exists(path) && Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).Equals(item.Id, StringComparison.OrdinalIgnoreCase)) return;
+        ScopedDataFiles.EnsureFolder(CacheDirectory); string path = AssetPath(item, CacheDirectory);
+        if (ScopedDataFiles.Exists(path) && Convert.ToHexString(SHA256.HashData(ScopedDataFiles.ReadAllBytes(path))).Equals(item.Id, StringComparison.OrdinalIgnoreCase)) return;
         string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
-        try { File.WriteAllBytes(temporary, bytes); File.Move(temporary, path, true); }
-        finally { if (File.Exists(temporary)) File.Delete(temporary); }
+        try { ScopedDataFiles.WriteAllBytes(temporary, bytes); ScopedDataFiles.Move(temporary, path, true); }
+        finally { if (ScopedDataFiles.Exists(temporary)) ScopedDataFiles.Delete(temporary); }
     }
     private static string AssetPath(PortraitStyleImage item, string directory)
     {
@@ -81,8 +81,8 @@ public static class PortraitStyleReferences
     private static byte[] ReadBytes(PortraitStyleImage item, string directory)
     {
         string path = AssetPath(item, directory);
-        if (!File.Exists(path)) throw new FileNotFoundException($"参考图“{item.Name}”缺失，请重新导入。");
-        byte[] bytes = File.ReadAllBytes(path);
+        if (!ScopedDataFiles.Exists(path)) throw new FileNotFoundException($"参考图“{item.Name}”缺失，请重新导入。");
+        byte[] bytes = ScopedDataFiles.ReadAllBytes(path);
         if (!Convert.ToHexString(SHA256.HashData(bytes)).Equals(item.Id, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException($"参考图“{item.Name}”内容已变化，请重新导入。");
         return bytes;
     }

@@ -1,0 +1,6 @@
+<linker>
+  <!-- 模拟器以指针复制状态，并通过 Harmony 读取若干非公开方法。完整保留战斗内核的布局和方法。 -->
+  <assembly fullname="NationalSpire.CombatKernel">
+    <type fullname="CombatSolver.HotKernel.*" preserve="all" />
+  </assembly>
+</linker>

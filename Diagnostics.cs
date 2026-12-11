@@ -8,7 +8,7 @@ namespace NationalSpire;
 /// <summary>保留有界的运行记录；导出时合并生涯、请求和游戏日志，统一隐藏凭据。</summary>
 public static partial class Diagnostics
 {
-    public const string ModVersion = "1.1.8";
+    public const string ModVersion = "1.1.9";
 
     // 开赛失败逐次记录；读取诊断资料失败时仍保留最初的异常及其余资料。
     public static string RecordStartFailure(string stage, Exception error,
@@ -39,14 +39,24 @@ public static partial class Diagnostics
 
     static Diagnostics() => AppDomain.CurrentDomain.ProcessExit += (_, _) =>
     {
+        FlushLogs();
         SaveLoggingPerformance();
-        lock (Gate) CloseLogWriters();
     };
+
+    internal static void FlushLogs()
+    {
+        lock (LogDisk) { FlushPendingLogs(); CloseLogWriters(); }
+    }
 
     public static void Configure(string directory)
     {
-        lock (Gate) { CloseLogWriters(); _directory = directory; }
-        MigrateLogs();
+        lock (LogDisk)
+        {
+            lock (Gate) _directory = directory;
+            FlushPendingLogs();
+            CloseLogWriters();
+            MigrateLogs();
+        }
     }
 
     public static void RegisterSecret(string? secret)
@@ -102,7 +112,7 @@ public static partial class Diagnostics
                 while (Events.Count > 1 && (Events.Count > 512 || _eventChars > LogLimit)) _eventChars -= Events.Dequeue().Length;
                 _peakEvents = Math.Max(_peakEvents, Events.Count); _peakEventChars = Math.Max(_peakEventChars, _eventChars);
                 if (_directory == null) return;
-                using var writing = new LogMeasure(LogWork.Write, category);
+                using var writing = new LogMeasure(LogWork.Queue, category);
                 WriteLog(LogNames[(int)AreaFor(category)], line);
             }
         }
@@ -164,13 +174,20 @@ public static partial class Diagnostics
 
     public static string Export(CareerData data, string careerPath, string gameLogDirectory, string aiStatus, object? cooperative = null, IReadOnlyDictionary<string, string>? peerReports = null)
     {
-        var measure = new LogMeasure(LogWork.Export);
         string path = careerPath + ".diagnostics-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fff") + "-" + Guid.NewGuid().ToString("N")[..6] + ".zip";
+        using var file = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+        try { WriteArchive(file, data, gameLogDirectory, aiStatus, cooperative, peerReports); }
+        catch { file.Dispose(); File.Delete(path); throw; }
+        return path;
+    }
+
+    internal static void WriteArchive(Stream output, CareerData data, string gameLogDirectory, string aiStatus, object? cooperative = null, IReadOnlyDictionary<string, string>? peerReports = null)
+    {
+        var measure = new LogMeasure(LogWork.Export);
         var notes = new List<string>();
         try
         {
-            using var file = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None);
-            using var zip = new ZipArchive(file, ZipArchiveMode.Create);
+            using var zip = new ZipArchive(output, ZipArchiveMode.Create, leaveOpen: true);
             void Write(string name, string value)
             {
                 using var writer = new StreamWriter(zip.CreateEntry(name, CompressionLevel.Fastest).Open(), new UTF8Encoding(false));
@@ -185,7 +202,7 @@ public static partial class Diagnostics
             {
                 try
                 {
-                    using var input = new FileStream(log, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+                    using Stream input = ScopedDataFiles.IsScoped(log) ? ScopedDataFiles.OpenRead(log) : new FileStream(log, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
                     using var snapshot = new TraceSnapshot(input, input.Length);
                     using var reader = new StreamReader(snapshot, Encoding.UTF8, true);
                     Write(entry, reader.ReadToEnd());
@@ -204,9 +221,9 @@ public static partial class Diagnostics
             Section("ui-performance.json", UiPerformance.Snapshot);
             string? performanceDirectory;
             lock (Gate) performanceDirectory = _directory;
-            if (performanceDirectory != null && File.Exists(Path.Combine(performanceDirectory, "logging-performance.json")))
+            if (performanceDirectory != null && ScopedDataFiles.Exists(Path.Combine(performanceDirectory, "logging-performance.json")))
                 LogFile(Path.Combine(performanceDirectory, "logging-performance.json"), "logging-last-snapshot.json");
-            if (performanceDirectory != null && File.Exists(Path.Combine(performanceDirectory, "ui-performance.json")))
+            if (performanceDirectory != null && ScopedDataFiles.Exists(Path.Combine(performanceDirectory, "ui-performance.json")))
                 LogFile(Path.Combine(performanceDirectory, "ui-performance.json"), "ui-last-snapshot.json");
             foreach (var trace in ReadMatchTraces(data.WorldId)) Write("matches/" + trace.Key, trace.Value);
             Write("random-events.jsonl", ReadEventRecords());
@@ -239,9 +256,7 @@ public static partial class Diagnostics
                 + "随机事件包含完整请求、原始回复和效果检查现场；比赛日志按本生涯编号导出。队友报告包含其保留范围内的完整记录。\n"
                 + "日志读取到导出开始时的完整记录边界；凭据自动隐藏，文件全文随报告导出。\n"
                 + "导出缺失项：\n" + (notes.Count == 0 ? "所有项目读取完成。" : string.Join("\n", notes)));
-            return path;
         }
-        catch { if (File.Exists(path)) File.Delete(path); throw; }
         finally { measure.Dispose(); SaveLoggingPerformance(); }
     }
 }

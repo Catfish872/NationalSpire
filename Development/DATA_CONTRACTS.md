@@ -30,9 +30,13 @@ Diagnostics.RecordEvent 的 context 关联实际请求来源，正式事件为 W
 
 日志按固定功能独立保留：私聊与约会 private.jsonl、群聊 group.jsonl、社区 community.jsonl、周刊 weekly.jsonl、随机事件 random-events.jsonl、比赛 matches.jsonl、保存与多人同步 storage.jsonl、其他运行 national-spire.log。各组共用 LogStorage.WriteLog → AppendLog，每组保留当前及最近四份历史文件；当前文件达到2097152字节后，在下一条写入前轮换。每条全文写入，超大记录可以使单份超过轮换点。每组通常约10MiB，八组都写满时通常约80MiB；实际字节数由完整记录边界决定，并非硬性总量上限。文件按需创建，人物和会话数量只增加记录正文，不增加文件组。旧 national-spire.log 沿原文件保留；旧 random-events/*.json、matches/**/*.jsonl 在 Configure 时依时间完整迁入，成功后删除原文件；读取或写入失败的旧文件继续随报告导出。切换生涯沿用设备日志目录，关闭进程保留磁盘文件。
 
+单人生涯、多人世界、本机和全队问题报告沿用既有 ZIP 格式。PlayerExports 保存到当前账号的 ModStorage，传给游戏的相对路径为 exports/文件名。成功提示显示 data/exports/文件名。PlayerExports.Reveal 接收保存操作返回的相对路径，通过 UserDataPathProvider 获取当前游戏账号的目录，再调用 Godot 的 ShellShowInFileManager 定位导出文件。115 中本模组的存储目录名为 nationalspire-c01191fc005a82fb。聊天、角色卡、角色设计、立绘提示词和约会台词也从这个目录复制。玩家自行保管或删除导出文件。问题报告读取最近五份游戏日志，队友日志按现有协议收集。导入仍读取玩家在文件选择器中选定的原文件。 115 隔离客户端从游戏界面分别导出问题报告、单人和多人存档。Windows 文件管理器返回的三个所选文件均为本次生成的 ZIP，三个窗口均位于 data/exports。
+
 Diagnostics.BeginLog 使用 AsyncLocal 保存发起功能及操作上下文。私聊、群聊及两种总结、社区新闻与回复、周刊、随机事件在业务入口设置作用域；RequestPrivateAsync 继承实际发起功能，独立调用按 task 选择。共用 private.request、private.transport、private.response、chat.tools 等记录因此进入实际功能组。作用域在异步调用结束后恢复，并行操作各自继承；分类明确的比赛、保存和多人同步记录按其类别归属。Record 的 context 字段保存作用域上下文，detail 沿用完整原文。ReadAutomaticLogs 同时供 Export 和 CapturePeerLogs 导出八组全部保留文件；原比赛按世界筛选和随机事件汇总入口继续提供兼容条目。matches.jsonl 中的普通记录没有 world 顶层字段时，按世界筛选跳过该行，完整行仍进入 mod-logs。
 
-LogStorage 的 LogWriters 按上述八个固定文件名复用 FileStream，每个文件最多一个写入句柄，全部访问沿现有 Gate 串行执行。每条完整记录调用 Write 和 Flush；常规追加复用句柄，首次打开和轮换后检查五份保留范围，删除失败时保留 NeedsTrim，下一次写入继续尝试。轮换先关闭当前句柄，再移动原文件并打开新文件；写入失败关闭对应句柄，原 WriteLog 待写队列按既有规则重试。Configure 关闭所有句柄后设置目录并迁移旧记录，进程正常退出在保存性能统计后关闭句柄。导出仍使用 OpenTraceSnapshot 的共享读取和固定长度，读取期间追加、轮换由原文件共享规则处理。缓存数量随八个功能文件固定，FileStream 使用默认4096字节缓冲；每条刷新后数据交给操作系统，强制结束进程后的保留测试见 GAME_AND_UI，断电及磁盘损坏属于另一种故障。
+八类自动日志在调用处生成完整记录，WriteLog 按文件名和提交顺序接收已经脱敏的原文，并保留提交时的目录。一个后台写入任务取出当前队列后释放 Gate，再经 ScopedDataFiles 调用 ModStorage。相邻的完整记录共用一次追加，达到原轮换点后新开一份。LogDisk 协调后台、导出、目录切换及退出时对文件的访问。正常读取报告时，ReadLogs 先提交当前文件已排队的记录，再对磁盘文件取固定长度快照。磁盘写入失败时，未写完的记录排在后续记录前，随报告列入 .pending，后台一秒后重试。每组未交接积压超过五份文件容量时，生产者等待后台接手，单条大记录始终完整保留。磁盘故障持续时沿用五份容量的整条保留规则。游戏根窗口退出和进程正常退出均调用 FlushLogs。进程崩溃时，队列和正在写入的末尾记录可能丢失。Queue 统计提交耗时，Write 统计每批磁盘操作耗时。
+
+本体 0.115.0、1280×720、正常游戏速度下，通过正式比赛选角和开赛入口分别测量迁移前、迁移后逐条同步写入、后台写入三个版本。关门至进入房间分别为 1910、7257、2775 毫秒。三个进程实际读取地图图标 175、193、160 次，从开始读取到完成的单次中位耗时分别为 0.013、5.873、0.009 毫秒。该区间包含图标读取及开始记录的提交。另在存储入口重放八组各 576 条记录，含一条超过 3 MiB 的记录，通过游戏设置导出问题报告，八组均按输入顺序逐字节匹配。正常退出后，从磁盘读到退出前最后一条标记且仅有一条。本轮使用本机单人客户端。
 
 GameBridge.StartMatch 为每次普通开局、同种子重赛和新种子重赛建立 StartDiagnostics。match.start.progress 记录含独立 attempt、累计毫秒、WorldId/Season/Day、比赛编号、初始种子/角色/进阶、Failure 尝试与 PendingMatchId；parameters 另记录最终随机角色、种子和章节。阶段开始即写入，切换阶段时写入上一阶段完成；原版异步方法记录开始、完成、取消及完整异常。资源会话记录完整待加载清单和串行特效清单，每个资源请求、读取及同步加载记录路径与结果，状态仅在变化时写入。首次观察方法时附带程序集、Harmony 补丁所有者、方法、优先级和先后约束，异步方法同时读取状态机 MoveNext 的补丁来源。方法补丁存在只作为排查依据，不能直接认定其引起故障。
 
@@ -177,7 +181,7 @@ AiSettingsStore.Load 每个进程首次读取 user://national_spire_ai_settings.
 
 约会继续读取当前 private 提示词及对应联机快照，旧配置中的 date 附加字段按原存储规则保留，生成入口保持使用 private。API任务继续为 private，沿用其连接方案。private.queue、private.prepared/group.prepared 与 private.timing 属于本机诊断，分别记录排队、准备和网络阶段的耗时/数量；这些条目沿原日志存储，生涯与联机数据结构保持原样。
 
-默认方案沿用 user://national_spire_ai_key.bin；其他方案使用 user://national_spire_ai_key_{稳定编号}.bin。SaveKey 用当前Windows账户的DPAPI加密，并通过临时文件替换；ReadKey 按编号首次读取和解密，Keys 字典缓存明文或空结果，保存时更新缓存。AiService.ProfileKeys 保存本次启动覆盖值，默认方案保留原 _sessionKey 和 NATIONAL_SPIRE_API_KEY 环境变量入口。持久保存失败时原 PersistKey 返回提示并保留当前进程可用值。
+115 的 AiSettingsStore 使用 ModStorage.For("NationalSpire")。普通连接配置保存为 ai/settings.json。密钥按连接方案编号分别保存于 keys 目录，文件名是编号的 SHA-256。文件为本机可读文本。首次读取时，当前账户没有对应文件才读取旧版配置，或用当前 Windows 用户身份解开旧密钥。新目录写入失败时仍沿用本次已读取的数据，下次启动再尝试。主动清除密钥时写入空文件，阻止原文件在下次启动重新导入。旧文件没有按日期删除的流程。AiService 保留会话覆盖值和环境变量入口。生涯、多人同步与诊断导出沿用各自原有的数据来源，密钥文件独立保存。
 
 AiConnection 保存本次请求的方案编号、名称、地址、模型、密钥。密钥在独立文件和本机缓存中管理；普通配置JSON存储方案资料。CoopJson.PublicOptions 将 AiOptions 转为仅含 Enabled 的公开配置，客机收到房主公开启用状态；房主生成重新读取本机配置。启动恢复直接复用已保存的编号与映射，加载早期配置时建立一次 default；请求重试查询最新映射。UI草稿随控件释放，保存的配置跨生涯共享。
 

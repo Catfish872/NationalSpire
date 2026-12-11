@@ -164,8 +164,8 @@ public partial class CareerScreen
                     var character = CharacterCards.Read(data, person);
                     var avatar = character.Avatar.Source == "auto" ? await AvatarImages.FromCharacterCardArt(this, CareerAvatars.ForPerson(data, person)) : character.Avatar;
                     if (!IsInstanceValid(status) || !CareerStore.IsCurrent(data)) return;
-                    string zip = CharacterDesignPackage.Write(data, character, avatar, CharacterDesignPackage.ExportDirectory(), design, assets);
-                    status.Text = "角色设计ZIP已导出，包含全部套装及立绘差分。"; status.Modulate = Colors.White; OS.ShellShowInFileManager(zip);
+                    string zip = CharacterDesignPackage.Write(data, character, avatar, null, design, assets);
+                    status.Text = "角色设计 ZIP 已导出：" + zip; status.Modulate = Colors.White; PlayerExports.Reveal(zip);
                 }
                 catch (Exception e) { if (IsInstanceValid(status)) { status.Text = "导出失败：" + e.Message; status.Modulate = new Color("ee929d"); } }
             }, 200); export.Name = "DateExportCharacterDesign"; footer.AddChild(export); footer.MoveChild(export, 1);

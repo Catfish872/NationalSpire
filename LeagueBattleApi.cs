@@ -106,10 +106,10 @@ internal static class LeagueBattleApi
         private static readonly Func<Creature,string?,bool,T> Pack;
         static Detailed(){
             var p=Expression.Parameter(typeof(T));var tuple=typeof(ValueTuple<Creature,string,bool>).GetConstructors().Single();
-            Unpack=Expression.Lambda<Func<T,(Creature,string?,bool)>>(Expression.New(tuple,Expression.Field(p,"target"),Expression.Field(p,"hitVfx"),Expression.Field(p,"playVfxOnCreatureCenter")),p).Compile();
+            Unpack=Expression.Lambda<Func<T,(Creature,string?,bool)>>(Expression.New(tuple,Expression.Field(p,"target"),Expression.Field(p,"hitVfx"),Expression.Field(p,"playVfxOnCreatureCenter")),p).Compile(preferInterpretation:true);
             var who=Expression.Parameter(typeof(Creature));var fx=Expression.Parameter(typeof(string));var center=Expression.Parameter(typeof(bool));
             var value=Expression.MemberInit(Expression.New(typeof(T).GetConstructor([typeof(Creature)])!,who),Expression.Bind(typeof(T).GetField("hitVfx")!,fx),Expression.Bind(typeof(T).GetField("playVfxOnCreatureCenter")!,center));
-            Pack=Expression.Lambda<Func<Creature,string?,bool,T>>(value,who,fx,center).Compile();
+            Pack=Expression.Lambda<Func<Creature,string?,bool,T>>(value,who,fx,center).Compile(preferInterpretation:true);
         }
         private static bool Record(IEnumerable<T>? targetData,decimal amount,ValueProp props,Creature? dealer,CardModel? cardSource,CardPlay? cardPlay,ModifyDamageHookType modifyDamageHookType,ref Task<IEnumerable<DamageResult>> __result)
             =>LeagueNativeMatch.Current==null||Delivering()||targetData==null||LeagueNativeMatch.QueueHits(targetData.Select(Unpack),amount,props,dealer,cardSource,cardPlay,modifyDamageHookType,ref __result);

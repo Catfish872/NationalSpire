@@ -146,7 +146,7 @@ private const string ErrorReference = "\n诊断编号：";
 
 来源：源码第 66 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`NationalSpire.CareerStore.Data`](CareerStore.cs.md#symbol-9724f0dac935)；[`NationalSpire.CareerStore.Save(NationalSpire.CareerData?)`](CareerStore.cs.md#symbol-ad8f6e4706a1)；[`NationalSpire.Coop.CoopJson.PublicBytes<T>(T)`](Coop/CoopData.cs.md#symbol-3f5e7638f9e9)；[`NationalSpire.Diagnostics.Export(NationalSpire.CareerData, string, string, string, object?, System.Collections.Generic.IReadOnlyDictionary<string, string>?)`](Diagnostics.cs.md#symbol-a22f068c4d41)；[`NationalSpire.Diagnostics.RetainErrors(NationalSpire.Coop.CoopWorld)`](ErrorDiagnostics.cs.md#symbol-fd99f468e9e7)
+**调用者：** [`NationalSpire.CareerStore.Data`](CareerStore.cs.md#symbol-9724f0dac935)；[`NationalSpire.CareerStore.Save(NationalSpire.CareerData?)`](CareerStore.cs.md#symbol-ad8f6e4706a1)；[`NationalSpire.Coop.CoopJson.PublicBytes<T>(T)`](Coop/CoopData.cs.md#symbol-3f5e7638f9e9)；[`NationalSpire.Diagnostics.RetainErrors(NationalSpire.Coop.CoopWorld)`](ErrorDiagnostics.cs.md#symbol-fd99f468e9e7)；[`NationalSpire.Diagnostics.WriteArchive(System.IO.Stream, NationalSpire.CareerData, string, string, object?, System.Collections.Generic.IReadOnlyDictionary<string, string>?)`](Diagnostics.cs.md#symbol-fc1cd88d68e4)
 
 **调用：** [`Keep(string, NationalSpire.LogArea, string)`](ErrorDiagnostics.cs.md#symbol-a64f9ae00fdd)；[`NationalSpire.CommunityThreads.All(NationalSpire.CareerData)`](CommunityThreads.cs.md#symbol-35173ffbb055)；[`NationalSpire.Diagnostics.RetainLifeErrors(NationalSpire.CareerLifeState, string)`](ErrorDiagnostics.cs.md#symbol-352228579747)；[`NationalSpire.Diagnostics.RetainMailboxErrors(NationalSpire.PrivateMailbox, string)`](ErrorDiagnostics.cs.md#symbol-00bf5510a307)；[`Work(NationalSpire.AiWorkState, NationalSpire.LogArea, string)`](ErrorDiagnostics.cs.md#symbol-64d5aaef398c)
 
@@ -269,7 +269,7 @@ private const string ErrorReference = "\n诊断编号：";
 
 来源：源码第 133 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`NationalSpire.Coop.CoopJson.PublicBytes<T>(T)`](Coop/CoopData.cs.md#symbol-3f5e7638f9e9)；[`NationalSpire.Coop.CoopStorage.Load(string)`](Coop/CoopStorage.cs.md#symbol-efe4d419a020)；[`NationalSpire.Diagnostics.Export(NationalSpire.CareerData, string, string, string, object?, System.Collections.Generic.IReadOnlyDictionary<string, string>?)`](Diagnostics.cs.md#symbol-a22f068c4d41)
+**调用者：** [`NationalSpire.Coop.CoopJson.PublicBytes<T>(T)`](Coop/CoopData.cs.md#symbol-3f5e7638f9e9)；[`NationalSpire.Coop.CoopStorage.Load(string)`](Coop/CoopStorage.cs.md#symbol-efe4d419a020)；[`NationalSpire.Diagnostics.WriteArchive(System.IO.Stream, NationalSpire.CareerData, string, string, object?, System.Collections.Generic.IReadOnlyDictionary<string, string>?)`](Diagnostics.cs.md#symbol-fc1cd88d68e4)
 
 **调用：** [`NationalSpire.Diagnostics.RetainErrors(NationalSpire.CareerData)`](ErrorDiagnostics.cs.md#symbol-83a342d01ea6)；[`NationalSpire.Diagnostics.RetainLifeErrors(NationalSpire.CareerLifeState, string)`](ErrorDiagnostics.cs.md#symbol-352228579747)
 

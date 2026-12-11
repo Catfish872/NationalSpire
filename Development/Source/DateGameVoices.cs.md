@@ -36,7 +36,7 @@ internal static readonly Dictionary<string, string[]> Remarks = new()
 
 来源：源码第 24 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`NationalSpire.CareerScreen.LaunchDateGame(NationalSpire.CareerMatch, MegaCrit.Sts2.Core.Models.CharacterModel, int)`](DateGameScreen.cs.md#symbol-60cf62536a73)；[`NationalSpire.DateGameVoices.Version(NationalSpire.CareerData, NationalSpire.DateGameState, string)`](DateGameVoices.cs.md#symbol-94f34d9c9805)；[`NationalSpire.DatePresentation.Initial(NationalSpire.CareerData, string, bool)`](DatePresentation.cs.md#symbol-8371585517ce)；[`Select()`](DateGameScreen.cs.md#symbol-7b1c04ac495d)
+**调用者：** [`NationalSpire.CareerScreen.LaunchDateGame(NationalSpire.CareerMatch, MegaCrit.Sts2.Core.Models.CharacterModel, int)`](DateGameScreen.cs.md#symbol-60cf62536a73)；[`NationalSpire.DateGameVoices.Version(NationalSpire.CareerData, NationalSpire.DateGameState, string)`](DateGameVoices.cs.md#symbol-94f34d9c9805)；[`NationalSpire.DatePresentation.Initial(NationalSpire.CareerData, string, bool)`](DatePresentation.cs.md#symbol-8371585517ce)；[`Select()`](DateGameScreen.cs.md#symbol-5a9e35f6a53c)
 
 **调用：** [`NationalSpire.IdentityGender.Of(NationalSpire.CareerData, string)`](IdentityGender.cs.md#symbol-961507352d98)
 

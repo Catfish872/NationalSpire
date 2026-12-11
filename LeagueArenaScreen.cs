@@ -5,10 +5,12 @@ namespace NationalSpire;
 
 public partial class CareerScreen
 {
-    private static CareerAvatar LeaguePortrait(AvatarArt art,int tier,int size){
+    internal static AvatarIdentity LeagueIdentity(int tier){
         var frame=AvatarHonors.Frames[tier switch{0=>1,1=>3,2=>5,_=>8}];
-        return new(){Art=art,Identity=new(frame,-1,"",""),CustomMinimumSize=new(size,size),MouseFilter=MouseFilterEnum.Ignore};
+        return new(frame,-1,"","");
     }
+    private static CareerAvatar ArenaPortrait(AvatarArt art, AvatarIdentity identity, int size) =>
+        new() { Art = art, Identity = identity, CustomMinimumSize = new(size, size), MouseFilter = MouseFilterEnum.Ignore };
     private static string LeagueScore(LeagueReceipt r)=>$"{r.Before} → {r.After} 分   ·   {LeagueLadder.Names[LeagueLadder.Tier(r.After)]}";
     private static string LeaguePrize(LeagueReceipt r)=>r.Prize==0?"本场无奖金":"胜场奖金   +"+CareerMoney.Format(r.Prize);
     private void LeagueAward(LeagueReceipt receipt)=>RankedReport(receipt,true);
@@ -41,7 +43,7 @@ public partial class CareerScreen
             banner.AddThemeStyleboxOverride("panel",pad);_content.AddChild(banner);
             var head=new LeagueFoil{Wide=true,MouseFilter=MouseFilterEnum.Ignore};var backdrop=new Control{MouseFilter=MouseFilterEnum.Ignore};banner.AddChild(backdrop);backdrop.AddChild(head);head.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);head.OffsetLeft=-42;head.OffsetRight=42;head.OffsetTop=-28;head.OffsetBottom=28;
             var body=new VBoxContainer();body.AddThemeConstantOverride("separation",10);banner.AddChild(body);
-            int tier=LeagueLadder.Tier(a.Rating);var heading=LeagueRow(body);heading.SizeFlagsHorizontal=SizeFlags.ShrinkBegin;heading.AddChild(LeaguePortrait(CareerAvatars.ForPerson(d,"player"),tier,62));
+            int tier=LeagueLadder.Tier(a.Rating);var heading=LeagueRow(body);heading.SizeFlagsHorizontal=SizeFlags.ShrinkBegin;heading.AddChild(ArenaPortrait(CareerAvatars.ForPerson(d,"player"),LeagueIdentity(tier),62));
             heading.AddChild(LeagueNumber($"联赛邀请赛   /   {LeagueLadder.Names[tier]}   ·   {a.Rating} 分   ·   {a.DuelWins} 胜 {a.DuelLosses} 负",360,_gold));body.AddChild(Text("镜面对决",48,_ink));
             body.AddChild(Text(deck==null?"先选择出战职业与牌组。":$"{LeagueCards.GroupName(a.Captain)}   ·   {deck.Values.Sum()} 张出战卡牌",20,_muted));
             int floor=LeagueLadder.Thresholds[tier],next=LeagueLadder.Thresholds[Math.Min(LeagueLadder.Thresholds.Length-1,tier+1)];
@@ -95,8 +97,8 @@ public partial class CareerScreen
             var upgrades=a.Upgrades.GetValueOrDefault(a.Captain)?.ToDictionary();
             var selected=LeagueCards.Deck(a)!.SelectMany(x=>Enumerable.Repeat(LeagueCards.Catalog[x.Key].Model,x.Value)).ToArray();
             int seed=rng.Next();
-            await OpeningGate(appointment?.Event ?? "国运尖塔   /   联赛邀请赛",CareerAvatars.ForPerson(d,"player"),LeagueLadder.Tier(a.Rating),LeagueCards.GroupName(role.Id.Entry),"我的牌组",
-                match.PersonId==null?new(rival.IconTexture,_gold,match.Name):CareerAvatars.ForPerson(d,match.PersonId),match.Tier,LeagueCards.GroupName(rival.Id.Entry),match.Name+" · "+LeagueArchetypes.Name(rival.Id.Entry,match.Style),LeagueLadder.RivalOpens(seed)?"对手先手":"你方先手", Begin);
+            await OpeningGate(appointment?.Event ?? "国运尖塔   /   联赛邀请赛",CareerAvatars.ForPerson(d,"player"),LeagueIdentity(LeagueLadder.Tier(a.Rating)),LeagueCards.GroupName(role.Id.Entry),"我的牌组",
+                match.PersonId==null?new(rival.IconTexture,_gold,match.Name):CareerAvatars.ForPerson(d,match.PersonId),LeagueIdentity(match.Tier),LeagueCards.GroupName(rival.Id.Entry),match.Name+" · "+LeagueArchetypes.Name(rival.Id.Entry,match.Style),LeagueLadder.RivalOpens(seed)?"对手先手":"你方先手", Begin);
             async Task Begin(){
                 var rivalCards=LeagueLadder.Build(rival,rng,match.Tier,match.Style).ToArray();var session=_multiplayer;
                 if(session!=null){session.Message-=Notice;_multiplayer=null;}
@@ -129,7 +131,7 @@ public partial class CareerScreen
     }
     internal static Task OpeningChapter(Task assets)=>_opening?.LoadChapter(assets)??assets;
     internal static void RevealOpening()=>_opening?.Reveal();
-    internal async Task OpeningGate(string title,AvatarArt home,int homeTier,string homeName,string homeDetail,AvatarArt away,int awayTier,string awayName,string awayDetail,string note,Func<Task> begin){
+    internal async Task OpeningGate(string title,AvatarArt home,AvatarIdentity homeFrame,string homeName,string homeDetail,AvatarArt away,AvatarIdentity awayFrame,string awayName,string awayDetail,string note,Func<Task> begin){
         var game=MegaCrit.Sts2.Core.Nodes.NGame.Instance!;
         var tree=game.GetTree();
         var layer=new CanvasLayer{Layer=1000,Name="LeagueOpeningLayer"};game.AddChild(layer);
@@ -145,13 +147,13 @@ public partial class CareerScreen
         var watch=MatchStartWatch.IsActive?null:MatchStartWatch.Begin(game,title,()=>MegaCrit.Sts2.Core.Saves.SaveManager.Instance.HasRunSave,game.Quit);
         try{
             Caption(title,23,_gold,.5f,.19f,720,65);
-            void Side(bool left,AvatarArt art,int tier,string name,string detail){
-                float x=left?.25f:.75f;var portrait=LeaguePortrait(art,tier,78);labels.AddChild(portrait);
+            void Side(bool left,AvatarArt art,AvatarIdentity frame,string name,string detail){
+                float x=left?.25f:.75f;var portrait=ArenaPortrait(art,frame,78);labels.AddChild(portrait);
                 portrait.AnchorLeft=portrait.AnchorRight=x;portrait.AnchorTop=portrait.AnchorBottom=.33f;
                 portrait.OffsetLeft=portrait.OffsetTop=-39;portrait.OffsetRight=portrait.OffsetBottom=39;
                 Caption(name,34,_ink,x,.50f,430,64);Caption(detail,19,_gold,x,.58f,430,50);
             }
-            Side(true,home,homeTier,homeName,homeDetail);Side(false,away,awayTier,awayName,awayDetail);
+            Side(true,home,homeFrame,homeName,homeDetail);Side(false,away,awayFrame,awayName,awayDetail);
             Caption(note,18,_muted,.5f,.70f,500,48);
             _opening=new(overlay,Animate);
             await tree.ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
@@ -179,7 +181,8 @@ public partial class CareerScreen
         using var awayIcon = AvatarImages.CopyOpeningIcon(away.Texture);
         if (homeIcon != null) home = home with { Texture = homeIcon };
         if (awayIcon != null) away = away with { Texture = awayIcon };
-        await OpeningGate(match.Event, home, 0, CareerEngine.Name(d), character, away, 0,
+        await OpeningGate(match.Event, home, AvatarHonors.ForPerson(d, "player"), CareerEngine.Name(d), character,
+            away, AvatarHonors.ForPerson(d, match.OpponentId),
             CareerEngine.DisplayName(d, match.OpponentId),
             ArenaCharacterName(CareerEngine.Person(d, match.OpponentId)?.Character ?? ""), "正式比赛", begin);
     }

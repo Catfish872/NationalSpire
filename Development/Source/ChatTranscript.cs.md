@@ -106,7 +106,7 @@
 
 来源：源码第 54 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`NationalSpire.ChatTranscript.Write(NationalSpire.CareerData, NationalSpire.ChatTranscript.Document, string)`](ChatTranscript.cs.md#symbol-a117ad117085)
+**调用者：** [`NationalSpire.CareerScreen.ExportChatTranscript()`](ChatUtilitiesScreen.cs.md#symbol-1bb784a2ab9d)；[`NationalSpire.ChatTranscript.Write(NationalSpire.CareerData, NationalSpire.ChatTranscript.Document, string)`](ChatTranscript.cs.md#symbol-a117ad117085)
 
 **调用：** [`Inline(string)`](ChatTranscript.cs.md#symbol-a074a394b626)；[`NationalSpire.GameCalendar.Text(NationalSpire.CareerData, int)`](GameCalendar.cs.md#symbol-eb37c8a67b51)；[`NationalSpire.GroupChats.Name(NationalSpire.CareerData, string)`](GroupChats.cs.md#symbol-26060b09ab4b)；`long.ToString()`；`string.Replace(string, string?)`；`string.Split(char, System.StringSplitOptions)`；`System.Text.StringBuilder.Append(string?)`；`System.Text.StringBuilder.AppendLine()`；`System.Text.StringBuilder.AppendLine(ref System.Text.StringBuilder.AppendInterpolatedStringHandler)`；`System.Text.StringBuilder.AppendLine(string?)`；`System.Text.StringBuilder.StringBuilder()`；`System.Text.StringBuilder.ToString()`
 
@@ -174,7 +174,7 @@
 
 来源：源码第 74 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`NationalSpire.CareerScreen.ExportChatTranscript()`](ChatUtilitiesScreen.cs.md#symbol-1bb784a2ab9d)
+**调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
 **调用：** [`NationalSpire.ChatTranscript.Markdown(NationalSpire.CareerData, NationalSpire.ChatTranscript.Document)`](ChatTranscript.cs.md#symbol-1d0d44b593e7)；`System.Guid.NewGuid()`；`System.IO.Directory.CreateDirectory(string)`；`System.IO.FileStream.FileStream(string, System.IO.FileMode, System.IO.FileAccess)`；`System.IO.Path.Combine(string, string)`；`System.IO.StreamWriter.StreamWriter(System.IO.Stream, System.Text.Encoding)`；`System.IO.StreamWriter.Write(string?)`；`System.Text.UTF8Encoding.UTF8Encoding(bool)`
 

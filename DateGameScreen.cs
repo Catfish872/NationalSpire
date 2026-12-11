@@ -228,8 +228,8 @@ public partial class CareerScreen
             {
                 try
                 {
-                    string path = DateGameContent.Write(PromptTransfer.Desktop, working, rules);
-                    status.Text = "已导出：" + path; OS.ShellShowInFileManager(path);
+                    string path = PlayerExports.SaveTexts("约会对局台词", DateGameContent.Files(working, rules));
+                    status.Text = "已导出：" + path; PlayerExports.Reveal(path);
                 }
                 catch (Exception e) { status.Text = "导出失败：" + e.Message; }
             }, 220));

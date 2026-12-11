@@ -8,7 +8,13 @@ public static partial class Diagnostics
     private sealed record PendingLog(string Path, string Line, int Bytes);
     private static readonly Dictionary<string, Queue<PendingLog>> PendingLogs = [];
     private static readonly Dictionary<string, long> PendingBytes = [];
-    private static Task? _retryLogs;
+    private static readonly HashSet<string> FailedLogWrites = [];
+    private const long PendingLimit = (long)LogLimit * RetainedLogFiles;
+    // 磁盘操作串行，提交新记录只占用 Gate。持有 Gate 时不能等待磁盘锁。
+    private static readonly object LogDisk = new();
+    private static int _writingRecords;
+    private static long _writingBytes;
+    private static Task? _logWorker;
     private static long _expiredPendingRecords;
     private sealed class LogWriter(string path, FileStream stream)
     {
@@ -30,9 +36,9 @@ public static partial class Diagnostics
         foreach (string name in LogWriters.Keys.ToArray()) CloseLogWriter(name);
     }
 
-    private static FileInfo[] LogFiles(string directory, string name) => new DirectoryInfo(directory).EnumerateFiles(name + "*")
-        .Where(f => f.Name == name || f.Name.StartsWith(name + ".previous", StringComparison.Ordinal))
-        .OrderByDescending(f => f.Name == name).ThenByDescending(f => f.LastWriteTimeUtc).ThenByDescending(f => f.Name).ToArray();
+    private static string[] LogFiles(string directory, string name) => ScopedDataFiles.List(directory, name + "*")
+        .Where(p => Path.GetFileName(p) == name || Path.GetFileName(p).StartsWith(name + ".previous", StringComparison.Ordinal))
+        .OrderByDescending(p => Path.GetFileName(p) == name).ThenByDescending(ScopedDataFiles.Modified).ThenByDescending(p => p).ToArray();
 
     private static IEnumerable<KeyValuePair<string, string>> LegacyLogs(string folder, string pattern)
     {
@@ -41,9 +47,9 @@ public static partial class Diagnostics
         if (root == null) yield break;
         string path = Path.Combine(root, folder);
         string[] files;
-        try { files = Directory.Exists(path) ? Directory.GetFiles(path, pattern, SearchOption.AllDirectories) : []; }
+        try { files = ScopedDataFiles.List(path, pattern, true); }
         catch (Exception error) { Error("log.legacy.read", error); yield break; }
-        foreach (string file in files.OrderBy(File.GetLastWriteTimeUtc))
+        foreach (string file in files.OrderBy(ScopedDataFiles.Modified))
         {
             string? value = null;
             try { using var input = OpenTraceSnapshot(file, out long length); using var snapshot = new TraceSnapshot(input, length);
@@ -55,20 +61,20 @@ public static partial class Diagnostics
 
     private static void MigrateLogs()
     {
-        lock (Gate)
+        lock (LogDisk)
         {
-            if (_directory == null) return;
+            if (_directory == null || (ScopedDataFiles.Enabled && !ScopedDataFiles.IsScoped(_directory))) return;
             foreach (var source in new[] { (Folder: "random-events", Pattern: "*.json", Name: "random-events.jsonl"), (Folder: "matches", Pattern: "*.jsonl", Name: "matches.jsonl") })
             {
                 string folder = Path.Combine(_directory, source.Folder);
                 try
                 {
-                    if (!Directory.Exists(folder)) continue;
-                    foreach (string file in Directory.GetFiles(folder, source.Pattern, SearchOption.AllDirectories).OrderBy(File.GetLastWriteTimeUtc))
+                    if (!ScopedDataFiles.HasFolder(folder)) continue;
+                    foreach (string file in ScopedDataFiles.List(folder, source.Pattern, true).OrderBy(ScopedDataFiles.Modified))
                     {
                         // 旧文件整体成功写入后才移除，读取失败的文件仍可随报告导出。
-                        string value = Redact(File.ReadAllText(file, Encoding.UTF8)).TrimEnd('\r', '\n');
-                        if (AppendLog(Path.Combine(_directory, source.Name), value)) File.Delete(file);
+                        string value = Redact(ScopedDataFiles.ReadAllText(file, Encoding.UTF8)).TrimEnd('\r', '\n');
+                        if (AppendLog(Path.Combine(_directory, source.Name), value)) ScopedDataFiles.Delete(file);
                     }
                 }
                 catch (Exception error) { _writeError = Redact(error.ToString()); }
@@ -82,6 +88,23 @@ public static partial class Diagnostics
         string name = Path.GetFileName(path);
         try
         {
+            if (ScopedDataFiles.IsScoped(path))
+            {
+                if (ScopedDataFiles.LogLength(path) >= LogLimit)
+                {
+                    string archive = path + ".previous." + DateTime.UtcNow.Ticks;
+                    ScopedDataFiles.Move(path, archive);
+                }
+                bool first = !ScopedDataFiles.Exists(path);
+                ScopedDataFiles.AppendLogRecord(path, Encoding.UTF8.GetBytes(line + "\n"));
+                if (first)
+                {
+                    foreach (string old in LogFiles(Path.GetDirectoryName(path)!, name).Skip(RetainedLogFiles))
+                        try { ScopedDataFiles.Delete(old); }
+                        catch (IOException error) { _writeError = Redact(error.ToString()); }
+                }
+                return true;
+            }
             if (LogWriters.TryGetValue(name, out var writer) && writer.Path != path)
             {
                 CloseLogWriter(name); writer = null;
@@ -100,7 +123,7 @@ public static partial class Diagnostics
             {
                 writer.NeedsTrim = false;
                 foreach (var file in LogFiles(Path.GetDirectoryName(path)!, name).Skip(RetainedLogFiles))
-                    try { file.Delete(); }
+                    try { ScopedDataFiles.Delete(file); }
                     catch (Exception error) { writer.NeedsTrim = true; _writeError = Redact(error.ToString()); }
             }
             return true;
@@ -132,53 +155,124 @@ public static partial class Diagnostics
     {
         lock (Gate)
         {
-            if (_directory == null) return;
+            if (_directory == null || (ScopedDataFiles.Enabled && !ScopedDataFiles.IsScoped(_directory))) return;
             string path = Path.Combine(_directory, name);
-            if ((!PendingLogs.TryGetValue(name, out var pending) || pending.Count == 0) && AppendLog(path, line)) return;
-            pending ??= new(); PendingLogs[name] = pending;
+            if (!PendingLogs.TryGetValue(name, out var pending)) PendingLogs[name] = pending = new();
             int bytes = Encoding.UTF8.GetByteCount(line) + 1;
             pending.Enqueue(new(path, line, bytes));
-            long retained = PendingBytes.GetValueOrDefault(name) + bytes;
-            // 写入暂不可用时，内存沿用五份日志的保留范围，至少保留最新完整记录。
-            while (pending.Count > 1 && retained > (long)LogLimit * RetainedLogFiles)
-            { retained -= pending.Dequeue().Bytes; _expiredPendingRecords++; }
-            PendingBytes[name] = retained;
-            if (_retryLogs == null || _retryLogs.IsCompleted) _retryLogs = Task.Run(RetryLogs);
+            PendingBytes[name] = PendingBytes.GetValueOrDefault(name) + bytes;
+            _logWorker ??= Task.Run(WritePendingLogs);
+            if (FailedLogWrites.Contains(name)) TrimFailedQueue(name, pending);
+            // 仅当后台尚未接手的积压已经超过整组保留容量时才等待交接，保留完整的大记录。
+            while (PendingBytes.GetValueOrDefault(name) > PendingLimit && PendingLogs[name].Count > 1 &&
+                !FailedLogWrites.Contains(name) && !Monitor.IsEntered(LogDisk))
+                Monitor.Wait(Gate);
         }
     }
 
-    private static async Task RetryLogs()
+    private static async Task WritePendingLogs()
     {
         while (true)
         {
-            await Task.Delay(1000).ConfigureAwait(false);
+            bool complete;
+            lock (LogDisk) complete = FlushPendingLogs();
             lock (Gate)
             {
-                foreach (var pair in PendingLogs)
-                    while (pair.Value.TryPeek(out var record) && AppendLog(record.Path, record.Line))
-                    { pair.Value.Dequeue(); PendingBytes[pair.Key] -= record.Bytes; }
-                if (PendingLogs.Values.All(q => q.Count == 0)) { _retryLogs = null; return; }
+                if (PendingLogs.Count == 0) { _logWorker = null; return; }
+            }
+            if (!complete) await Task.Delay(1000).ConfigureAwait(false);
+        }
+    }
+
+    // 调用者持有 LogDisk。只处理取出时已提交的记录，导出不会被持续写入拖住。
+    private static bool FlushPendingLogs()
+    {
+        bool complete = true;
+        foreach (var name in LogNames) complete &= FlushPendingLog(name);
+        return complete;
+    }
+
+    private static bool FlushPendingLog(string name)
+    {
+        Queue<PendingLog> records;
+        lock (Gate)
+        {
+            if (!PendingLogs.Remove(name, out var queued)) return true;
+            records = queued;
+            PendingBytes.Remove(name, out _writingBytes);
+            _writingRecords = queued.Count;
+            Monitor.PulseAll(Gate);
+        }
+        try
+        {
+            while (records.TryPeek(out var first))
+            {
+                using var writing = new LogMeasure(LogWork.Write, name);
+                int count = 1;
+                string line = first.Line;
+                using var update = ScopedDataFiles.BeginUpdate(first.Path);
+                if (update != null && records.Count > 1)
+                {
+                    long length = ScopedDataFiles.LogLength(first.Path);
+                    long remaining = LogLimit - (length >= LogLimit ? 0 : length);
+                    var batch = new StringBuilder();
+                    count = 0;
+                    foreach (var record in records)
+                    {
+                        if (record.Path != first.Path) break;
+                        if (count > 0) batch.Append('\n');
+                        batch.Append(record.Line);
+                        count++;
+                        remaining -= record.Bytes;
+                        if (remaining <= 0) break;
+                    }
+                    line = batch.ToString();
+                }
+                if (!AppendLog(first.Path, line)) break;
+                while (count-- > 0) records.Dequeue();
             }
         }
+        catch (Exception error) { _writeError = Redact(error.ToString()); }
+        lock (Gate)
+        {
+            _writingRecords = 0;
+            _writingBytes = 0;
+            if (records.Count == 0) { FailedLogWrites.Remove(name); return true; }
+            FailedLogWrites.Add(name);
+            if (PendingLogs.TryGetValue(name, out var newer))
+                foreach (var item in newer) records.Enqueue(item);
+            PendingLogs[name] = records;
+            PendingBytes[name] = records.Sum(r => (long)r.Bytes);
+            TrimFailedQueue(name, records);
+            Monitor.PulseAll(Gate);
+        }
+        return false;
+    }
+
+    private static void TrimFailedQueue(string name, Queue<PendingLog> records)
+    {
+        while (records.Count > 1 && PendingBytes[name] > PendingLimit)
+        { PendingBytes[name] -= records.Dequeue().Bytes; _expiredPendingRecords++; }
     }
 
     private static IEnumerable<KeyValuePair<string, string>> ReadLogs(string name)
     {
         string? directory;
-        lock (Gate) directory = _directory;
-        if (directory == null) yield break;
         var snapshots = new List<(string Name, TraceSnapshot Stream)>();
         string pending;
-        lock (Gate)
+        lock (LogDisk)
         {
+            lock (Gate) directory = _directory;
+            if (directory == null) yield break;
+            bool written = FlushPendingLog(name);
             try
             {
-                foreach (var file in (Directory.Exists(directory) ? LogFiles(directory, name) : []).Reverse())
-                    try { var input = OpenTraceSnapshot(file.FullName, out long length); snapshots.Add((file.Name, new(input, length))); }
+                foreach (var file in (LogFiles(directory, name)).Reverse())
+                    try { var input = OpenTraceSnapshot(file, out long length); snapshots.Add((Path.GetFileName(file), new(input, length))); }
                     catch (Exception error) { _writeError = Redact(error.ToString()); }
             }
             catch (Exception error) { _writeError = Redact(error.ToString()); }
-            pending = PendingLogs.TryGetValue(name, out var queue)
+            lock (Gate) pending = !written && PendingLogs.TryGetValue(name, out var queue)
                 ? string.Join('\n', queue.Where(p => Path.GetDirectoryName(p.Path) == directory).Select(p => p.Line)) : "";
         }
         try

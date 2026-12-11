@@ -5,7 +5,7 @@ namespace NationalSpire;
 
 public static partial class Diagnostics
 {
-    private enum LogWork { Record, Match, Serialize, Redact, WaitForWrite, Write, Export, Capture }
+    private enum LogWork { Record, Match, Serialize, Redact, WaitForWrite, Write, Export, Capture, Queue }
     private sealed class LogCost
     {
         public long Count, Ticks, Bytes, MaxTicks, MaxBytes;
@@ -14,7 +14,7 @@ public static partial class Diagnostics
         public DateTimeOffset SlowestUtc, LargestAllocationUtc;
     }
     private static readonly object CostGate = new();
-    private static readonly LogCost[] Costs = Enumerable.Range(0, 8).Select(_ => new LogCost()).ToArray();
+    private static readonly LogCost[] Costs = Enum.GetValues<LogWork>().Select(_ => new LogCost()).ToArray();
     private static readonly DateTimeOffset CostStarted = DateTimeOffset.UtcNow;
     private static int _peakEvents, _peakEventChars;
     private static string _performanceWriteError = "";
@@ -52,7 +52,7 @@ public static partial class Diagnostics
         lock (Gate) retained = new { events = Events.Count, eventCharacters = _eventChars,
             peakEvents = _peakEvents, peakEventCharacters = _peakEventChars, errorKinds = ErrorCounts.Count,
             distinctCredentials = Secrets.Count, writeError = _writeError, performanceWriteError = _performanceWriteError,
-            pendingRecords = PendingLogs.Values.Sum(q => q.Count), pendingBytes = PendingBytes.Values.Sum(), expiredPendingRecords = _expiredPendingRecords };
+            pendingRecords = _writingRecords + PendingLogs.Values.Sum(q => q.Count), pendingBytes = _writingBytes + PendingBytes.Values.Sum(), expiredPendingRecords = _expiredPendingRecords };
         lock (CostGate)
             return new { startedUtc = CostStarted, capturedUtc = DateTimeOffset.UtcNow, processId = Environment.ProcessId, retained,
                 note = "耗时含线程等待；分配量为调用线程累计分配，并非存活内存。父阶段包含子阶段，禁止相加。导出统计在本次导出结束后更新。",
@@ -69,10 +69,10 @@ public static partial class Diagnostics
         {
             string? directory;
             lock (Gate) directory = _directory;
-            if (directory == null || !Directory.Exists(directory)) return;
+            if (directory == null || !ScopedDataFiles.HasFolder(directory)) return;
             string json = Redact(JsonSerializer.Serialize(LoggingPerformance(), Json));
-            File.WriteAllText(Path.Combine(directory, "logging-performance.json"), json);
-            File.WriteAllText(Path.Combine(directory, "ui-performance.json"), JsonSerializer.Serialize(UiPerformance.Snapshot(), Json));
+            ScopedDataFiles.WriteAllText(Path.Combine(directory, "logging-performance.json"), json);
+            ScopedDataFiles.WriteAllText(Path.Combine(directory, "ui-performance.json"), JsonSerializer.Serialize(UiPerformance.Snapshot(), Json));
         }
         catch (Exception e) { lock (Gate) _performanceWriteError = e.GetType().Name + ": " + e.Message; }
     }

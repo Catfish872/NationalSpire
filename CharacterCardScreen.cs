@@ -329,9 +329,9 @@ public partial class CareerScreen
                 foreach (var input in Controls(shade).OfType<SpinBox>()) input.Apply();
                 var avatar = draft.Avatar.Source == "auto" ? await AvatarImages.FromCharacterCardArt(this, AutomaticPortrait()) : draft.Avatar;
                 if (!IsInstanceValid(status) || shade.IsQueuedForDeletion()) return;
-                string path = CharacterCardPng.WriteDesktop(CharacterCardPng.Export(data, draft, avatar));
-                status.Text = "角色卡已导出到桌面。分享时请发送原始 PNG 文件。"; status.Modulate = Colors.White;
-                OS.ShellShowInFileManager(path);
+                string path = PlayerExports.Save("角色卡-" + draft.PublicName, CharacterCardPng.Export(data, draft, avatar), ".png");
+                status.Text = "角色卡已导出：" + path; status.Modulate = Colors.White;
+                PlayerExports.Reveal(path);
             }
             catch (Exception e) { status.Text = "导出失败：" + e.Message; status.Modulate = new Color("f08080"); }
         }, 150);
@@ -345,8 +345,8 @@ public partial class CareerScreen
                 if (!IsInstanceValid(status) || shade.IsQueuedForDeletion()) return;
                 // 待确认导入包再次导出时，先使用同一事务安装本地设计。
                 InstallDraft();
-                string path = CharacterDesignPackage.Write(data, draft, avatar, CharacterDesignPackage.ExportDirectory());
-                status.Text = "角色设计ZIP已导出，包含角色卡及全部套装立绘差分。"; status.Modulate = Colors.White; OS.ShellShowInFileManager(path);
+                string path = CharacterDesignPackage.Write(data, draft, avatar, null);
+                status.Text = "角色设计 ZIP 已导出：" + path; status.Modulate = Colors.White; PlayerExports.Reveal(path);
             }
             catch (Exception e) { if (IsInstanceValid(status)) { status.Text = "导出失败：" + e.Message; status.Modulate = new Color("f08080"); } }
         }, 150); exportDesign.Name = "ExportCharacterDesign"; actions.AddChild(exportDesign);

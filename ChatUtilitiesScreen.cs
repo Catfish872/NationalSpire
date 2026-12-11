@@ -14,11 +14,9 @@ public partial class CareerScreen
             var data = ViewData;
             var document = CurrentGroup is { } group ? ChatTranscript.Group(data, group)
                 : ChatTranscript.Private(data, PrivateMessages.Conversation(data, _privatePerson));
-            string directory = PromptTransfer.Desktop;
-            if (string.IsNullOrWhiteSpace(directory)) directory = ProjectSettings.GlobalizePath("user://chat_exports");
-            string path = ChatTranscript.Write(data, document, directory);
+            string path = PlayerExports.Save(document.Kind + "记录", System.Text.Encoding.UTF8.GetBytes(ChatTranscript.Markdown(data, document)), ".md");
             ShowCareerDialog("聊天记录已导出", $"已导出 {document.Messages.Count} 条消息。\n保存位置：{path}", () => true, "完成",
-                box => box.AddChild(PrivateButton("打开所在文件夹", () => OS.ShellShowInFileManager(path), 200)), showCancel: false);
+                box => box.AddChild(PrivateButton("打开所在文件夹", () => PlayerExports.Reveal(path), 200)), showCancel: false);
         }
         catch (Exception e)
         {

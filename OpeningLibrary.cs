@@ -14,9 +14,9 @@ internal static class OpeningLibrary
             ? parent.EnumerateDirectories("profile*").Select(p=>p.FullName) : [folder.FullName];
         var result = new List<OpeningRole>();
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach(var path in profiles.SelectMany(CareerLibrary.SavedPaths).OrderByDescending(File.GetLastWriteTimeUtc))
+        foreach(var path in profiles.Select(dir => Path.GetDirectoryName(ScopedDataFiles.Profile(Path.Combine(dir, "national_spire_career.json")))!).SelectMany(CareerLibrary.SavedPaths).OrderByDescending(ScopedDataFiles.Modified))
         {
-            using var file = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            using var file = ScopedDataFiles.OpenRead(path);
             using var json = JsonDocument.Parse(file);
             var root=json.RootElement;
             if(!root.TryGetProperty("People",out var people)) continue;
@@ -35,7 +35,7 @@ internal static class OpeningLibrary
     {
         foreach(var group in roles.GroupBy(r=>r.Path))
         {
-            using var file=File.OpenRead(group.Key);using var json=JsonDocument.Parse(file);
+            using var file=ScopedDataFiles.OpenRead(group.Key);using var json=JsonDocument.Parse(file);
             var source=new CareerData { WorldId=json.RootElement.GetProperty("WorldId").GetString()! };
             var ids=group.Select(r=>r.Id).ToHashSet();
             foreach(var element in json.RootElement.GetProperty("People").EnumerateArray())

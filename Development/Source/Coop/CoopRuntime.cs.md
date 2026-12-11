@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../../SOURCE_MAP.md)
 
-源码 SHA-256：`339753A15F9612477023995D95DE9CA44B288C11E9833792DD3E83C4D556F6F1`。来源：[源码](../../../Coop/CoopRuntime.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`699831E95E4CC212A8E4D2F2FC1EF82F4E505E0B58CE1B2C6FE447F1C4BBFDD2`。来源：[源码](../../../Coop/CoopRuntime.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -70,15 +70,15 @@ private int _pausedCount;
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
-**调用：** [`NationalSpire.Coop.CoopJson.Read<T>(byte[])`](CoopData.cs.md#symbol-1f7bf7625062)；`NationalSpire.BroadcastUiState.BroadcastUiState()`；`System.IO.File.ReadAllBytes(string)`；`System.IO.Path.Combine(string, string)`
+**调用：** [`NationalSpire.Coop.CoopJson.Read<T>(byte[])`](CoopData.cs.md#symbol-1f7bf7625062)；[`NationalSpire.ScopedDataFiles.ReadAllBytes(string)`](../ScopedDataFiles.cs.md#symbol-f81b5c502487)；`NationalSpire.BroadcastUiState.BroadcastUiState()`；`System.IO.Path.Combine(string, string)`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.Coop.CoopJson.Read<T>(byte[])`；`NationalSpire.Coop.CoopSettings.Root`
+**字段、属性、事件及方法组引用：** `NationalSpire.Coop.CoopJson.Read<T>(byte[])`；`NationalSpire.Coop.CoopSettings.Root`；`NationalSpire.ScopedDataFiles.ReadAllBytes(string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
 - `NationalSpire.BroadcastUiState.BroadcastUiState()`；输入表达式：`new()`；返回值紧邻使用处：`ReturnStatementSyntax: return new();`
-- `NationalSpire.Coop.CoopJson.Read<T>(byte[])`；输入表达式：`CoopJson.Read<BroadcastUiState>(File.ReadAllBytes(Path.Combine(Root, "hud.json")))`；返回值紧邻使用处：`ReturnStatementSyntax: return CoopJson.Read<BroadcastUiState>(File.ReadAllBytes(Path.Combine(Root, "hud.json")));`
-- `System.IO.File.ReadAllBytes(string)`；输入表达式：`File.ReadAllBytes(Path.Combine(Root, "hud.json"))`；返回值紧邻使用处：`ArgumentSyntax: File.ReadAllBytes(Path.Combine(Root, "hud.json"))`
+- `NationalSpire.Coop.CoopJson.Read<T>(byte[])`；输入表达式：`CoopJson.Read<BroadcastUiState>(ScopedDataFiles.ReadAllBytes(Path.Combine(Root, "hud.json")))`；返回值紧邻使用处：`ReturnStatementSyntax: return CoopJson.Read<BroadcastUiState>(ScopedDataFiles.ReadAllBytes(Path.Combine(Root, "hud.json")));`
+- `NationalSpire.ScopedDataFiles.ReadAllBytes(string)`；输入表达式：`ScopedDataFiles.ReadAllBytes(Path.Combine(Root, "hud.json"))`；返回值紧邻使用处：`ArgumentSyntax: ScopedDataFiles.ReadAllBytes(Path.Combine(Root, "hud.json"))`
 - `System.IO.Path.Combine(string, string)`；输入表达式：`Path.Combine(Root, "hud.json")`；返回值紧邻使用处：`ArgumentSyntax: Path.Combine(Root, "hud.json")`
 
 **赋值（含属性/字段和局部值）：**
@@ -92,17 +92,17 @@ private int _pausedCount;
 
 **调用者：** [`NationalSpire.Coop.CoopLive.Update()`](CoopLive.cs.md#symbol-fe745d15ee63)
 
-**调用：** [`NationalSpire.Coop.CoopJson.Bytes<T>(T)`](CoopData.cs.md#symbol-faeb54cab7ee)；[`NationalSpire.Diagnostics.Error(string, System.Exception)`](../Diagnostics.cs.md#symbol-cb39203375a5)；`System.IO.Directory.CreateDirectory(string)`；`System.IO.File.Move(string, string, bool)`；`System.IO.File.WriteAllBytes(string, byte[])`；`System.IO.Path.Combine(string, string)`
+**调用：** [`NationalSpire.Coop.CoopJson.Bytes<T>(T)`](CoopData.cs.md#symbol-faeb54cab7ee)；[`NationalSpire.Diagnostics.Error(string, System.Exception)`](../Diagnostics.cs.md#symbol-cb39203375a5)；[`NationalSpire.ScopedDataFiles.EnsureFolder(string)`](../ScopedDataFiles.cs.md#symbol-1604d5efab03)；[`NationalSpire.ScopedDataFiles.Move(string, string, bool)`](../ScopedDataFiles.cs.md#symbol-5f9d8a213e11)；[`NationalSpire.ScopedDataFiles.WriteAllBytes(string, byte[])`](../ScopedDataFiles.cs.md#symbol-93aa4c30cbc4)；`System.IO.Path.Combine(string, string)`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.Coop.CoopJson.Bytes<T>(T)`；`NationalSpire.Coop.CoopSettings.Root`；`NationalSpire.Diagnostics.Error(string, System.Exception)`
+**字段、属性、事件及方法组引用：** `NationalSpire.Coop.CoopJson.Bytes<T>(T)`；`NationalSpire.Coop.CoopSettings.Root`；`NationalSpire.Diagnostics.Error(string, System.Exception)`；`NationalSpire.ScopedDataFiles.EnsureFolder(string)`；`NationalSpire.ScopedDataFiles.Move(string, string, bool)`；`NationalSpire.ScopedDataFiles.WriteAllBytes(string, byte[])`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
 - `NationalSpire.Coop.CoopJson.Bytes<T>(T)`；输入表达式：`CoopJson.Bytes(layout)`；返回值紧邻使用处：`ArgumentSyntax: CoopJson.Bytes(layout)`
 - `NationalSpire.Diagnostics.Error(string, System.Exception)`；输入表达式：`Diagnostics.Error("coop.hud.layout", e)`；返回值紧邻使用处：`ExpressionStatementSyntax: Diagnostics.Error("coop.hud.layout", e);`
-- `System.IO.Directory.CreateDirectory(string)`；输入表达式：`Directory.CreateDirectory(Root)`；返回值紧邻使用处：`ExpressionStatementSyntax: Directory.CreateDirectory(Root);`
-- `System.IO.File.Move(string, string, bool)`；输入表达式：`File.Move(path + ".tmp", path, true)`；返回值紧邻使用处：`ExpressionStatementSyntax: File.Move(path + ".tmp", path, true);`
-- `System.IO.File.WriteAllBytes(string, byte[])`；输入表达式：`File.WriteAllBytes(path + ".tmp", CoopJson.Bytes(layout))`；返回值紧邻使用处：`ExpressionStatementSyntax: File.WriteAllBytes(path + ".tmp", CoopJson.Bytes(layout));`
+- `NationalSpire.ScopedDataFiles.EnsureFolder(string)`；输入表达式：`ScopedDataFiles.EnsureFolder(Root)`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.EnsureFolder(Root);`
+- `NationalSpire.ScopedDataFiles.Move(string, string, bool)`；输入表达式：`ScopedDataFiles.Move(path + ".tmp", path, true)`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.Move(path + ".tmp", path, true);`
+- `NationalSpire.ScopedDataFiles.WriteAllBytes(string, byte[])`；输入表达式：`ScopedDataFiles.WriteAllBytes(path + ".tmp", CoopJson.Bytes(layout))`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.WriteAllBytes(path + ".tmp", CoopJson.Bytes(layout));`
 - `System.IO.Path.Combine(string, string)`；输入表达式：`Path.Combine(Root, "hud.json")`；返回值紧邻使用处：`EqualsValueClauseSyntax: = Path.Combine(Root, "hud.json")`
 
 **赋值（含属性/字段和局部值）：**

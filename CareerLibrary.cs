@@ -11,14 +11,13 @@ public static class CareerLibrary
     private static string Selection(string original) => original + ".selected";
     public static string SelectedPath(string original)
     {
-        if (!File.Exists(Selection(original))) return original;
-        string file = File.ReadAllText(Selection(original)).Trim();
+        if (!ScopedDataFiles.Exists(Selection(original))) return original;
+        string file = ScopedDataFiles.ReadAllText(Selection(original)).Trim();
         string path = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(original)!, file);
-        return ValidName(file) && File.Exists(path) ? path : original;
+        return ValidName(file) && ScopedDataFiles.Exists(path) ? path : original;
     }
-    private static bool ValidName(string file) => file == "national_spire_career.json" || file.StartsWith("national_spire_career-") && file.EndsWith(".json") && Guid.TryParseExact(file[22..^5], "N", out _);
-    internal static IEnumerable<string> SavedPaths(string folder) => !Directory.Exists(folder) ? [] :
-        Directory.EnumerateFiles(folder, "national_spire_career*.json").Where(f => ValidName(Path.GetFileName(f))).OrderByDescending(File.GetLastWriteTimeUtc);
+    internal static bool ValidName(string file) => file == "national_spire_career.json" || file.StartsWith("national_spire_career-") && file.EndsWith(".json") && Guid.TryParseExact(file[22..^5], "N", out _);
+    internal static IEnumerable<string> SavedPaths(string folder) => ScopedDataFiles.List(folder, "national_spire_career*.json").Where(f => ValidName(Path.GetFileName(f))).OrderByDescending(ScopedDataFiles.Modified);
     internal static string DisplayName(CareerData data, string? original = null) =>
         string.IsNullOrWhiteSpace(data.SaveName) ? original ?? CareerEngine.Name(data) : data.SaveName;
     internal static string CheckedName(string name)
@@ -38,15 +37,15 @@ public static class CareerLibrary
     public static void Select(string original, string path)
     {
         path = CheckedPath(original, path);
-        File.WriteAllText(Selection(original) + ".tmp", System.IO.Path.GetFileName(path)); File.Move(Selection(original) + ".tmp", Selection(original), true);
+        ScopedDataFiles.WriteAllText(Selection(original) + ".tmp", System.IO.Path.GetFileName(path)); ScopedDataFiles.Move(Selection(original) + ".tmp", Selection(original), true);
     }
     public static IEnumerable<CareerLibraryEntry> List(string original)
     {
         string selected = SelectedPath(original), folder = System.IO.Path.GetDirectoryName(original)!;
-        if (!Directory.Exists(folder)) yield break;
+        if (!ScopedDataFiles.HasFolder(folder)) yield break;
         foreach (string file in SavedPaths(folder))
         {
-            CareerData? d = null; try { using var input = File.OpenRead(file); d = JsonText.Read<CareerData>(input, CoopJson.Options); } catch { }
+            CareerData? d = null; try { using var input = ScopedDataFiles.OpenRead(file); d = JsonText.Read<CareerData>(input, CoopJson.Options); } catch { }
             if (d != null) yield return new(file, DisplayName(d), d.Season, SeasonCalendar.Day(d, d.Day), file == selected, GameCalendar.Text(d, d.Day));
         }
     }
@@ -54,7 +53,7 @@ public static class CareerLibrary
     {
         GameCalendar.Initialize(data);
         string path = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(original)!, "national_spire_career-" + Guid.NewGuid().ToString("N") + ".json");
-        Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)!); File.WriteAllBytes(path, CoopJson.PublicBytes(data)); return path;
+        ScopedDataFiles.EnsureFolder(System.IO.Path.GetDirectoryName(path)!); ScopedDataFiles.WriteAllBytes(path, CoopJson.PublicBytes(data)); return path;
     }
     public static string Delete(string original, string path)
     {
@@ -63,21 +62,21 @@ public static class CareerLibrary
         if (string.Equals(path, System.IO.Path.GetFullPath(SelectedPath(original)), StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("请先切换到另一份生涯，再删除当前生涯。");
         string backup = System.IO.Path.Combine(folder, ".deleted", file + "-" + Guid.NewGuid().ToString("N"));
-        var files = Directory.GetFiles(folder, file + ".*").Where(p =>
+        var files = ScopedDataFiles.List(folder, file + ".*").Where(p =>
         {
             string suffix = p[path.Length..];
             return suffix is ".bak" or ".tmp" or ".run" or ".run.backup" || suffix.StartsWith(".pre-") || suffix.StartsWith(".reset-") || suffix.StartsWith(".broken-");
         }).Append(path).ToArray();
-        Directory.CreateDirectory(backup);
+        ScopedDataFiles.EnsureFolder(backup);
         var moved = new List<string>();
         try
         {
-            foreach (string source in files) { File.Move(source, System.IO.Path.Combine(backup, System.IO.Path.GetFileName(source))); moved.Add(source); }
+            foreach (string source in files) { ScopedDataFiles.Move(source, System.IO.Path.Combine(backup, System.IO.Path.GetFileName(source))); moved.Add(source); }
         }
         catch
         {
-            foreach (string source in moved.AsEnumerable().Reverse()) File.Move(System.IO.Path.Combine(backup, System.IO.Path.GetFileName(source)), source);
-            Directory.Delete(backup); throw;
+            foreach (string source in moved.AsEnumerable().Reverse()) ScopedDataFiles.Move(System.IO.Path.Combine(backup, System.IO.Path.GetFileName(source)), source);
+            if (!ScopedDataFiles.IsScoped(backup)) Directory.Delete(backup); throw;
         }
         return backup;
     }
@@ -104,11 +103,6 @@ public static class CareerLibrary
         byte[]? backup = null;
         if (zip.GetEntry("run.backup") is { } nativeBackup) { using var source = nativeBackup.Open(); using var target = new MemoryStream(); source.CopyTo(target); backup = target.ToArray(); }
         if (data.PendingMatchId != null && run == null && backup == null) throw new InvalidDataException("这份生涯包缺少未完成对局的原版存档。");
-        string path = Create(original, data); if (run != null) File.WriteAllBytes(path + ".run", run); if (backup != null) File.WriteAllBytes(path + ".run.backup", backup); return path;
-    }
-    public static string ExportDesktop(string name, byte[] bytes)
-    {
-        string path = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "国运尖塔-" + string.Concat(name.Select(c => System.IO.Path.GetInvalidFileNameChars().Contains(c) ? '_' : c)) + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmssfff") + ".zip");
-        File.WriteAllBytes(path, bytes); return path;
+        string path = Create(original, data); if (run != null) ScopedDataFiles.WriteAllBytes(path + ".run", run); if (backup != null) ScopedDataFiles.WriteAllBytes(path + ".run.backup", backup); return path;
     }
 }

@@ -1,6 +1,6 @@
 <Project Sdk="Godot.NET.Sdk/4.5.1">
   <PropertyGroup>
-    <Version>1.1.8</Version>
+    <Version>1.1.9</Version>
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>true</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -27,13 +27,15 @@
   <ItemGroup><EmbeddedResource Include="appearance-packs/*.zip" LogicalName="NationalSpire.Appearance.%(Filename)%(Extension)" /></ItemGroup>
   <ItemGroup>
     <Compile Remove="Compatibility/LeagueSolver/**/*.cs" />
-    <EmbeddedResource Include="Compatibility/LeagueSolver/obj/packages/embedded.zip" LogicalName="NationalSpire.LeagueEngine.zip" />
-    <ProjectReference Include="Compatibility/LeagueSolver/LeagueSolver.csproj" ReferenceOutputAssembly="false" />
-    <EmbeddedResource Include="Compatibility/LeagueSolver/bin/$(Configuration)/net9.0/NationalSpire.LeagueSolver.dll" LogicalName="NationalSpire.LeagueSolver.dll" />
+    <ProjectReference Include="Compatibility/LeagueSolver/LeagueSolver.csproj" />
+    <LeagueComponent Include="Compatibility/LeagueSolver/bin/$(Configuration)/net9.0/NationalSpire.CombatKernel.dll;Compatibility/LeagueSolver/bin/$(Configuration)/net9.0/CombatSolver-LICENSE.txt;Compatibility/LeagueSolver/bin/$(Configuration)/net9.0/CombatSolver-THIRD_PARTY_NOTICES.txt" />
   </ItemGroup>
+  <Target Name="CopyLeagueComponents" AfterTargets="Build" BeforeTargets="CopyModFiles">
+    <Copy SourceFiles="@(LeagueComponent)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+  </Target>
   <Target Name="CopyModFiles" AfterTargets="Build" Condition="'$(DeployMod)' != 'false'">
     <MakeDir Directories="$(ModOutputDir)" />
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModOutputDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)NationalSpire.LeagueSolver.dll;@(LeagueComponent)" DestinationFolder="$(ModOutputDir)" SkipUnchangedFiles="true" />
     <Copy SourceFiles="NationalSpire.json" DestinationFolder="$(ModOutputDir)" SkipUnchangedFiles="true" />
   </Target>
 </Project>

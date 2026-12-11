@@ -13,8 +13,8 @@ public static class PortraitDesignStore
     public static string FilePath(CareerData data, string person) => System.IO.Path.Combine(ProjectSettings.GlobalizePath("user://national_spire_portraits"), Key(data, person) + ".json");
     public static PortraitDesign? Read(string path, string person)
     {
-        if (!File.Exists(path)) return null;
-        var design = JsonSerializer.Deserialize<PortraitDesign>(File.ReadAllText(path), PortraitDesigns.Json) ?? throw new InvalidDataException("立绘资料为空。");
+        if (!ScopedDataFiles.Exists(path)) return null;
+        var design = JsonSerializer.Deserialize<PortraitDesign>(ScopedDataFiles.ReadAllText(path), PortraitDesigns.Json) ?? throw new InvalidDataException("立绘资料为空。");
         if (design.PersonId != person || design.Version != 1) throw new InvalidDataException("立绘资料的角色或版本不匹配。");
         design.Basics ??= []; design.Emotions ??= []; design.Outfits ??= [];
         design.StyleGroups ??= [];
@@ -25,9 +25,9 @@ public static class PortraitDesignStore
     }
     public static void Save(string path, PortraitDesign design)
     {
-        Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)!);
+        ScopedDataFiles.EnsureFolder(System.IO.Path.GetDirectoryName(path)!);
         string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
-        try { File.WriteAllText(temporary, JsonSerializer.Serialize(design, PortraitDesigns.Json), new UTF8Encoding(false)); File.Move(temporary, path, true); }
-        finally { if (File.Exists(temporary)) File.Delete(temporary); }
+        try { ScopedDataFiles.WriteAllText(temporary, JsonSerializer.Serialize(design, PortraitDesigns.Json), new UTF8Encoding(false)); ScopedDataFiles.Move(temporary, path, true); }
+        finally { if (ScopedDataFiles.Exists(temporary)) ScopedDataFiles.Delete(temporary); }
     }
 }

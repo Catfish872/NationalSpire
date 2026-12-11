@@ -170,9 +170,8 @@ public partial class CareerScreen
             try
             {
                 PortraitDesignStore.Save(path, design);
-                string destination = System.Environment.GetFolderPath(System.Environment.SpecialFolder.DesktopDirectory);
-                if (string.IsNullOrWhiteSpace(destination)) destination = ProjectSettings.GlobalizePath("user://portrait_exports");
-                string zip = PortraitPromptExport.Write(destination, design, person.PublicName); Message("已导出：" + zip); OS.ShellShowInFileManager(zip);
+                string zip = PlayerExports.SaveTexts("立绘-" + person.PublicName, PortraitPromptExport.Files(design, person.PublicName));
+                Message("已导出：" + zip); PlayerExports.Reveal(zip);
             }
             catch (Exception e) { Message("导出失败，编辑内容已保留：" + e.Message, true); }
         }, 240); export.Name = "PortraitExport"; actions.AddChild(export);

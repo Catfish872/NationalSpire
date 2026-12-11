@@ -83,7 +83,7 @@ public static class DateSceneBackgrounds
     public static string ResolveImage(string image)
     {
         if (!image.StartsWith(ResourcePrefix, StringComparison.Ordinal)) return image;
-        if (EmbeddedImages.TryGetValue(image, out string? hash) && File.Exists(DateSceneAssetStore.BlobPath(hash))) return hash;
+        if (EmbeddedImages.TryGetValue(image, out string? hash) && ScopedDataFiles.Exists(DateSceneAssetStore.BlobPath(hash))) return hash;
         using var input = typeof(DateSceneBackgrounds).Assembly.GetManifestResourceStream(image)
             ?? throw new FileNotFoundException("默认背景资源缺失：" + image);
         using var bytes = new MemoryStream(); input.CopyTo(bytes);
@@ -140,7 +140,7 @@ public static class DateSceneBackgrounds
     internal static string PackageImage(string file)
     {
         var info = new FileInfo(file);
-        if (PackCache.TryGetValue(file, out var cached) && cached.Length == info.Length && cached.Time == info.LastWriteTimeUtc && File.Exists(DateSceneAssetStore.BlobPath(cached.Image)))
+        if (PackCache.TryGetValue(file, out var cached) && cached.Length == info.Length && cached.Time == info.LastWriteTimeUtc && ScopedDataFiles.Exists(DateSceneAssetStore.BlobPath(cached.Image)))
             return cached.Image;
         string image = DateSceneAssetStore.ImportBackground(file);
         PackCache[file] = (info.Length, info.LastWriteTimeUtc, image);
@@ -166,8 +166,8 @@ public static class DateSceneBackgrounds
     }
     private static DateBackgroundLibrary ReadUser()
     {
-        if (!File.Exists(FilePath)) return new();
-        var library = JsonSerializer.Deserialize<DateBackgroundLibrary>(File.ReadAllText(FilePath), PortraitDesigns.Json) ?? new();
+        if (!ScopedDataFiles.Exists(FilePath)) return new();
+        var library = JsonSerializer.Deserialize<DateBackgroundLibrary>(ScopedDataFiles.ReadAllText(FilePath), PortraitDesigns.Json) ?? new();
         library.Images ??= [];
         library.Images.RemoveAll(image => image is null);
         library.Descriptions ??= [];
@@ -176,9 +176,9 @@ public static class DateSceneBackgrounds
     }
     private static void Save(DateBackgroundLibrary library)
     {
-        Directory.CreateDirectory(DateSceneAssetStore.DirectoryPath); string temporary = FilePath + "." + Guid.NewGuid().ToString("N") + ".tmp";
-        try { File.WriteAllText(temporary, JsonSerializer.Serialize(library, PortraitDesigns.Json)); File.Move(temporary, FilePath, true); }
-        finally { if (File.Exists(temporary)) File.Delete(temporary); }
+        ScopedDataFiles.EnsureFolder(DateSceneAssetStore.DirectoryPath); string temporary = FilePath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try { ScopedDataFiles.WriteAllText(temporary, JsonSerializer.Serialize(library, PortraitDesigns.Json)); ScopedDataFiles.Move(temporary, FilePath, true); }
+        finally { if (ScopedDataFiles.Exists(temporary)) ScopedDataFiles.Delete(temporary); }
     }
     public static List<DateSceneBackground> Read(out string warning, string? packageDirectory = null)
     {
@@ -208,7 +208,7 @@ public static class DateSceneBackgrounds
             var library = ReadUser();
             foreach (var item in library.Images)
             {
-                if (item?.Id is not { } id || !SafeId(id) || !DateSceneAssetStore.IsImageHash(item.Image) || !File.Exists(DateSceneAssetStore.BlobPath(item.Image)))
+                if (item?.Id is not { } id || !SafeId(id) || !DateSceneAssetStore.IsImageHash(item.Image) || !ScopedDataFiles.Exists(DateSceneAssetStore.BlobPath(item.Image)))
                 {
                     errors.Add("背景缺失或编号无效：" + item?.Id);
                     continue;

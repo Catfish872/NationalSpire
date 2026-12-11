@@ -8,7 +8,7 @@ public partial class CareerScreen
     private string _filePickerDirectory = PromptTransfer.Desktop;
     private static string SavedFilePickerDirectory()
     {
-        using var config = new ConfigFile(); config.Load("user://NationalSpire_file_picker.cfg");
+        using var config = new ConfigFile(); PlayerPreferences.Load(config, "user://NationalSpire_file_picker.cfg");
         string folder = config.GetValue("browser", "directory", "").AsString();
         return Directory.Exists(folder) ? folder : "";
     }
@@ -80,9 +80,9 @@ public partial class CareerScreen
             var savePath = Button("保存路径", () =>
             {
                 if (!Directory.Exists(folder)) { status.Text = "请打开一个可访问的文件夹后保存。"; return; }
-                using var config = new ConfigFile(); config.Load("user://NationalSpire_file_picker.cfg");
+                using var config = new ConfigFile(); PlayerPreferences.Load(config, "user://NationalSpire_file_picker.cfg");
                 config.SetValue("browser", "directory", Path.GetFullPath(folder));
-                if (config.Save("user://NationalSpire_file_picker.cfg") != Error.Ok) { status.Text = "路径保存失败，请重试。"; return; }
+                if (PlayerPreferences.Save(config, "user://NationalSpire_file_picker.cfg") != Error.Ok) { status.Text = "路径保存失败，请重试。"; return; }
                 _filePickerDirectory = folder; status.Text = "已保存当前文件夹，下次导入时会从这里开始浏览。";
             }, 130); savePath.Name = "FilePickerSavePath"; nav.AddChild(savePath);
             location = new LineEdit { Name = "FilePickerLocation", Editable = false, CustomMinimumSize = new(0, 42) }; box.AddChild(location);

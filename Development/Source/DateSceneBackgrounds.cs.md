@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../SOURCE_MAP.md)
 
-源码 SHA-256：`6368AB7BE3260D0E773462C8D88EF37B810BF0D9DBD1391E206D6CC51BAE0BB1`。来源：[源码](../../DateSceneBackgrounds.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`37337813F5A6BD682ECAAF53CEA546D3DAE19612EB372268FE2B985A35372505`。来源：[源码](../../DateSceneBackgrounds.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -290,17 +290,17 @@ private static readonly Dictionary<string, (long Length, DateTime Time, string I
 
 **调用者：** [`NationalSpire.CareerScreen.CaptureDateMemory()`](DateSceneMemoryScreen.cs.md#symbol-7b36ced91124)；[`NationalSpire.CareerScreen.SaveDateMemory(bool)`](DateSceneMemoryScreen.cs.md#symbol-c76191deb959)
 
-**调用：** [`NationalSpire.DateSceneAssetStore.BlobPath(string)`](DateSceneAssets.cs.md#symbol-1b33c2ffb1f6)；[`NationalSpire.DateSceneAssetStore.ImportBackgroundBytes(byte[], string)`](DateSceneAssets.cs.md#symbol-d04a3543dc27)；`string.StartsWith(string, System.StringComparison)`；`System.Collections.Generic.Dictionary<TKey, TValue>.TryGetValue(TKey, out TValue)`；`System.IO.File.Exists(string?)`；`System.IO.FileNotFoundException.FileNotFoundException(string?)`；`System.IO.MemoryStream.MemoryStream()`；`System.IO.MemoryStream.ToArray()`；`System.IO.Path.GetExtension(string?)`；`System.IO.Stream.CopyTo(System.IO.Stream)`；`System.Reflection.Assembly.GetManifestResourceStream(string)`
+**调用：** [`NationalSpire.DateSceneAssetStore.BlobPath(string)`](DateSceneAssets.cs.md#symbol-1b33c2ffb1f6)；[`NationalSpire.DateSceneAssetStore.ImportBackgroundBytes(byte[], string)`](DateSceneAssets.cs.md#symbol-d04a3543dc27)；[`NationalSpire.ScopedDataFiles.Exists(string)`](ScopedDataFiles.cs.md#symbol-5c206c49f7e2)；`string.StartsWith(string, System.StringComparison)`；`System.Collections.Generic.Dictionary<TKey, TValue>.TryGetValue(TKey, out TValue)`；`System.IO.FileNotFoundException.FileNotFoundException(string?)`；`System.IO.MemoryStream.MemoryStream()`；`System.IO.MemoryStream.ToArray()`；`System.IO.Path.GetExtension(string?)`；`System.IO.Stream.CopyTo(System.IO.Stream)`；`System.Reflection.Assembly.GetManifestResourceStream(string)`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.DateSceneAssetStore.BlobPath(string)`；`NationalSpire.DateSceneAssetStore.ImportBackgroundBytes(byte[], string)`；`NationalSpire.DateSceneBackgrounds.EmbeddedImages`；`NationalSpire.DateSceneBackgrounds.ResourcePrefix`
+**字段、属性、事件及方法组引用：** `NationalSpire.DateSceneAssetStore.BlobPath(string)`；`NationalSpire.DateSceneAssetStore.ImportBackgroundBytes(byte[], string)`；`NationalSpire.DateSceneBackgrounds.EmbeddedImages`；`NationalSpire.DateSceneBackgrounds.ResourcePrefix`；`NationalSpire.ScopedDataFiles.Exists(string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
 - `NationalSpire.DateSceneAssetStore.BlobPath(string)`；输入表达式：`DateSceneAssetStore.BlobPath(hash)`；返回值紧邻使用处：`ArgumentSyntax: DateSceneAssetStore.BlobPath(hash)`
 - `NationalSpire.DateSceneAssetStore.ImportBackgroundBytes(byte[], string)`；输入表达式：`DateSceneAssetStore.ImportBackgroundBytes(bytes.ToArray(), Path.GetExtension(image))`；返回值紧邻使用处：`AssignmentExpressionSyntax: EmbeddedImages[image] = DateSceneAssetStore.ImportBackgroundBytes(bytes.ToArray(), Path.GetExtension(image))`
+- `NationalSpire.ScopedDataFiles.Exists(string)`；输入表达式：`ScopedDataFiles.Exists(DateSceneAssetStore.BlobPath(hash))`；返回值紧邻使用处：`BinaryExpressionSyntax: EmbeddedImages.TryGetValue(image, out string? hash) && ScopedDataFiles.Exists(DateSceneAssetStore.BlobPath(hash))`
 - `string.StartsWith(string, System.StringComparison)`；输入表达式：`image.StartsWith(ResourcePrefix, StringComparison.Ordinal)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !image.StartsWith(ResourcePrefix, StringComparison.Ordinal)`
-- `System.Collections.Generic.Dictionary<TKey, TValue>.TryGetValue(TKey, out TValue)`；输入表达式：`EmbeddedImages.TryGetValue(image, out string? hash)`；返回值紧邻使用处：`BinaryExpressionSyntax: EmbeddedImages.TryGetValue(image, out string? hash) && File.Exists(DateSceneAssetStore.BlobPath(hash))`
-- `System.IO.File.Exists(string?)`；输入表达式：`File.Exists(DateSceneAssetStore.BlobPath(hash))`；返回值紧邻使用处：`BinaryExpressionSyntax: EmbeddedImages.TryGetValue(image, out string? hash) && File.Exists(DateSceneAssetStore.BlobPath(hash))`
+- `System.Collections.Generic.Dictionary<TKey, TValue>.TryGetValue(TKey, out TValue)`；输入表达式：`EmbeddedImages.TryGetValue(image, out string? hash)`；返回值紧邻使用处：`BinaryExpressionSyntax: EmbeddedImages.TryGetValue(image, out string? hash) && ScopedDataFiles.Exists(DateSceneAssetStore.BlobPath(hash))`
 - `System.IO.FileNotFoundException.FileNotFoundException(string?)`；输入表达式：`new FileNotFoundException("默认背景资源缺失：" + image)`；返回值紧邻使用处：`ThrowExpressionSyntax: throw new FileNotFoundException("默认背景资源缺失：" + image)`
 - `System.IO.MemoryStream.MemoryStream()`；输入表达式：`new MemoryStream()`；返回值紧邻使用处：`EqualsValueClauseSyntax: = new MemoryStream()`
 - `System.IO.MemoryStream.ToArray()`；输入表达式：`bytes.ToArray()`；返回值紧邻使用处：`ArgumentSyntax: bytes.ToArray()`
@@ -395,7 +395,7 @@ private static readonly Dictionary<string, (long Length, DateTime Time, string I
 
 **调用者：** [`NationalSpire.CareerScreen.DateSceneSettings()`](DateSceneScreen.cs.md#symbol-0845ec2acab1)；[`NationalSpire.DateSceneBackgrounds.At(System.Collections.Generic.IEnumerable<NationalSpire.DateSceneBackground>, System.Collections.Generic.IReadOnlyList<NationalSpire.DateSceneLine>, int, string, string)`](DateSceneBackgrounds.cs.md#symbol-0f51af8c0e19)
 
-**调用：** [`NationalSpire.DateSceneBackgrounds.AutomaticChoices(System.Collections.Generic.IEnumerable<NationalSpire.DateSceneBackground>)`](DateSceneBackgrounds.cs.md#symbol-7e409d1b4e9f)；[`Terms(string)`](DateSceneBackgrounds.cs.md#symbol-cda442da5034)；`string.StartsWith(string)`；`System.Collections.Generic.HashSet<T>.Contains(T)`；`System.Collections.Generic.IEnumerable<TSource>.FirstOrDefault<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.OrderByDescending<TSource, TKey>(System.Func<TSource, TKey>)`；`System.Collections.Generic.IEnumerable<TSource>.Sum<TSource>(System.Func<TSource, int>)`；`System.Linq.IOrderedEnumerable<TSource>.ThenBy<TSource, TKey>(System.Func<TSource, TKey>, System.Collections.Generic.IComparer<TKey>?)`；`System.Linq.IOrderedEnumerable<TSource>.ThenByDescending<TSource, TKey>(System.Func<TSource, TKey>)`
+**调用：** [`NationalSpire.DateSceneBackgrounds.AutomaticChoices(System.Collections.Generic.IEnumerable<NationalSpire.DateSceneBackground>)`](DateSceneBackgrounds.cs.md#symbol-7e409d1b4e9f)；[`Terms(string)`](DateSceneBackgrounds.cs.md#symbol-e98a810cc4c0)；`string.StartsWith(string)`；`System.Collections.Generic.HashSet<T>.Contains(T)`；`System.Collections.Generic.IEnumerable<TSource>.FirstOrDefault<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.OrderByDescending<TSource, TKey>(System.Func<TSource, TKey>)`；`System.Collections.Generic.IEnumerable<TSource>.Sum<TSource>(System.Func<TSource, int>)`；`System.Linq.IOrderedEnumerable<TSource>.ThenBy<TSource, TKey>(System.Func<TSource, TKey>, System.Collections.Generic.IComparer<TKey>?)`；`System.Linq.IOrderedEnumerable<TSource>.ThenByDescending<TSource, TKey>(System.Func<TSource, TKey>)`
 
 **字段、属性、事件及方法组引用：** `NationalSpire.DateSceneBackground.Description`；`NationalSpire.DateSceneBackground.Id`；`NationalSpire.DateSceneBackgrounds.AutomaticChoices(System.Collections.Generic.IEnumerable<NationalSpire.DateSceneBackground>)`；`Terms(string)`
 
@@ -415,7 +415,7 @@ private static readonly Dictionary<string, (long Length, DateTime Time, string I
 **赋值（含属性/字段和局部值）：**
 
 
-<a id="symbol-cda442da5034"></a>
+<a id="symbol-e98a810cc4c0"></a>
 
 ## `Terms(string) — static HashSet<string> Terms(string text)`
 
@@ -449,16 +449,16 @@ private static readonly Dictionary<string, (long Length, DateTime Time, string I
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
-**调用：** [`NationalSpire.DateSceneAssetStore.BlobPath(string)`](DateSceneAssets.cs.md#symbol-1b33c2ffb1f6)；[`NationalSpire.DateSceneAssetStore.ImportBackground(string)`](DateSceneAssets.cs.md#symbol-255ccc15c761)；`System.Collections.Generic.Dictionary<TKey, TValue>.TryGetValue(TKey, out TValue)`；`System.IO.File.Exists(string?)`；`System.IO.FileInfo.FileInfo(string)`
+**调用：** [`NationalSpire.DateSceneAssetStore.BlobPath(string)`](DateSceneAssets.cs.md#symbol-1b33c2ffb1f6)；[`NationalSpire.DateSceneAssetStore.ImportBackground(string)`](DateSceneAssets.cs.md#symbol-255ccc15c761)；[`NationalSpire.ScopedDataFiles.Exists(string)`](ScopedDataFiles.cs.md#symbol-5c206c49f7e2)；`System.Collections.Generic.Dictionary<TKey, TValue>.TryGetValue(TKey, out TValue)`；`System.IO.FileInfo.FileInfo(string)`
 
-**字段、属性、事件及方法组引用：** `(long Length, System.DateTime Time, string Image).Image`；`(long Length, System.DateTime Time, string Image).Length`；`(long Length, System.DateTime Time, string Image).Time`；`NationalSpire.DateSceneAssetStore.BlobPath(string)`；`NationalSpire.DateSceneAssetStore.ImportBackground(string)`；`NationalSpire.DateSceneBackgrounds.PackCache`
+**字段、属性、事件及方法组引用：** `(long Length, System.DateTime Time, string Image).Image`；`(long Length, System.DateTime Time, string Image).Length`；`(long Length, System.DateTime Time, string Image).Time`；`NationalSpire.DateSceneAssetStore.BlobPath(string)`；`NationalSpire.DateSceneAssetStore.ImportBackground(string)`；`NationalSpire.DateSceneBackgrounds.PackCache`；`NationalSpire.ScopedDataFiles.Exists(string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
 - `NationalSpire.DateSceneAssetStore.BlobPath(string)`；输入表达式：`DateSceneAssetStore.BlobPath(cached.Image)`；返回值紧邻使用处：`ArgumentSyntax: DateSceneAssetStore.BlobPath(cached.Image)`
 - `NationalSpire.DateSceneAssetStore.ImportBackground(string)`；输入表达式：`DateSceneAssetStore.ImportBackground(file)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = DateSceneAssetStore.ImportBackground(file)`
+- `NationalSpire.ScopedDataFiles.Exists(string)`；输入表达式：`ScopedDataFiles.Exists(DateSceneAssetStore.BlobPath(cached.Image))`；返回值紧邻使用处：`BinaryExpressionSyntax: PackCache.TryGetValue(file, out var cached) && cached.Length == info.Length && cached.Time == info.LastWriteTimeUtc && ScopedDataFiles.Exists(DateSceneAssetStore.BlobPath(cached.Image))`
 - `System.Collections.Generic.Dictionary<TKey, TValue>.TryGetValue(TKey, out TValue)`；输入表达式：`PackCache.TryGetValue(file, out var cached)`；返回值紧邻使用处：`BinaryExpressionSyntax: PackCache.TryGetValue(file, out var cached) && cached.Length == info.Length`
-- `System.IO.File.Exists(string?)`；输入表达式：`File.Exists(DateSceneAssetStore.BlobPath(cached.Image))`；返回值紧邻使用处：`BinaryExpressionSyntax: PackCache.TryGetValue(file, out var cached) && cached.Length == info.Length && cached.Time == info.LastWriteTimeUtc && File.Exists(DateSceneAssetStore.BlobPath(cached.Image))`
 - `System.IO.FileInfo.FileInfo(string)`；输入表达式：`new FileInfo(file)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = new FileInfo(file)`
 
 **赋值（含属性/字段和局部值）：**
@@ -557,18 +557,18 @@ private static readonly Dictionary<string, (long Length, DateTime Time, string I
 
 **调用者：** [`NationalSpire.DateSceneBackgrounds.Describe(string, string)`](DateSceneBackgrounds.cs.md#symbol-c96b7de63f9b)；[`NationalSpire.DateSceneBackgrounds.Import(string)`](DateSceneBackgrounds.cs.md#symbol-2c3c4974b94b)；[`NationalSpire.DateSceneBackgrounds.Read(out string, string?)`](DateSceneBackgrounds.cs.md#symbol-b6c3bc7d87d9)；[`NationalSpire.DateSceneBackgrounds.RegisterLegacy(string)`](DateSceneBackgrounds.cs.md#symbol-7feab11c4c5b)；[`NationalSpire.DateSceneBackgrounds.Remove(string)`](DateSceneBackgrounds.cs.md#symbol-b7d6d0097052)
 
-**调用：** `NationalSpire.DateBackgroundLibrary.DateBackgroundLibrary()`；`System.Collections.Generic.List<T>.RemoveAll(System.Predicate<T>)`；`System.IO.File.Exists(string?)`；`System.IO.File.ReadAllText(string)`；`System.Text.Json.JsonSerializer.Deserialize<TValue>(string, System.Text.Json.JsonSerializerOptions?)`
+**调用：** [`NationalSpire.ScopedDataFiles.Exists(string)`](ScopedDataFiles.cs.md#symbol-5c206c49f7e2)；[`NationalSpire.ScopedDataFiles.ReadAllText(string)`](ScopedDataFiles.cs.md#symbol-bad4b84d58bc)；`NationalSpire.DateBackgroundLibrary.DateBackgroundLibrary()`；`System.Collections.Generic.List<T>.RemoveAll(System.Predicate<T>)`；`System.Text.Json.JsonSerializer.Deserialize<TValue>(string, System.Text.Json.JsonSerializerOptions?)`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.DateBackgroundLibrary.Descriptions`；`NationalSpire.DateBackgroundLibrary.Images`；`NationalSpire.DateBackgroundLibrary.Removed`；`NationalSpire.DateSceneBackgrounds.FilePath`；`NationalSpire.PortraitDesigns.Json`
+**字段、属性、事件及方法组引用：** `NationalSpire.DateBackgroundLibrary.Descriptions`；`NationalSpire.DateBackgroundLibrary.Images`；`NationalSpire.DateBackgroundLibrary.Removed`；`NationalSpire.DateSceneBackgrounds.FilePath`；`NationalSpire.PortraitDesigns.Json`；`NationalSpire.ScopedDataFiles.Exists(string)`；`NationalSpire.ScopedDataFiles.ReadAllText(string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
-- `NationalSpire.DateBackgroundLibrary.DateBackgroundLibrary()`；输入表达式：`new()`；返回值紧邻使用处：`BinaryExpressionSyntax: JsonSerializer.Deserialize<DateBackgroundLibrary>(File.ReadAllText(FilePath), PortraitDesigns.Json) ?? new()`
+- `NationalSpire.DateBackgroundLibrary.DateBackgroundLibrary()`；输入表达式：`new()`；返回值紧邻使用处：`BinaryExpressionSyntax: JsonSerializer.Deserialize<DateBackgroundLibrary>(ScopedDataFiles.ReadAllText(FilePath), PortraitDesigns.Json) ?? new()`
 - `NationalSpire.DateBackgroundLibrary.DateBackgroundLibrary()`；输入表达式：`new()`；返回值紧邻使用处：`ReturnStatementSyntax: return new();`
+- `NationalSpire.ScopedDataFiles.Exists(string)`；输入表达式：`ScopedDataFiles.Exists(FilePath)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !ScopedDataFiles.Exists(FilePath)`
+- `NationalSpire.ScopedDataFiles.ReadAllText(string)`；输入表达式：`ScopedDataFiles.ReadAllText(FilePath)`；返回值紧邻使用处：`ArgumentSyntax: ScopedDataFiles.ReadAllText(FilePath)`
 - `System.Collections.Generic.List<T>.RemoveAll(System.Predicate<T>)`；输入表达式：`library.Images.RemoveAll(image => image is null)`；返回值紧邻使用处：`ExpressionStatementSyntax: library.Images.RemoveAll(image => image is null);`
-- `System.IO.File.Exists(string?)`；输入表达式：`File.Exists(FilePath)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !File.Exists(FilePath)`
-- `System.IO.File.ReadAllText(string)`；输入表达式：`File.ReadAllText(FilePath)`；返回值紧邻使用处：`ArgumentSyntax: File.ReadAllText(FilePath)`
-- `System.Text.Json.JsonSerializer.Deserialize<TValue>(string, System.Text.Json.JsonSerializerOptions?)`；输入表达式：`JsonSerializer.Deserialize<DateBackgroundLibrary>(File.ReadAllText(FilePath), PortraitDesigns.Json)`；返回值紧邻使用处：`BinaryExpressionSyntax: JsonSerializer.Deserialize<DateBackgroundLibrary>(File.ReadAllText(FilePath), PortraitDesigns.Json) ?? new()`
+- `System.Text.Json.JsonSerializer.Deserialize<TValue>(string, System.Text.Json.JsonSerializerOptions?)`；输入表达式：`JsonSerializer.Deserialize<DateBackgroundLibrary>(ScopedDataFiles.ReadAllText(FilePath), PortraitDesigns.Json)`；返回值紧邻使用处：`BinaryExpressionSyntax: JsonSerializer.Deserialize<DateBackgroundLibrary>(ScopedDataFiles.ReadAllText(FilePath), PortraitDesigns.Json) ?? new()`
 
 **赋值（含属性/字段和局部值）：**
 
@@ -584,19 +584,19 @@ private static readonly Dictionary<string, (long Length, DateTime Time, string I
 
 **调用者：** [`NationalSpire.DateSceneBackgrounds.Describe(string, string)`](DateSceneBackgrounds.cs.md#symbol-c96b7de63f9b)；[`NationalSpire.DateSceneBackgrounds.Import(string)`](DateSceneBackgrounds.cs.md#symbol-2c3c4974b94b)；[`NationalSpire.DateSceneBackgrounds.RegisterLegacy(string)`](DateSceneBackgrounds.cs.md#symbol-7feab11c4c5b)；[`NationalSpire.DateSceneBackgrounds.Remove(string)`](DateSceneBackgrounds.cs.md#symbol-b7d6d0097052)
 
-**调用：** `System.Guid.NewGuid()`；`System.Guid.ToString(string?)`；`System.IO.Directory.CreateDirectory(string)`；`System.IO.File.Delete(string)`；`System.IO.File.Exists(string?)`；`System.IO.File.Move(string, string, bool)`；`System.IO.File.WriteAllText(string, string?)`；`System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, System.Text.Json.JsonSerializerOptions?)`
+**调用：** [`NationalSpire.ScopedDataFiles.Delete(string)`](ScopedDataFiles.cs.md#symbol-cc70ac134c17)；[`NationalSpire.ScopedDataFiles.EnsureFolder(string)`](ScopedDataFiles.cs.md#symbol-1604d5efab03)；[`NationalSpire.ScopedDataFiles.Exists(string)`](ScopedDataFiles.cs.md#symbol-5c206c49f7e2)；[`NationalSpire.ScopedDataFiles.Move(string, string, bool)`](ScopedDataFiles.cs.md#symbol-5f9d8a213e11)；[`NationalSpire.ScopedDataFiles.WriteAllText(string, string)`](ScopedDataFiles.cs.md#symbol-1fb2e759b4f4)；`System.Guid.NewGuid()`；`System.Guid.ToString(string?)`；`System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, System.Text.Json.JsonSerializerOptions?)`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.DateSceneAssetStore.DirectoryPath`；`NationalSpire.DateSceneBackgrounds.FilePath`；`NationalSpire.PortraitDesigns.Json`
+**字段、属性、事件及方法组引用：** `NationalSpire.DateSceneAssetStore.DirectoryPath`；`NationalSpire.DateSceneBackgrounds.FilePath`；`NationalSpire.PortraitDesigns.Json`；`NationalSpire.ScopedDataFiles.Delete(string)`；`NationalSpire.ScopedDataFiles.EnsureFolder(string)`；`NationalSpire.ScopedDataFiles.Exists(string)`；`NationalSpire.ScopedDataFiles.Move(string, string, bool)`；`NationalSpire.ScopedDataFiles.WriteAllText(string, string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
+- `NationalSpire.ScopedDataFiles.Delete(string)`；输入表达式：`ScopedDataFiles.Delete(temporary)`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.Delete(temporary);`
+- `NationalSpire.ScopedDataFiles.EnsureFolder(string)`；输入表达式：`ScopedDataFiles.EnsureFolder(DateSceneAssetStore.DirectoryPath)`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.EnsureFolder(DateSceneAssetStore.DirectoryPath);`
+- `NationalSpire.ScopedDataFiles.Exists(string)`；输入表达式：`ScopedDataFiles.Exists(temporary)`；返回值紧邻使用处：`IfStatementSyntax: if (ScopedDataFiles.Exists(temporary)) ScopedDataFiles.Delete(temporary);`
+- `NationalSpire.ScopedDataFiles.Move(string, string, bool)`；输入表达式：`ScopedDataFiles.Move(temporary, FilePath, true)`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.Move(temporary, FilePath, true);`
+- `NationalSpire.ScopedDataFiles.WriteAllText(string, string)`；输入表达式：`ScopedDataFiles.WriteAllText(temporary, JsonSerializer.Serialize(library, PortraitDesigns.Json))`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.WriteAllText(temporary, JsonSerializer.Serialize(library, PortraitDesigns.Json));`
 - `System.Guid.NewGuid()`；输入表达式：`Guid.NewGuid()`；返回值紧邻使用处：`MemberAccessExpressionSyntax: Guid.NewGuid().ToString`
 - `System.Guid.ToString(string?)`；输入表达式：`Guid.NewGuid().ToString("N")`；返回值紧邻使用处：`BinaryExpressionSyntax: FilePath + "." + Guid.NewGuid().ToString("N")`
-- `System.IO.Directory.CreateDirectory(string)`；输入表达式：`Directory.CreateDirectory(DateSceneAssetStore.DirectoryPath)`；返回值紧邻使用处：`ExpressionStatementSyntax: Directory.CreateDirectory(DateSceneAssetStore.DirectoryPath);`
-- `System.IO.File.Delete(string)`；输入表达式：`File.Delete(temporary)`；返回值紧邻使用处：`ExpressionStatementSyntax: File.Delete(temporary);`
-- `System.IO.File.Exists(string?)`；输入表达式：`File.Exists(temporary)`；返回值紧邻使用处：`IfStatementSyntax: if (File.Exists(temporary)) File.Delete(temporary);`
-- `System.IO.File.Move(string, string, bool)`；输入表达式：`File.Move(temporary, FilePath, true)`；返回值紧邻使用处：`ExpressionStatementSyntax: File.Move(temporary, FilePath, true);`
-- `System.IO.File.WriteAllText(string, string?)`；输入表达式：`File.WriteAllText(temporary, JsonSerializer.Serialize(library, PortraitDesigns.Json))`；返回值紧邻使用处：`ExpressionStatementSyntax: File.WriteAllText(temporary, JsonSerializer.Serialize(library, PortraitDesigns.Json));`
 - `System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, System.Text.Json.JsonSerializerOptions?)`；输入表达式：`JsonSerializer.Serialize(library, PortraitDesigns.Json)`；返回值紧邻使用处：`ArgumentSyntax: JsonSerializer.Serialize(library, PortraitDesigns.Json)`
 
 **赋值（含属性/字段和局部值）：**
@@ -610,9 +610,9 @@ private static readonly Dictionary<string, (long Length, DateTime Time, string I
 
 **调用者：** [`NationalSpire.CareerScreen.DateSceneSettings()`](DateSceneScreen.cs.md#symbol-0845ec2acab1)；[`NationalSpire.CareerScreen.OpenDateBackgroundLibrary(NationalSpire.CareerData, string)`](DateSceneBackgroundScreen.cs.md#symbol-887a25fb10fa)；[`NationalSpire.CareerScreen.OpenDateSceneReady(string, bool, bool, System.Action?)`](DateSceneScreen.cs.md#symbol-bf30200a2448)；[`NationalSpire.RandomEventArt.ReadPixels(string, System.Threading.CancellationToken)`](RandomEventArt.cs.md#symbol-2cb75271e6ef)
 
-**调用：** [`NationalSpire.DateSceneAssetStore.BlobPath(string)`](DateSceneAssets.cs.md#symbol-1b33c2ffb1f6)；[`NationalSpire.DateSceneAssetStore.IsImageHash(string?)`](DateSceneAssets.cs.md#symbol-6a531e6017f4)；[`NationalSpire.DateSceneBackgrounds.ImageId(string)`](DateSceneBackgrounds.cs.md#symbol-2aeddbe7d881)；[`NationalSpire.DateSceneBackgrounds.ReadUser()`](DateSceneBackgrounds.cs.md#symbol-83be75e40148)；[`NationalSpire.DateSceneBackgrounds.SafeId(string)`](DateSceneBackgrounds.cs.md#symbol-19bb6c988fd7)；`NationalSpire.DateSceneBackground.DateSceneBackground()`；`string.Join(string?, System.Collections.Generic.IEnumerable<string?>)`；`string.Replace(char, char)`；`string.StartsWith(string, System.StringComparison)`；`string.ToLowerInvariant()`；`System.Collections.Generic.Dictionary<TKey, TValue>.Dictionary()`；`System.Collections.Generic.Dictionary<TKey, TValue>.Remove(TKey)`；`System.Collections.Generic.Dictionary<TKey, TValue>.TryGetValue(TKey, out TValue)`；`System.Collections.Generic.IEnumerable<T>.Order<T>(System.Collections.Generic.IComparer<T>?)`；`System.Collections.Generic.IEnumerable<TSource>.Contains<TSource>(TSource)`；`System.Collections.Generic.IEnumerable<TSource>.ToList<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.Where<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>.GetValueOrDefault<TKey, TValue>(TKey, TValue)`；`System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>.GetValueOrDefault<TKey, TValue>(TKey)`；`System.Collections.Generic.List<T>.Add(T)`；`System.Collections.Generic.List<T>.List()`；`System.IO.Directory.EnumerateFiles(string)`；`System.IO.Directory.Exists(string?)`；`System.IO.File.Exists(string?)`；`System.IO.Path.GetExtension(string?)`；`System.IO.Path.GetFileName(string?)`；`System.IO.Path.GetFileNameWithoutExtension(string?)`；`System.Reflection.Assembly.GetManifestResourceNames()`
+**调用：** [`NationalSpire.DateSceneAssetStore.BlobPath(string)`](DateSceneAssets.cs.md#symbol-1b33c2ffb1f6)；[`NationalSpire.DateSceneAssetStore.IsImageHash(string?)`](DateSceneAssets.cs.md#symbol-6a531e6017f4)；[`NationalSpire.DateSceneBackgrounds.ImageId(string)`](DateSceneBackgrounds.cs.md#symbol-2aeddbe7d881)；[`NationalSpire.DateSceneBackgrounds.ReadUser()`](DateSceneBackgrounds.cs.md#symbol-83be75e40148)；[`NationalSpire.DateSceneBackgrounds.SafeId(string)`](DateSceneBackgrounds.cs.md#symbol-19bb6c988fd7)；[`NationalSpire.ScopedDataFiles.Exists(string)`](ScopedDataFiles.cs.md#symbol-5c206c49f7e2)；`NationalSpire.DateSceneBackground.DateSceneBackground()`；`string.Join(string?, System.Collections.Generic.IEnumerable<string?>)`；`string.Replace(char, char)`；`string.StartsWith(string, System.StringComparison)`；`string.ToLowerInvariant()`；`System.Collections.Generic.Dictionary<TKey, TValue>.Dictionary()`；`System.Collections.Generic.Dictionary<TKey, TValue>.Remove(TKey)`；`System.Collections.Generic.Dictionary<TKey, TValue>.TryGetValue(TKey, out TValue)`；`System.Collections.Generic.IEnumerable<T>.Order<T>(System.Collections.Generic.IComparer<T>?)`；`System.Collections.Generic.IEnumerable<TSource>.Contains<TSource>(TSource)`；`System.Collections.Generic.IEnumerable<TSource>.ToList<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.Where<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>.GetValueOrDefault<TKey, TValue>(TKey, TValue)`；`System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>.GetValueOrDefault<TKey, TValue>(TKey)`；`System.Collections.Generic.List<T>.Add(T)`；`System.Collections.Generic.List<T>.List()`；`System.IO.Directory.EnumerateFiles(string)`；`System.IO.Directory.Exists(string?)`；`System.IO.Path.GetExtension(string?)`；`System.IO.Path.GetFileName(string?)`；`System.IO.Path.GetFileNameWithoutExtension(string?)`；`System.Reflection.Assembly.GetManifestResourceNames()`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.DateBackgroundLibrary.Descriptions`；`NationalSpire.DateBackgroundLibrary.Images`；`NationalSpire.DateBackgroundLibrary.Removed`；`NationalSpire.DateSceneAssetStore.BlobPath(string)`；`NationalSpire.DateSceneAssetStore.IsImageHash(string?)`；`NationalSpire.DateSceneBackground.Description`；`NationalSpire.DateSceneBackground.Fallback`；`NationalSpire.DateSceneBackground.Id`；`NationalSpire.DateSceneBackground.Image`；`NationalSpire.DateSceneBackground.PackageFile`；`NationalSpire.DateSceneBackgrounds.Descriptions`；`NationalSpire.DateSceneBackgrounds.Extensions`；`NationalSpire.DateSceneBackgrounds.ImageId(string)`；`NationalSpire.DateSceneBackgrounds.PackageDirectory`；`NationalSpire.DateSceneBackgrounds.ReadUser()`；`NationalSpire.DateSceneBackgrounds.ResourcePrefix`；`NationalSpire.DateSceneBackgrounds.SafeId(string)`
+**字段、属性、事件及方法组引用：** `NationalSpire.DateBackgroundLibrary.Descriptions`；`NationalSpire.DateBackgroundLibrary.Images`；`NationalSpire.DateBackgroundLibrary.Removed`；`NationalSpire.DateSceneAssetStore.BlobPath(string)`；`NationalSpire.DateSceneAssetStore.IsImageHash(string?)`；`NationalSpire.DateSceneBackground.Description`；`NationalSpire.DateSceneBackground.Fallback`；`NationalSpire.DateSceneBackground.Id`；`NationalSpire.DateSceneBackground.Image`；`NationalSpire.DateSceneBackground.PackageFile`；`NationalSpire.DateSceneBackgrounds.Descriptions`；`NationalSpire.DateSceneBackgrounds.Extensions`；`NationalSpire.DateSceneBackgrounds.ImageId(string)`；`NationalSpire.DateSceneBackgrounds.PackageDirectory`；`NationalSpire.DateSceneBackgrounds.ReadUser()`；`NationalSpire.DateSceneBackgrounds.ResourcePrefix`；`NationalSpire.DateSceneBackgrounds.SafeId(string)`；`NationalSpire.ScopedDataFiles.Exists(string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
@@ -623,6 +623,7 @@ private static readonly Dictionary<string, (long Length, DateTime Time, string I
 - `NationalSpire.DateSceneBackgrounds.ImageId(string)`；输入表达式：`ImageId(file)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = ImageId(file)`
 - `NationalSpire.DateSceneBackgrounds.ReadUser()`；输入表达式：`ReadUser()`；返回值紧邻使用处：`EqualsValueClauseSyntax: = ReadUser()`
 - `NationalSpire.DateSceneBackgrounds.SafeId(string)`；输入表达式：`SafeId(id)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !SafeId(id)`
+- `NationalSpire.ScopedDataFiles.Exists(string)`；输入表达式：`ScopedDataFiles.Exists(DateSceneAssetStore.BlobPath(item.Image))`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !ScopedDataFiles.Exists(DateSceneAssetStore.BlobPath(item.Image))`
 - `string.Join(string?, System.Collections.Generic.IEnumerable<string?>)`；输入表达式：`string.Join("\n", errors)`；返回值紧邻使用处：`AssignmentExpressionSyntax: warning = string.Join("\n", errors)`
 - `string.Replace(char, char)`；输入表达式：`id.Replace('_', ' ').Replace('-', ' ')`；返回值紧邻使用处：`ArgumentSyntax: id.Replace('_', ' ').Replace('-', ' ')`
 - `string.Replace(char, char)`；输入表达式：`id.Replace('_', ' ')`；返回值紧邻使用处：`ArgumentSyntax: id.Replace('_', ' ')`
@@ -648,7 +649,6 @@ private static readonly Dictionary<string, (long Length, DateTime Time, string I
 - `System.Collections.Generic.List<T>.List()`；输入表达式：`new List<string>()`；返回值紧邻使用处：`EqualsValueClauseSyntax: = new List<string>()`
 - `System.IO.Directory.EnumerateFiles(string)`；输入表达式：`Directory.EnumerateFiles(directory)`；返回值紧邻使用处：`MemberAccessExpressionSyntax: Directory.EnumerateFiles(directory).Where`
 - `System.IO.Directory.Exists(string?)`；输入表达式：`Directory.Exists(directory)`；返回值紧邻使用处：`IfStatementSyntax: if (Directory.Exists(directory))          {              foreach (string file in Directory.EnumerateFiles(directory).Where(p => Extensions.Contains(Path.GetExtension(p).ToLowerInvariant())).Order(StringComparer.Ordinal))              {                  try                  {                      string id = ImageId(file);                      items[id] = new() { Id = id, PackageFile = file, Fallback = items.GetValueOrDefault(id),                          Description = Descriptions.GetValueOrDefault(id, id.Replace('_', ' ').Replace('-', ' ')) };                  }                  catch (Exception e) { errors.Add(Path.GetFileName(file) + "：" + e.Message); }              }          }`
-- `System.IO.File.Exists(string?)`；输入表达式：`File.Exists(DateSceneAssetStore.BlobPath(item.Image))`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !File.Exists(DateSceneAssetStore.BlobPath(item.Image))`
 - `System.IO.Path.GetExtension(string?)`；输入表达式：`Path.GetExtension(n)`；返回值紧邻使用处：`MemberAccessExpressionSyntax: Path.GetExtension(n).ToLowerInvariant`
 - `System.IO.Path.GetExtension(string?)`；输入表达式：`Path.GetExtension(p)`；返回值紧邻使用处：`MemberAccessExpressionSyntax: Path.GetExtension(p).ToLowerInvariant`
 - `System.IO.Path.GetFileName(string?)`；输入表达式：`Path.GetFileName(file)`；返回值紧邻使用处：`BinaryExpressionSyntax: Path.GetFileName(file) + "："`

@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../SOURCE_MAP.md)
 
-源码 SHA-256：`1911B96954AA452EB55562CFCC3C38E12FE5A817C8E49C39501870984319D99E`。来源：[源码](../../DateSceneMemories.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`133C896990BEAD36369F18BD95B97F8D3AB5B5FA46FEC8D1FB38150BEB69F7FD`。来源：[源码](../../DateSceneMemories.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -922,18 +922,18 @@ private static readonly Dictionary<string, (string Stamp, List<DateSceneMemory> 
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
-**调用：** `Godot.ConfigFile.ConfigFile()`；`Godot.ConfigFile.GetValue(string, string, Godot.Variant)`；`Godot.ConfigFile.Load(string)`；`Godot.ConfigFile.Save(string)`；`Godot.ConfigFile.SetValue(string, string, Godot.Variant)`；`Godot.Variant.AsBool()`；`System.IO.IOException.IOException(string?)`
+**调用：** [`NationalSpire.PlayerPreferences.Load(Godot.ConfigFile, string)`](PlayerPreferences.cs.md#symbol-0c229f6478fb)；[`NationalSpire.PlayerPreferences.Save(Godot.ConfigFile, string)`](PlayerPreferences.cs.md#symbol-700b21bef555)；`Godot.ConfigFile.ConfigFile()`；`Godot.ConfigFile.GetValue(string, string, Godot.Variant)`；`Godot.ConfigFile.SetValue(string, string, Godot.Variant)`；`Godot.Variant.AsBool()`；`System.IO.IOException.IOException(string?)`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.DateSceneMemories.SettingsPath`
+**字段、属性、事件及方法组引用：** `NationalSpire.DateSceneMemories.SettingsPath`；`NationalSpire.PlayerPreferences.Load(Godot.ConfigFile, string)`；`NationalSpire.PlayerPreferences.Save(Godot.ConfigFile, string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
 - `Godot.ConfigFile.ConfigFile()`；输入表达式：`new ConfigFile()`；返回值紧邻使用处：`EqualsValueClauseSyntax: = new ConfigFile()`
 - `Godot.ConfigFile.GetValue(string, string, Godot.Variant)`；输入表达式：`config.GetValue("scene", "record_dates", true)`；返回值紧邻使用处：`MemberAccessExpressionSyntax: config.GetValue("scene", "record_dates", true).AsBool`
-- `Godot.ConfigFile.Load(string)`；输入表达式：`config.Load(SettingsPath)`；返回值紧邻使用处：`ExpressionStatementSyntax: config.Load(SettingsPath);`
-- `Godot.ConfigFile.Save(string)`；输入表达式：`config.Save(SettingsPath)`；返回值紧邻使用处：`BinaryExpressionSyntax: config.Save(SettingsPath) != Error.Ok`
 - `Godot.ConfigFile.SetValue(string, string, Godot.Variant)`；输入表达式：`config.SetValue("scene", "record_dates", value)`；返回值紧邻使用处：`ExpressionStatementSyntax: config.SetValue("scene", "record_dates", value);`
 - `Godot.Variant.AsBool()`；输入表达式：`config.GetValue("scene", "record_dates", true).AsBool()`；返回值紧邻使用处：`ReturnStatementSyntax: return config.GetValue("scene", "record_dates", true).AsBool();`
+- `NationalSpire.PlayerPreferences.Load(Godot.ConfigFile, string)`；输入表达式：`PlayerPreferences.Load(config, SettingsPath)`；返回值紧邻使用处：`ExpressionStatementSyntax: PlayerPreferences.Load(config, SettingsPath);`
+- `NationalSpire.PlayerPreferences.Save(Godot.ConfigFile, string)`；输入表达式：`PlayerPreferences.Save(config, SettingsPath)`；返回值紧邻使用处：`BinaryExpressionSyntax: PlayerPreferences.Save(config, SettingsPath) != Error.Ok`
 - `System.IO.IOException.IOException(string?)`；输入表达式：`new IOException("保存回忆记录设置失败。")`；返回值紧邻使用处：`ThrowStatementSyntax: throw new IOException("保存回忆记录设置失败。");`
 
 **赋值（含属性/字段和局部值）：**
@@ -990,17 +990,17 @@ private static readonly Dictionary<string, (string Stamp, List<DateSceneMemory> 
 
 **调用者：** [`Applied()`](DateSceneHistoryScreen.cs.md#symbol-9df2cd48ebf4)；[`NationalSpire.CareerScreen.BeginDateMemory(NationalSpire.CareerData, NationalSpire.PrivateOffer)`](DateSceneMemoryScreen.cs.md#symbol-e0190873cf74)；[`NationalSpire.CareerScreen.SaveDateMemory(bool)`](DateSceneMemoryScreen.cs.md#symbol-c76191deb959)
 
-**调用：** [`NationalSpire.DateSceneMemories.FilePath(NationalSpire.CareerData, string)`](DateSceneMemories.cs.md#symbol-c6266089e238)；[`NationalSpire.DateSceneMemories.ReconcileDeletedReplies(NationalSpire.CareerData, NationalSpire.DateSceneMemory)`](DateSceneMemories.cs.md#symbol-f23dfc6f28c7)；[`NationalSpire.JsonText.Read<T>(System.IO.Stream, System.Text.Json.JsonSerializerOptions)`](JsonText.cs.md#symbol-3f401a852f9d)；`System.IO.File.Exists(string?)`；`System.IO.File.OpenRead(string)`；`System.IO.InvalidDataException.InvalidDataException(string?)`
+**调用：** [`NationalSpire.DateSceneMemories.FilePath(NationalSpire.CareerData, string)`](DateSceneMemories.cs.md#symbol-c6266089e238)；[`NationalSpire.DateSceneMemories.ReconcileDeletedReplies(NationalSpire.CareerData, NationalSpire.DateSceneMemory)`](DateSceneMemories.cs.md#symbol-f23dfc6f28c7)；[`NationalSpire.JsonText.Read<T>(System.IO.Stream, System.Text.Json.JsonSerializerOptions)`](JsonText.cs.md#symbol-3f401a852f9d)；[`NationalSpire.ScopedDataFiles.Exists(string)`](ScopedDataFiles.cs.md#symbol-5c206c49f7e2)；[`NationalSpire.ScopedDataFiles.OpenRead(string)`](ScopedDataFiles.cs.md#symbol-4a0dec4dc2f5)；`System.IO.InvalidDataException.InvalidDataException(string?)`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.DateSceneMemories.FilePath(NationalSpire.CareerData, string)`；`NationalSpire.DateSceneMemories.ReconcileDeletedReplies(NationalSpire.CareerData, NationalSpire.DateSceneMemory)`；`NationalSpire.DateSceneMemory.OfferId`；`NationalSpire.DateSceneMemory.Version`；`NationalSpire.JsonText.Read<T>(System.IO.Stream, System.Text.Json.JsonSerializerOptions)`；`NationalSpire.PortraitDesigns.Json`
+**字段、属性、事件及方法组引用：** `NationalSpire.DateSceneMemories.FilePath(NationalSpire.CareerData, string)`；`NationalSpire.DateSceneMemories.ReconcileDeletedReplies(NationalSpire.CareerData, NationalSpire.DateSceneMemory)`；`NationalSpire.DateSceneMemory.OfferId`；`NationalSpire.DateSceneMemory.Version`；`NationalSpire.JsonText.Read<T>(System.IO.Stream, System.Text.Json.JsonSerializerOptions)`；`NationalSpire.PortraitDesigns.Json`；`NationalSpire.ScopedDataFiles.Exists(string)`；`NationalSpire.ScopedDataFiles.OpenRead(string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
 - `NationalSpire.DateSceneMemories.FilePath(NationalSpire.CareerData, string)`；输入表达式：`FilePath(data, offer)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = FilePath(data, offer)`
 - `NationalSpire.DateSceneMemories.ReconcileDeletedReplies(NationalSpire.CareerData, NationalSpire.DateSceneMemory)`；输入表达式：`ReconcileDeletedReplies(data, memory)`；返回值紧邻使用处：`ExpressionStatementSyntax: ReconcileDeletedReplies(data, memory);`
 - `NationalSpire.JsonText.Read<T>(System.IO.Stream, System.Text.Json.JsonSerializerOptions)`；输入表达式：`JsonText.Read<DateSceneMemory>(input, PortraitDesigns.Json)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = JsonText.Read<DateSceneMemory>(input, PortraitDesigns.Json)`
-- `System.IO.File.Exists(string?)`；输入表达式：`File.Exists(path)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !File.Exists(path)`
-- `System.IO.File.OpenRead(string)`；输入表达式：`File.OpenRead(path)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = File.OpenRead(path)`
+- `NationalSpire.ScopedDataFiles.Exists(string)`；输入表达式：`ScopedDataFiles.Exists(path)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !ScopedDataFiles.Exists(path)`
+- `NationalSpire.ScopedDataFiles.OpenRead(string)`；输入表达式：`ScopedDataFiles.OpenRead(path)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = ScopedDataFiles.OpenRead(path)`
 - `System.IO.InvalidDataException.InvalidDataException(string?)`；输入表达式：`new InvalidDataException("约会回忆格式无效。")`；返回值紧邻使用处：`ThrowStatementSyntax: throw new InvalidDataException("约会回忆格式无效。");`
 
 **赋值（含属性/字段和局部值）：**
@@ -1060,9 +1060,9 @@ private static readonly Dictionary<string, (string Stamp, List<DateSceneMemory> 
 
 **调用者：** [`Applied()`](DateSceneHistoryScreen.cs.md#symbol-9df2cd48ebf4)；[`NationalSpire.CareerScreen.SaveDateMemory(bool)`](DateSceneMemoryScreen.cs.md#symbol-c76191deb959)
 
-**调用：** [`NationalSpire.DateSceneMemories.DirectoryPath(NationalSpire.CareerData)`](DateSceneMemories.cs.md#symbol-9455c4e36faf)；[`NationalSpire.DateSceneMemories.FilePath(NationalSpire.CareerData, string)`](DateSceneMemories.cs.md#symbol-c6266089e238)；[`NationalSpire.DateSceneMemories.ReconcileDeletedReplies(NationalSpire.CareerData, NationalSpire.DateSceneMemory)`](DateSceneMemories.cs.md#symbol-f23dfc6f28c7)；[`NationalSpire.PrivateMessages.Mailbox(NationalSpire.CareerData)`](PrivateMessages.cs.md#symbol-2e8d90d01925)；`System.Collections.Generic.Dictionary<TKey, TValue>.Remove(TKey)`；`System.Collections.Generic.HashSet<T>.Contains(T)`；`System.Collections.Generic.IEnumerable<TSource>.Any<TSource>(System.Func<TSource, bool>)`；`System.Guid.NewGuid()`；`System.Guid.ToString(string?)`；`System.IO.Directory.CreateDirectory(string)`；`System.IO.File.Delete(string)`；`System.IO.File.Exists(string?)`；`System.IO.File.Move(string, string, bool)`；`System.IO.FileStream.FileStream(string, System.IO.FileMode, System.IO.FileAccess, System.IO.FileShare)`；`System.IO.Path.GetDirectoryName(string?)`；`System.Text.Json.JsonSerializer.Serialize<TValue>(System.IO.Stream, TValue, System.Text.Json.JsonSerializerOptions?)`
+**调用：** [`NationalSpire.DateSceneMemories.DirectoryPath(NationalSpire.CareerData)`](DateSceneMemories.cs.md#symbol-9455c4e36faf)；[`NationalSpire.DateSceneMemories.FilePath(NationalSpire.CareerData, string)`](DateSceneMemories.cs.md#symbol-c6266089e238)；[`NationalSpire.DateSceneMemories.ReconcileDeletedReplies(NationalSpire.CareerData, NationalSpire.DateSceneMemory)`](DateSceneMemories.cs.md#symbol-f23dfc6f28c7)；[`NationalSpire.PrivateMessages.Mailbox(NationalSpire.CareerData)`](PrivateMessages.cs.md#symbol-2e8d90d01925)；[`NationalSpire.ScopedDataFiles.Delete(string)`](ScopedDataFiles.cs.md#symbol-cc70ac134c17)；[`NationalSpire.ScopedDataFiles.EnsureFolder(string)`](ScopedDataFiles.cs.md#symbol-1604d5efab03)；[`NationalSpire.ScopedDataFiles.Exists(string)`](ScopedDataFiles.cs.md#symbol-5c206c49f7e2)；[`NationalSpire.ScopedDataFiles.Move(string, string, bool)`](ScopedDataFiles.cs.md#symbol-5f9d8a213e11)；[`NationalSpire.ScopedDataFiles.WriteAllBytes(string, byte[])`](ScopedDataFiles.cs.md#symbol-93aa4c30cbc4)；`System.Collections.Generic.Dictionary<TKey, TValue>.Remove(TKey)`；`System.Collections.Generic.HashSet<T>.Contains(T)`；`System.Collections.Generic.IEnumerable<TSource>.Any<TSource>(System.Func<TSource, bool>)`；`System.Guid.NewGuid()`；`System.Guid.ToString(string?)`；`System.IO.Path.GetDirectoryName(string?)`；`System.Text.Json.JsonSerializer.SerializeToUtf8Bytes<TValue>(TValue, System.Text.Json.JsonSerializerOptions?)`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.DateSceneMemories.Cache`；`NationalSpire.DateSceneMemories.DirectoryPath(NationalSpire.CareerData)`；`NationalSpire.DateSceneMemories.FilePath(NationalSpire.CareerData, string)`；`NationalSpire.DateSceneMemories.ReconcileDeletedReplies(NationalSpire.CareerData, NationalSpire.DateSceneMemory)`；`NationalSpire.DateSceneMemory.OfferId`；`NationalSpire.PortraitDesigns.Json`；`NationalSpire.PrivateConversation.DeletedDateDiaries`；`NationalSpire.PrivateMailbox.Conversations`；`NationalSpire.PrivateMessages.Mailbox(NationalSpire.CareerData)`
+**字段、属性、事件及方法组引用：** `NationalSpire.DateSceneMemories.Cache`；`NationalSpire.DateSceneMemories.DirectoryPath(NationalSpire.CareerData)`；`NationalSpire.DateSceneMemories.FilePath(NationalSpire.CareerData, string)`；`NationalSpire.DateSceneMemories.ReconcileDeletedReplies(NationalSpire.CareerData, NationalSpire.DateSceneMemory)`；`NationalSpire.DateSceneMemory.OfferId`；`NationalSpire.PortraitDesigns.Json`；`NationalSpire.PrivateConversation.DeletedDateDiaries`；`NationalSpire.PrivateMailbox.Conversations`；`NationalSpire.PrivateMessages.Mailbox(NationalSpire.CareerData)`；`NationalSpire.ScopedDataFiles.Delete(string)`；`NationalSpire.ScopedDataFiles.EnsureFolder(string)`；`NationalSpire.ScopedDataFiles.Exists(string)`；`NationalSpire.ScopedDataFiles.Move(string, string, bool)`；`NationalSpire.ScopedDataFiles.WriteAllBytes(string, byte[])`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
@@ -1070,18 +1070,18 @@ private static readonly Dictionary<string, (string Stamp, List<DateSceneMemory> 
 - `NationalSpire.DateSceneMemories.FilePath(NationalSpire.CareerData, string)`；输入表达式：`FilePath(data, memory.OfferId)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = FilePath(data, memory.OfferId)`
 - `NationalSpire.DateSceneMemories.ReconcileDeletedReplies(NationalSpire.CareerData, NationalSpire.DateSceneMemory)`；输入表达式：`ReconcileDeletedReplies(data, memory)`；返回值紧邻使用处：`ExpressionStatementSyntax: ReconcileDeletedReplies(data, memory);`
 - `NationalSpire.PrivateMessages.Mailbox(NationalSpire.CareerData)`；输入表达式：`PrivateMessages.Mailbox(data)`；返回值紧邻使用处：`MemberAccessExpressionSyntax: PrivateMessages.Mailbox(data).Conversations`
+- `NationalSpire.ScopedDataFiles.Delete(string)`；输入表达式：`ScopedDataFiles.Delete(temporary)`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.Delete(temporary);`
+- `NationalSpire.ScopedDataFiles.EnsureFolder(string)`；输入表达式：`ScopedDataFiles.EnsureFolder(Path.GetDirectoryName(path)!)`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.EnsureFolder(Path.GetDirectoryName(path)!);`
+- `NationalSpire.ScopedDataFiles.Exists(string)`；输入表达式：`ScopedDataFiles.Exists(temporary)`；返回值紧邻使用处：`IfStatementSyntax: if (ScopedDataFiles.Exists(temporary)) ScopedDataFiles.Delete(temporary);`
+- `NationalSpire.ScopedDataFiles.Move(string, string, bool)`；输入表达式：`ScopedDataFiles.Move(temporary, path, true)`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.Move(temporary, path, true);`
+- `NationalSpire.ScopedDataFiles.WriteAllBytes(string, byte[])`；输入表达式：`ScopedDataFiles.WriteAllBytes(temporary, JsonSerializer.SerializeToUtf8Bytes(memory, PortraitDesigns.Json))`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.WriteAllBytes(temporary, JsonSerializer.SerializeToUtf8Bytes(memory, PortraitDesigns.Json));`
 - `System.Collections.Generic.Dictionary<TKey, TValue>.Remove(TKey)`；输入表达式：`Cache.Remove(DirectoryPath(data))`；返回值紧邻使用处：`ExpressionStatementSyntax: Cache.Remove(DirectoryPath(data));`
 - `System.Collections.Generic.HashSet<T>.Contains(T)`；输入表达式：`c.DeletedDateDiaries.Contains(memory.OfferId)`；返回值紧邻使用处：`SimpleLambdaExpressionSyntax: c => c.DeletedDateDiaries.Contains(memory.OfferId)`
 - `System.Collections.Generic.IEnumerable<TSource>.Any<TSource>(System.Func<TSource, bool>)`；输入表达式：`PrivateMessages.Mailbox(data).Conversations.Values.Any(c => c.DeletedDateDiaries.Contains(memory.OfferId))`；返回值紧邻使用处：`IfStatementSyntax: if (PrivateMessages.Mailbox(data).Conversations.Values.Any(c => c.DeletedDateDiaries.Contains(memory.OfferId))) return;`
 - `System.Guid.NewGuid()`；输入表达式：`Guid.NewGuid()`；返回值紧邻使用处：`MemberAccessExpressionSyntax: Guid.NewGuid().ToString`
 - `System.Guid.ToString(string?)`；输入表达式：`Guid.NewGuid().ToString("N")`；返回值紧邻使用处：`BinaryExpressionSyntax: path + "." + Guid.NewGuid().ToString("N")`
-- `System.IO.Directory.CreateDirectory(string)`；输入表达式：`Directory.CreateDirectory(Path.GetDirectoryName(path)!)`；返回值紧邻使用处：`ExpressionStatementSyntax: Directory.CreateDirectory(Path.GetDirectoryName(path)!);`
-- `System.IO.File.Delete(string)`；输入表达式：`File.Delete(temporary)`；返回值紧邻使用处：`ExpressionStatementSyntax: File.Delete(temporary);`
-- `System.IO.File.Exists(string?)`；输入表达式：`File.Exists(temporary)`；返回值紧邻使用处：`IfStatementSyntax: if (File.Exists(temporary)) File.Delete(temporary);`
-- `System.IO.File.Move(string, string, bool)`；输入表达式：`File.Move(temporary, path, true)`；返回值紧邻使用处：`ExpressionStatementSyntax: File.Move(temporary, path, true);`
-- `System.IO.FileStream.FileStream(string, System.IO.FileMode, System.IO.FileAccess, System.IO.FileShare)`；输入表达式：`new FileStream(temporary, FileMode.CreateNew, System.IO.FileAccess.Write, FileShare.Read)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = new FileStream(temporary, FileMode.CreateNew, System.IO.FileAccess.Write, FileShare.Read)`
 - `System.IO.Path.GetDirectoryName(string?)`；输入表达式：`Path.GetDirectoryName(path)`；返回值紧邻使用处：`PostfixUnaryExpressionSyntax: Path.GetDirectoryName(path)!`
-- `System.Text.Json.JsonSerializer.Serialize<TValue>(System.IO.Stream, TValue, System.Text.Json.JsonSerializerOptions?)`；输入表达式：`JsonSerializer.Serialize(output, memory, PortraitDesigns.Json)`；返回值紧邻使用处：`ExpressionStatementSyntax: JsonSerializer.Serialize(output, memory, PortraitDesigns.Json);`
+- `System.Text.Json.JsonSerializer.SerializeToUtf8Bytes<TValue>(TValue, System.Text.Json.JsonSerializerOptions?)`；输入表达式：`JsonSerializer.SerializeToUtf8Bytes(memory, PortraitDesigns.Json)`；返回值紧邻使用处：`ArgumentSyntax: JsonSerializer.SerializeToUtf8Bytes(memory, PortraitDesigns.Json)`
 
 **赋值（含属性/字段和局部值）：**
 
@@ -1090,21 +1090,21 @@ private static readonly Dictionary<string, (string Stamp, List<DateSceneMemory> 
 
 ## `NationalSpire.DateSceneMemories.Delete(NationalSpire.CareerData, string) — public static void Delete(CareerData data, string offer)`
 
-来源：源码第 169 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 168 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.CareerScreen.DeleteDateDiaryDialog(NationalSpire.CareerData, string, NationalSpire.DateDiary, NationalSpire.DateSceneMemory?)`](DateDiaryScreen.cs.md#symbol-d6865c262849)；[`Removed()`](DateDiaryScreen.cs.md#symbol-2f8eab9f5c80)
 
-**调用：** [`NationalSpire.DateSceneMemories.DirectoryPath(NationalSpire.CareerData)`](DateSceneMemories.cs.md#symbol-9455c4e36faf)；[`NationalSpire.DateSceneMemories.FilePath(NationalSpire.CareerData, string)`](DateSceneMemories.cs.md#symbol-c6266089e238)；[`NationalSpire.IDateSceneExtension.DeleteMemory(NationalSpire.CareerData, string)`](DateSceneExtensions.cs.md#symbol-de17d2b01e2b)；`System.Collections.Generic.Dictionary<TKey, TValue>.Remove(TKey)`；`System.IO.File.Delete(string)`
+**调用：** [`NationalSpire.DateSceneMemories.DirectoryPath(NationalSpire.CareerData)`](DateSceneMemories.cs.md#symbol-9455c4e36faf)；[`NationalSpire.DateSceneMemories.FilePath(NationalSpire.CareerData, string)`](DateSceneMemories.cs.md#symbol-c6266089e238)；[`NationalSpire.IDateSceneExtension.DeleteMemory(NationalSpire.CareerData, string)`](DateSceneExtensions.cs.md#symbol-de17d2b01e2b)；[`NationalSpire.ScopedDataFiles.Delete(string)`](ScopedDataFiles.cs.md#symbol-cc70ac134c17)；`System.Collections.Generic.Dictionary<TKey, TValue>.Remove(TKey)`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.DateSceneExtensions.Current`；`NationalSpire.DateSceneMemories.Cache`；`NationalSpire.DateSceneMemories.DirectoryPath(NationalSpire.CareerData)`；`NationalSpire.DateSceneMemories.FilePath(NationalSpire.CareerData, string)`；`NationalSpire.IDateSceneExtension.DeleteMemory(NationalSpire.CareerData, string)`
+**字段、属性、事件及方法组引用：** `NationalSpire.DateSceneExtensions.Current`；`NationalSpire.DateSceneMemories.Cache`；`NationalSpire.DateSceneMemories.DirectoryPath(NationalSpire.CareerData)`；`NationalSpire.DateSceneMemories.FilePath(NationalSpire.CareerData, string)`；`NationalSpire.IDateSceneExtension.DeleteMemory(NationalSpire.CareerData, string)`；`NationalSpire.ScopedDataFiles.Delete(string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
 - `NationalSpire.DateSceneMemories.DirectoryPath(NationalSpire.CareerData)`；输入表达式：`DirectoryPath(data)`；返回值紧邻使用处：`ArgumentSyntax: DirectoryPath(data)`
 - `NationalSpire.DateSceneMemories.FilePath(NationalSpire.CareerData, string)`；输入表达式：`FilePath(data, offer)`；返回值紧邻使用处：`ArgumentSyntax: FilePath(data, offer)`
 - `NationalSpire.IDateSceneExtension.DeleteMemory(NationalSpire.CareerData, string)`；输入表达式：`.DeleteMemory(data, offer)`；返回值紧邻使用处：`ConditionalAccessExpressionSyntax: DateSceneExtensions.Current?.DeleteMemory(data, offer)`
+- `NationalSpire.ScopedDataFiles.Delete(string)`；输入表达式：`ScopedDataFiles.Delete(FilePath(data, offer))`；返回值紧邻使用处：`ExpressionStatementSyntax: ScopedDataFiles.Delete(FilePath(data, offer));`
 - `System.Collections.Generic.Dictionary<TKey, TValue>.Remove(TKey)`；输入表达式：`Cache.Remove(DirectoryPath(data))`；返回值紧邻使用处：`ExpressionStatementSyntax: Cache.Remove(DirectoryPath(data));`
-- `System.IO.File.Delete(string)`；输入表达式：`File.Delete(FilePath(data, offer))`；返回值紧邻使用处：`ExpressionStatementSyntax: File.Delete(FilePath(data, offer));`
 
 **赋值（含属性/字段和局部值）：**
 
@@ -1113,13 +1113,13 @@ private static readonly Dictionary<string, (string Stamp, List<DateSceneMemory> 
 
 ## `NationalSpire.DateSceneMemories.ForPerson(NationalSpire.CareerData, string, out string) — public static List<DateSceneMemory> ForPerson(CareerData data, string person, out string warning)`
 
-来源：源码第 174 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 173 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.CareerScreen.DateDiaryEntryDialog(NationalSpire.CareerData, string, string)`](DateDiaryScreen.cs.md#symbol-fb4ba1a3b5fa)；[`NationalSpire.CareerScreen.PrivateProfile(NationalSpire.CareerData, NationalSpire.CareerPerson)`](PrivateMessageScreen.cs.md#symbol-8e28d3a34860)
 
-**调用：** [`NationalSpire.DateSceneMemories.DirectoryPath(NationalSpire.CareerData)`](DateSceneMemories.cs.md#symbol-9455c4e36faf)；[`NationalSpire.DateSceneMemories.ReconcileDeletedReplies(NationalSpire.CareerData, NationalSpire.DateSceneMemory)`](DateSceneMemories.cs.md#symbol-f23dfc6f28c7)；[`NationalSpire.JsonText.Read<T>(System.IO.Stream, System.Text.Json.JsonSerializerOptions)`](JsonText.cs.md#symbol-3f401a852f9d)；[`NationalSpire.PrivateMessages.Mailbox(NationalSpire.CareerData)`](PrivateMessages.cs.md#symbol-2e8d90d01925)；`string.Join(string?, System.Collections.Generic.IEnumerable<string?>)`；`string.Join<T>(char, System.Collections.Generic.IEnumerable<T>)`；`System.Collections.Generic.Dictionary<TKey, TValue>.Clear()`；`System.Collections.Generic.Dictionary<TKey, TValue>.ContainsKey(TKey)`；`System.Collections.Generic.Dictionary<TKey, TValue>.TryGetValue(TKey, out TValue)`；`System.Collections.Generic.HashSet<T>.Contains(T)`；`System.Collections.Generic.IEnumerable<TSource>.Any<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IEnumerable<TSource>.OrderBy<TSource, TKey>(System.Func<TSource, TKey>)`；`System.Collections.Generic.IEnumerable<TSource>.Select<TSource, TResult>(System.Func<TSource, TResult>)`；`System.Collections.Generic.IEnumerable<TSource>.SelectMany<TSource, TResult>(System.Func<TSource, System.Collections.Generic.IEnumerable<TResult>>)`；`System.Collections.Generic.IEnumerable<TSource>.ToHashSet<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.ToList<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.Where<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>.GetValueOrDefault<TKey, TValue>(TKey)`；`System.Collections.Generic.List<T>.Add(T)`；`System.Collections.Generic.List<T>.List()`；`System.IO.Directory.EnumerateFiles(string, string)`；`System.IO.Directory.Exists(string?)`；`System.IO.FileInfo.FileInfo(string)`；`System.IO.FileInfo.OpenRead()`
+**调用：** [`NationalSpire.DateSceneMemories.DirectoryPath(NationalSpire.CareerData)`](DateSceneMemories.cs.md#symbol-9455c4e36faf)；[`NationalSpire.DateSceneMemories.ReconcileDeletedReplies(NationalSpire.CareerData, NationalSpire.DateSceneMemory)`](DateSceneMemories.cs.md#symbol-f23dfc6f28c7)；[`NationalSpire.JsonText.Read<T>(System.IO.Stream, System.Text.Json.JsonSerializerOptions)`](JsonText.cs.md#symbol-3f401a852f9d)；[`NationalSpire.PrivateMessages.Mailbox(NationalSpire.CareerData)`](PrivateMessages.cs.md#symbol-2e8d90d01925)；[`NationalSpire.ScopedDataFiles.List(string, string, bool)`](ScopedDataFiles.cs.md#symbol-81da952649d0)；[`NationalSpire.ScopedDataFiles.OpenRead(string)`](ScopedDataFiles.cs.md#symbol-4a0dec4dc2f5)；[`NationalSpire.ScopedDataFiles.Stamp(string)`](ScopedDataFiles.cs.md#symbol-995096e48f68)；`string.Join(string?, System.Collections.Generic.IEnumerable<string?>)`；`string.Join<T>(char, System.Collections.Generic.IEnumerable<T>)`；`System.Collections.Generic.Dictionary<TKey, TValue>.Clear()`；`System.Collections.Generic.Dictionary<TKey, TValue>.ContainsKey(TKey)`；`System.Collections.Generic.Dictionary<TKey, TValue>.TryGetValue(TKey, out TValue)`；`System.Collections.Generic.HashSet<T>.Contains(T)`；`System.Collections.Generic.IEnumerable<TSource>.Any<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IEnumerable<TSource>.OrderBy<TSource, TKey>(System.Func<TSource, TKey>)`；`System.Collections.Generic.IEnumerable<TSource>.Select<TSource, TResult>(System.Func<TSource, TResult>)`；`System.Collections.Generic.IEnumerable<TSource>.SelectMany<TSource, TResult>(System.Func<TSource, System.Collections.Generic.IEnumerable<TResult>>)`；`System.Collections.Generic.IEnumerable<TSource>.ToHashSet<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.ToList<TSource>()`；`System.Collections.Generic.IEnumerable<TSource>.Where<TSource>(System.Func<TSource, bool>)`；`System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>.GetValueOrDefault<TKey, TValue>(TKey)`；`System.Collections.Generic.List<T>.Add(T)`；`System.Collections.Generic.List<T>.List()`；`System.IO.Path.GetFileName(string?)`
 
-**字段、属性、事件及方法组引用：** `(string Stamp, System.Collections.Generic.List<NationalSpire.DateSceneMemory> Memories, string Warning).Memories`；`(string Stamp, System.Collections.Generic.List<NationalSpire.DateSceneMemory> Memories, string Warning).Stamp`；`(string Stamp, System.Collections.Generic.List<NationalSpire.DateSceneMemory> Memories, string Warning).Warning`；`NationalSpire.DateMemoryTurn.Lines`；`NationalSpire.DateMemoryTurn.User`；`NationalSpire.DateSceneMemories.Cache`；`NationalSpire.DateSceneMemories.DirectoryPath(NationalSpire.CareerData)`；`NationalSpire.DateSceneMemories.ReconcileDeletedReplies(NationalSpire.CareerData, NationalSpire.DateSceneMemory)`；`NationalSpire.DateSceneMemory.Ended`；`NationalSpire.DateSceneMemory.Host`；`NationalSpire.DateSceneMemory.OfferId`；`NationalSpire.DateSceneMemory.People`；`NationalSpire.DateSceneMemory.Turns`；`NationalSpire.DateSceneMemory.Version`；`NationalSpire.JsonText.Read<T>(System.IO.Stream, System.Text.Json.JsonSerializerOptions)`；`NationalSpire.PortraitDesigns.Json`；`NationalSpire.PrivateConversation.DateSceneStates`；`NationalSpire.PrivateConversation.DeletedDateDiaries`；`NationalSpire.PrivateMailbox.Conversations`；`NationalSpire.PrivateMessages.Mailbox(NationalSpire.CareerData)`
+**字段、属性、事件及方法组引用：** `(string Stamp, System.Collections.Generic.List<NationalSpire.DateSceneMemory> Memories, string Warning).Memories`；`(string Stamp, System.Collections.Generic.List<NationalSpire.DateSceneMemory> Memories, string Warning).Stamp`；`(string Stamp, System.Collections.Generic.List<NationalSpire.DateSceneMemory> Memories, string Warning).Warning`；`NationalSpire.DateMemoryTurn.Lines`；`NationalSpire.DateMemoryTurn.User`；`NationalSpire.DateSceneMemories.Cache`；`NationalSpire.DateSceneMemories.DirectoryPath(NationalSpire.CareerData)`；`NationalSpire.DateSceneMemories.ReconcileDeletedReplies(NationalSpire.CareerData, NationalSpire.DateSceneMemory)`；`NationalSpire.DateSceneMemory.Ended`；`NationalSpire.DateSceneMemory.Host`；`NationalSpire.DateSceneMemory.OfferId`；`NationalSpire.DateSceneMemory.People`；`NationalSpire.DateSceneMemory.Turns`；`NationalSpire.DateSceneMemory.Version`；`NationalSpire.JsonText.Read<T>(System.IO.Stream, System.Text.Json.JsonSerializerOptions)`；`NationalSpire.PortraitDesigns.Json`；`NationalSpire.PrivateConversation.DateSceneStates`；`NationalSpire.PrivateConversation.DeletedDateDiaries`；`NationalSpire.PrivateMailbox.Conversations`；`NationalSpire.PrivateMessages.Mailbox(NationalSpire.CareerData)`；`NationalSpire.ScopedDataFiles.List(string, string, bool)`；`NationalSpire.ScopedDataFiles.OpenRead(string)`；`NationalSpire.ScopedDataFiles.Stamp(string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
@@ -1127,20 +1127,22 @@ private static readonly Dictionary<string, (string Stamp, List<DateSceneMemory> 
 - `NationalSpire.DateSceneMemories.ReconcileDeletedReplies(NationalSpire.CareerData, NationalSpire.DateSceneMemory)`；输入表达式：`ReconcileDeletedReplies(data, memory)`；返回值紧邻使用处：`ExpressionStatementSyntax: ReconcileDeletedReplies(data, memory);`
 - `NationalSpire.JsonText.Read<T>(System.IO.Stream, System.Text.Json.JsonSerializerOptions)`；输入表达式：`JsonText.Read<DateSceneMemory>(input, PortraitDesigns.Json)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = JsonText.Read<DateSceneMemory>(input, PortraitDesigns.Json)`
 - `NationalSpire.PrivateMessages.Mailbox(NationalSpire.CareerData)`；输入表达式：`PrivateMessages.Mailbox(data)`；返回值紧邻使用处：`MemberAccessExpressionSyntax: PrivateMessages.Mailbox(data).Conversations`
+- `NationalSpire.ScopedDataFiles.List(string, string, bool)`；输入表达式：`ScopedDataFiles.List(directory, "*.json")`；返回值紧邻使用处：`MemberAccessExpressionSyntax: ScopedDataFiles.List(directory, "*.json").OrderBy`
+- `NationalSpire.ScopedDataFiles.OpenRead(string)`；输入表达式：`ScopedDataFiles.OpenRead(file)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = ScopedDataFiles.OpenRead(file)`
+- `NationalSpire.ScopedDataFiles.Stamp(string)`；输入表达式：`ScopedDataFiles.Stamp(file)`；返回值紧邻使用处：`AssignmentExpressionSyntax: var (length, modified) = ScopedDataFiles.Stamp(file)`
 - `string.Join(string?, System.Collections.Generic.IEnumerable<string?>)`；输入表达式：`string.Join("\n", errors)`；返回值紧邻使用处：`ArgumentSyntax: string.Join("\n", errors)`
-- `string.Join<T>(char, System.Collections.Generic.IEnumerable<T>)`；输入表达式：`string.Join('|', files.Select(f => f.Name + ":" + f.Length + ":" + f.LastWriteTimeUtc.Ticks))`；返回值紧邻使用处：`EqualsValueClauseSyntax: = string.Join('|', files.Select(f => f.Name + ":" + f.Length + ":" + f.LastWriteTimeUtc.Ticks))`
+- `string.Join<T>(char, System.Collections.Generic.IEnumerable<T>)`；输入表达式：`string.Join('|', files.Select(file =>          {              var (length, modified) = ScopedDataFiles.Stamp(file);              return $"{Path.GetFileName(file)}:{length}:{modified.Ticks}";          }))`；返回值紧邻使用处：`EqualsValueClauseSyntax: = string.Join('|', files.Select(file =>          {              var (length, modified) = ScopedDataFiles.Stamp(file);              return $"{Path.GetFileName(file)}:{length}:{modified.Ticks}";          }))`
 - `System.Collections.Generic.Dictionary<TKey, TValue>.Clear()`；输入表达式：`Cache.Clear()`；返回值紧邻使用处：`ExpressionStatementSyntax: Cache.Clear();`
 - `System.Collections.Generic.Dictionary<TKey, TValue>.ContainsKey(TKey)`；输入表达式：`m.People.ContainsKey(person)`；返回值紧邻使用处：`BinaryExpressionSyntax: m.People.ContainsKey(person) && !deleted.Contains(m.OfferId)`
 - `System.Collections.Generic.Dictionary<TKey, TValue>.TryGetValue(TKey, out TValue)`；输入表达式：`Cache.TryGetValue(directory, out var cached)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !Cache.TryGetValue(directory, out var cached)`
 - `System.Collections.Generic.HashSet<T>.Contains(T)`；输入表达式：`deleted.Contains(m.OfferId)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !deleted.Contains(m.OfferId)`
 - `System.Collections.Generic.IEnumerable<TSource>.Any<TSource>(System.Func<TSource, bool>)`；输入表达式：`memory.Turns.Any(t => t.User.Length > 0 || t.Lines.Count > 0)`；返回值紧邻使用处：`BinaryExpressionSyntax: memory is { Version: 1 } && memory.Turns.Any(t => t.User.Length > 0 || t.Lines.Count > 0)`
-- `System.Collections.Generic.IEnumerable<TSource>.OrderBy<TSource, TKey>(System.Func<TSource, TKey>)`；输入表达式：`Directory.EnumerateFiles(directory, "*.json").Select(p => new FileInfo(p)).OrderBy(f => f.Name)`；返回值紧邻使用处：`MemberAccessExpressionSyntax: Directory.EnumerateFiles(directory, "*.json").Select(p => new FileInfo(p)).OrderBy(f => f.Name).ToList`
-- `System.Collections.Generic.IEnumerable<TSource>.Select<TSource, TResult>(System.Func<TSource, TResult>)`；输入表达式：`Directory.EnumerateFiles(directory, "*.json").Select(p => new FileInfo(p))`；返回值紧邻使用处：`MemberAccessExpressionSyntax: Directory.EnumerateFiles(directory, "*.json").Select(p => new FileInfo(p)).OrderBy`
-- `System.Collections.Generic.IEnumerable<TSource>.Select<TSource, TResult>(System.Func<TSource, TResult>)`；输入表达式：`files.Select(f => f.Name + ":" + f.Length + ":" + f.LastWriteTimeUtc.Ticks)`；返回值紧邻使用处：`ArgumentSyntax: files.Select(f => f.Name + ":" + f.Length + ":" + f.LastWriteTimeUtc.Ticks)`
+- `System.Collections.Generic.IEnumerable<TSource>.OrderBy<TSource, TKey>(System.Func<TSource, TKey>)`；输入表达式：`ScopedDataFiles.List(directory, "*.json").OrderBy(Path.GetFileName)`；返回值紧邻使用处：`MemberAccessExpressionSyntax: ScopedDataFiles.List(directory, "*.json").OrderBy(Path.GetFileName).ToList`
+- `System.Collections.Generic.IEnumerable<TSource>.Select<TSource, TResult>(System.Func<TSource, TResult>)`；输入表达式：`files.Select(file =>          {              var (length, modified) = ScopedDataFiles.Stamp(file);              return $"{Path.GetFileName(file)}:{length}:{modified.Ticks}";          })`；返回值紧邻使用处：`ArgumentSyntax: files.Select(file =>          {              var (length, modified) = ScopedDataFiles.Stamp(file);              return $"{Path.GetFileName(file)}:{length}:{modified.Ticks}";          })`
 - `System.Collections.Generic.IEnumerable<TSource>.SelectMany<TSource, TResult>(System.Func<TSource, System.Collections.Generic.IEnumerable<TResult>>)`；输入表达式：`conversations.Values.SelectMany(c => c.DeletedDateDiaries)`；返回值紧邻使用处：`MemberAccessExpressionSyntax: conversations.Values.SelectMany(c => c.DeletedDateDiaries).ToHashSet`
 - `System.Collections.Generic.IEnumerable<TSource>.ToHashSet<TSource>()`；输入表达式：`conversations.Values.SelectMany(c => c.DeletedDateDiaries).ToHashSet()`；返回值紧邻使用处：`EqualsValueClauseSyntax: = conversations.Values.SelectMany(c => c.DeletedDateDiaries).ToHashSet()`
 - `System.Collections.Generic.IEnumerable<TSource>.ToList<TSource>()`；输入表达式：`cached.Memories.Where(m => m.People.ContainsKey(person) && !deleted.Contains(m.OfferId)              && (m.Ended || conversations.GetValueOrDefault(m.Host)?.DateSceneStates.GetValueOrDefault(m.OfferId) == "ended")).ToList()`；返回值紧邻使用处：`EqualsValueClauseSyntax: = cached.Memories.Where(m => m.People.ContainsKey(person) && !deleted.Contains(m.OfferId)              && (m.Ended || conversations.GetValueOrDefault(m.Host)?.DateSceneStates.GetValueOrDefault(m.OfferId) == "ended")).ToList()`
-- `System.Collections.Generic.IEnumerable<TSource>.ToList<TSource>()`；输入表达式：`Directory.EnumerateFiles(directory, "*.json").Select(p => new FileInfo(p)).OrderBy(f => f.Name).ToList()`；返回值紧邻使用处：`ConditionalExpressionSyntax: Directory.Exists(directory) ? Directory.EnumerateFiles(directory, "*.json").Select(p => new FileInfo(p)).OrderBy(f => f.Name).ToList() : []`
+- `System.Collections.Generic.IEnumerable<TSource>.ToList<TSource>()`；输入表达式：`ScopedDataFiles.List(directory, "*.json").OrderBy(Path.GetFileName).ToList()`；返回值紧邻使用处：`EqualsValueClauseSyntax: = ScopedDataFiles.List(directory, "*.json").OrderBy(Path.GetFileName).ToList()`
 - `System.Collections.Generic.IEnumerable<TSource>.Where<TSource>(System.Func<TSource, bool>)`；输入表达式：`cached.Memories.Where(m => m.People.ContainsKey(person) && !deleted.Contains(m.OfferId)              && (m.Ended || conversations.GetValueOrDefault(m.Host)?.DateSceneStates.GetValueOrDefault(m.OfferId) == "ended"))`；返回值紧邻使用处：`MemberAccessExpressionSyntax: cached.Memories.Where(m => m.People.ContainsKey(person) && !deleted.Contains(m.OfferId)              && (m.Ended || conversations.GetValueOrDefault(m.Host)?.DateSceneStates.GetValueOrDefault(m.OfferId) == "ended")).ToList`
 - `System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>.GetValueOrDefault<TKey, TValue>(TKey)`；输入表达式：`.DateSceneStates.GetValueOrDefault(m.OfferId)`；返回值紧邻使用处：`ConditionalAccessExpressionSyntax: conversations.GetValueOrDefault(m.Host)?.DateSceneStates.GetValueOrDefault(m.OfferId)`
 - `System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>.GetValueOrDefault<TKey, TValue>(TKey)`；输入表达式：`conversations.GetValueOrDefault(m.Host)`；返回值紧邻使用处：`ConditionalAccessExpressionSyntax: conversations.GetValueOrDefault(m.Host)?.DateSceneStates.GetValueOrDefault(m.OfferId)`
@@ -1148,22 +1150,20 @@ private static readonly Dictionary<string, (string Stamp, List<DateSceneMemory> 
 - `System.Collections.Generic.List<T>.Add(T)`；输入表达式：`result.Add(memory)`；返回值紧邻使用处：`ExpressionStatementSyntax: result.Add(memory);`
 - `System.Collections.Generic.List<T>.List()`；输入表达式：`new List<DateSceneMemory>()`；返回值紧邻使用处：`EqualsValueClauseSyntax: = new List<DateSceneMemory>()`
 - `System.Collections.Generic.List<T>.List()`；输入表达式：`new List<string>()`；返回值紧邻使用处：`EqualsValueClauseSyntax: = new List<string>()`
-- `System.IO.Directory.EnumerateFiles(string, string)`；输入表达式：`Directory.EnumerateFiles(directory, "*.json")`；返回值紧邻使用处：`MemberAccessExpressionSyntax: Directory.EnumerateFiles(directory, "*.json").Select`
-- `System.IO.Directory.Exists(string?)`；输入表达式：`Directory.Exists(directory)`；返回值紧邻使用处：`ConditionalExpressionSyntax: Directory.Exists(directory) ? Directory.EnumerateFiles(directory, "*.json").Select(p => new FileInfo(p)).OrderBy(f => f.Name).ToList() : []`
-- `System.IO.FileInfo.FileInfo(string)`；输入表达式：`new FileInfo(p)`；返回值紧邻使用处：`SimpleLambdaExpressionSyntax: p => new FileInfo(p)`
-- `System.IO.FileInfo.OpenRead()`；输入表达式：`file.OpenRead()`；返回值紧邻使用处：`EqualsValueClauseSyntax: = file.OpenRead()`
+- `System.IO.Path.GetFileName(string?)`；输入表达式：`Path.GetFileName(file)`；返回值紧邻使用处：`InterpolationSyntax: {Path.GetFileName(file)}`
 
 **赋值（含属性/字段和局部值）：**
 
 - `Cache[directory]` = `cached = (stamp, result, string.Join("\n", errors))`
 - `cached` = `(stamp, result, string.Join("\n", errors))`
+- `var (length, modified)` = `ScopedDataFiles.Stamp(file)`
 - `warning` = `cached.Warning`
 
 <a id="symbol-0929ad334607"></a>
 
 ## `NationalSpire.DateSceneMemories.CopyLine(NationalSpire.DateSceneLine) — public static DateSceneLine CopyLine(DateSceneLine line)`
 
-来源：源码第 202 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 205 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.DateMemoryRecorder.Capture(string, int, NationalSpire.DateSceneLine, NationalSpire.DateMemoryFrame)`](DateSceneMemories.cs.md#symbol-9b3816f4efa8)；[`NationalSpire.DateSceneView.ShowMemoryFrame(NationalSpire.DateMemoryFrame, NationalSpire.DateSceneLine, string, bool, System.Collections.Generic.IReadOnlyDictionary<string, NationalSpire.DateMemoryPerson>, System.Func<string, Godot.Texture2D>)`](DateSceneMemoryPlayback.cs.md#symbol-428af8387aa7)
 
@@ -1190,7 +1190,7 @@ private static readonly Dictionary<string, (string Stamp, List<DateSceneMemory> 
 
 ## `NationalSpire.DateSceneMemories.SameLine(NationalSpire.DateSceneLine, NationalSpire.DateSceneLine) — public static bool SameLine(DateSceneLine a, DateSceneLine b)`
 
-来源：源码第 203 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 206 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.DateMemoryRecorder.Capture(string, int, NationalSpire.DateSceneLine, NationalSpire.DateMemoryFrame)`](DateSceneMemories.cs.md#symbol-9b3816f4efa8)；[`NationalSpire.DateMemoryRecorder.Sync(NationalSpire.PrivateConversation)`](DateSceneMemories.cs.md#symbol-949d37f3d89e)
 

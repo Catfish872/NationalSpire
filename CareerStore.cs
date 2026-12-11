@@ -18,14 +18,14 @@ public static class CareerStore
     };
     private static readonly object Gate = new();
     private static readonly Dictionary<string, (long Length, DateTime Modified)> ValidatedFiles = new();
-    private static (long, DateTime) Stamp(string path) { var f = new FileInfo(path); return (f.Length, f.LastWriteTimeUtc); }
+    private static (long, DateTime) Stamp(string path) => ScopedDataFiles.Stamp(path);
     private static CareerData? _data;
     private static string? _loadedPath;
     private static readonly ConditionalWeakTable<CareerData, string> Paths = new();
     private static string BoundPath(CareerData data) => Paths.TryGetValue(data, out var path)
         ? path : throw new InvalidOperationException("生涯未绑定存档路径。");
     public static string LoadNotice { get; private set; } = "";
-    public static string DefaultPath => ProjectSettings.GlobalizePath(SaveManager.Instance.GetProfileScopedPath("national_spire_career.json"));
+    public static string DefaultPath => ScopedDataFiles.Profile(ProjectSettings.GlobalizePath(SaveManager.Instance.GetProfileScopedPath("national_spire_career.json")));
     public static string NativeRunPath => ProjectSettings.GlobalizePath(SaveManager.Instance.GetProfileScopedPath("saves/current_run.save"));
     private static string FilePath => CareerLibrary.SelectedPath(DefaultPath);
     public static bool IsCurrent(CareerData data) => data.ExternalCurrent?.Invoke() ?? ReferenceEquals(Data, data);
@@ -42,15 +42,10 @@ public static class CareerStore
                 LoadNotice = "";
                 // 旧版全局存档仅迁移一次；原文件保留，其他档案不会再次导入。
                 var legacy = ProjectSettings.GlobalizePath("user://national_spire_career.json");
-                if (!File.Exists(path) && File.Exists(legacy) && !File.Exists(legacy + ".migrated"))
-                {
-                    Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-                    File.Copy(legacy, path);
-                    File.WriteAllText(legacy + ".migrated", path);
-                }
+                if (!ScopedDataFiles.Exists(path)) ScopedDataFiles.AdoptLegacyCareer(legacy, path);
                 try
                 {
-                    if (File.Exists(path))
+                    if (ScopedDataFiles.Exists(path))
                         _data = Read(path);
                 }
                 catch (NotSupportedException) { throw; }
@@ -58,8 +53,8 @@ public static class CareerStore
                 {
                     Diagnostics.Error("career.load", e);
                     GD.PushWarning("[NationalSpire] 存档读取失败：" + e.Message);
-                    File.Copy(path, path + ".broken-" + DateTime.UtcNow.ToString("yyyyMMddHHmmss"), true);
-                    if (File.Exists(path + ".bak"))
+                    ScopedDataFiles.Copy(path, path + ".broken-" + DateTime.UtcNow.ToString("yyyyMMddHHmmss"), true);
+                    if (ScopedDataFiles.Exists(path + ".bak"))
                     {
                         try { _data = Read(path + ".bak"); LoadNotice = "主生涯文件损坏，已恢复最近备份。原文件已另存。"; }
                         catch (NotSupportedException) { throw; }
@@ -74,7 +69,7 @@ public static class CareerStore
                 bool clubMarket = _data.Esports.EcosystemVersion >= 1 && (_data.Esports.OwnedClub is { EconomyVersion: < 1 } || _data.Esports.FreeAgentVersion < 2 || _data.People.Any(p => p.Id.StartsWith("free-agent-") && p.RecruitVersion < 1));
                 bool cameos = _data.Cameos.Version < CameoContent.Version && _data.Esports.EcosystemVersion >= 0;
                 string cameoBackup = path + ".pre-cameos" + CameoContent.Version;
-                if (cameos && File.Exists(path) && !File.Exists(cameoBackup))
+                if (cameos && ScopedDataFiles.Exists(path) && !ScopedDataFiles.Exists(cameoBackup))
                     WriteMigrationBackup(cameoBackup, _data);
                 bool upgrading = _data.Version < 4 || !_data.Esports.Initialized;
                 bool identities = _data.IdentityVersion < PlayerIdentity.Version || _data.ContentPoolVersion < ContentPoolMigration.Version;
@@ -82,19 +77,19 @@ public static class CareerStore
                 bool expanding = _data.Esports.EcosystemVersion == 0;
                 bool lifeUpgrade = _data.Life.Version < CareerLife.Version && _data.Esports.EcosystemVersion >= 0;
                 string lifeBackup = path + ".pre-life" + CareerLife.Version;
-                if (lifeUpgrade && File.Exists(path) && !File.Exists(lifeBackup))
+                if (lifeUpgrade && ScopedDataFiles.Exists(path) && !ScopedDataFiles.Exists(lifeBackup))
                     WriteMigrationBackup(lifeBackup, _data);
                 bool commerce = _data.Esports.CommerceVersion < CareerCommerce.Version && _data.Esports.EcosystemVersion >= 0;
-                if (commerce && File.Exists(path) && !File.Exists(path + ".pre-commerce1"))
+                if (commerce && ScopedDataFiles.Exists(path) && !ScopedDataFiles.Exists(path + ".pre-commerce1"))
                     WriteMigrationBackup(path + ".pre-commerce1", _data);
-                if (expanding && File.Exists(path) && !File.Exists(path + ".pre-ecosystem1"))
+                if (expanding && ScopedDataFiles.Exists(path) && !ScopedDataFiles.Exists(path + ".pre-ecosystem1"))
                 {
-                    if (LoadNotice.Length == 0) File.Copy(path, path + ".pre-ecosystem1");
+                    if (LoadNotice.Length == 0) ScopedDataFiles.Copy(path, path + ".pre-ecosystem1");
                     else WriteMigrationBackup(path + ".pre-ecosystem1", _data);
                 }
-                if (upgrading && File.Exists(path) && !File.Exists(path + ".pre-v4"))
+                if (upgrading && ScopedDataFiles.Exists(path) && !ScopedDataFiles.Exists(path + ".pre-v4"))
                 {
-                    if (LoadNotice.Length == 0) File.Copy(path, path + ".pre-v4");
+                    if (LoadNotice.Length == 0) ScopedDataFiles.Copy(path, path + ".pre-v4");
                     else WriteMigrationBackup(path + ".pre-v4", _data);
                 }
                 bool calendarUpgrade = _data.LongSeasonsFrom == 0 && _data.Esports.EcosystemVersion >= 0;
@@ -119,7 +114,7 @@ public static class CareerStore
                 Paths.AddOrUpdate(_data, path);
                 if (lifeUpgrade) LoadNotice = "活动与培养已更新，旧项目已核验，漏发收益会在活动记录中注明。升级前存档已备份。";
                 else if (commerce) LoadNotice = "俱乐部与商业合作已更新。此前奖励已保留，个人赞助可重新选择。";
-                if (retainedErrors || repairedContracts || clubMarket || recordsUpgrade || personalityUpgrade || cameos || lifeUpgrade || avatarUpgrade || commerce || calendarUpgrade || identities || upgrading || expanding || enriching || editedNews || upgradedCommunity || !File.Exists(path)) Save(_data);
+                if (retainedErrors || repairedContracts || clubMarket || recordsUpgrade || personalityUpgrade || cameos || lifeUpgrade || avatarUpgrade || commerce || calendarUpgrade || identities || upgrading || expanding || enriching || editedNews || upgradedCommunity || !ScopedDataFiles.Exists(path)) Save(_data);
                 return _data;
             }
         }
@@ -127,7 +122,7 @@ public static class CareerStore
 
     private static CareerData Read(string path)
     {
-        using var input = File.OpenRead(path);
+        using var input = ScopedDataFiles.OpenRead(path);
         var data = JsonText.Read<CareerData>(input, Json)
             ?? throw new InvalidDataException("生涯存档为空。");
         if (data.Version > 4) throw new NotSupportedException("生涯文件来自更新版本，请更新模组后再打开。");
@@ -144,11 +139,10 @@ public static class CareerStore
         string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
-            using (var output = new FileStream(temporary, FileMode.CreateNew, System.IO.FileAccess.Write, FileShare.Read))
-                JsonSerializer.Serialize(output, data, Json);
-            File.Move(temporary, path);
+            ScopedDataFiles.WriteAllBytes(temporary, JsonSerializer.SerializeToUtf8Bytes(data, Json));
+            ScopedDataFiles.Move(temporary, path);
         }
-        finally { if (File.Exists(temporary)) File.Delete(temporary); }
+        finally { if (ScopedDataFiles.Exists(temporary)) ScopedDataFiles.Delete(temporary); }
     }
 
     public static void Save(CareerData? data = null)
@@ -163,21 +157,21 @@ public static class CareerStore
                 // 删除与保存共用锁；请求在删除前进入 Save 时，也不能重建已删除生涯。
                 if (data.ExternalSave is { } detached) { detached(data); return; }
                 if (!Paths.TryGetValue(data, out var path)) throw new InvalidOperationException("生涯未绑定存档路径。");
-                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                using var update = ScopedDataFiles.BeginUpdate(path);
+                ScopedDataFiles.EnsureFolder(Path.GetDirectoryName(path)!);
                 var temp = path + ".tmp";
-                using (var output = new FileStream(temp, FileMode.Create, System.IO.FileAccess.Write, FileShare.Read))
-                    JsonSerializer.Serialize(output, data, Json);
-                if (File.Exists(path))
+                ScopedDataFiles.WriteAllBytes(temp, JsonSerializer.SerializeToUtf8Bytes(data, Json));
+                if (ScopedDataFiles.Exists(path))
                 {
                     try
                     {
                         if (!ValidatedFiles.TryGetValue(path, out var stamp) || stamp != Stamp(path)) _ = Read(path);
-                        File.Copy(path, path + ".bak", true);
+                        ScopedDataFiles.Copy(path, path + ".bak", true);
                     }
                     catch (InvalidDataException) { /* 已损坏的主文件不能覆盖正常备份。 */ }
                     catch (JsonException) { /* 已损坏的主文件不能覆盖正常备份。 */ }
                 }
-                File.Move(temp, path, true);
+                ScopedDataFiles.Move(temp, path, true);
                 ValidatedFiles[path] = Stamp(path);
                 if (ReferenceEquals(_data, data)) AiSettingsStore.Save(data.Ai);
             }
@@ -198,7 +192,7 @@ public static class CareerStore
             if (ReferenceEquals(old, fresh)) return old;
             var path = BoundPath(old);
             Save(old);
-            File.Copy(path, path + ".reset-" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff"), false);
+            ScopedDataFiles.Copy(path, path + ".reset-" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff"), false);
             fresh.SaveName=old.SaveName;
             _data = fresh;
             Paths.AddOrUpdate(_data, path);
@@ -272,7 +266,7 @@ public static class CareerStore
         var data = Data;
         Diagnostics.RegisterSecret(AiSettingsStore.ReadKey());
         Diagnostics.RegisterSecret(System.Environment.GetEnvironmentVariable("NATIONAL_SPIRE_API_KEY"));
-        lock (Gate) return Diagnostics.Export(data, BoundPath(data), ProjectSettings.GlobalizePath("user://logs"), AiService.Status);
+        lock (Gate) return PlayerExports.SaveReport(data, ProjectSettings.GlobalizePath("user://logs"), AiService.Status);
     }
 }
 

@@ -166,17 +166,16 @@ public partial class CareerScreen
             else CloseEditor();
         }, 180));
         var transfer = new HBoxContainer(); transfer.AddThemeConstantOverride("separation", 12); box.AddChild(transfer);
-        transfer.AddChild(Button("导出到桌面", () =>
+        transfer.AddChild(Button("导出提示词", () =>
         {
             try
             {
-                string path = PromptTransfer.WriteDesktop(PromptTransfer.Export(data.Ai, drafts));
+                string path = PlayerExports.Save("提示词", System.Text.Encoding.UTF8.GetBytes(PromptTransfer.Export(data.Ai, drafts)), ".json");
                 count.Text = "已导出当前模板、事件池、完整性格池及全部场景（包括未保存的提示词编辑）。";
-                // 只打开文件所在位置，不执行导出的内容。
-                var result = OS.ShellShowInFileManager(path);
-                if (result != Error.Ok) count.Text = "导出成功，文件位于 " + path;
+                count.Text += "\n" + path;
+                PlayerExports.Reveal(path);
             }
-            catch (Exception e) { count.Text = e is ArgumentException ? e.Message : "导出失败，请检查桌面文件夹的写入权限。"; }
+            catch (Exception e) { count.Text = "导出失败：" + e.Message; }
         }, 200));
         transfer.AddChild(Button("导入 JSON", () => OpenPromptImport(data, () =>
         {

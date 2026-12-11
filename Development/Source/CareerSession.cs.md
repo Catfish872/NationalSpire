@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../SOURCE_MAP.md)
 
-源码 SHA-256：`8CF608F7294851A8CEE5718250F2759A6103689B6968F2AD1C307B066B7ABB98`。来源：[源码](../../CareerSession.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`A091AE452EF53C2AB92C2E155E797F201F8EB0E7565C8424E4BE10D879099A51`。来源：[源码](../../CareerSession.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -321,23 +321,23 @@ protected ICareerSession? _multiplayer;
 **赋值（含属性/字段和局部值）：**
 
 
-<a id="symbol-b345ad92eddb"></a>
+<a id="symbol-20350ea23f2c"></a>
 
-## `NationalSpire.CareerScreen.ShowDiagnosticFile(string) — private void ShowDiagnosticFile(string path)`
+## `NationalSpire.CareerScreen.ShowExportFile(string) — private void ShowExportFile(string path)`
 
 来源：源码第 32 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`NationalSpire.CareerScreen.AddMultiplayerReportButton(Godot.VBoxContainer)`](CareerSession.cs.md#symbol-a90f33a1d9ae)；[`NationalSpire.CareerScreen.CareerManagement(Godot.VBoxContainer)`](CareerScreen.cs.md#symbol-b27d08d34395)
+**调用者：** [`NationalSpire.CareerScreen.AddMultiplayerReportButton(Godot.VBoxContainer)`](CareerSession.cs.md#symbol-a90f33a1d9ae)；[`NationalSpire.CareerScreen.CareerManagement(Godot.VBoxContainer)`](CareerScreen.cs.md#symbol-b27d08d34395)；[`NationalSpire.CareerScreen.OpenCareerLibrary()`](CareerLibraryScreen.cs.md#symbol-57e1d5f83960)
 
-**调用：** [`NationalSpire.CareerScreen.Notice(string, bool)`](CareerScreen.cs.md#symbol-04588f02c308)；`Godot.GodotObject.IsInstanceValid(Godot.GodotObject?)`；`Godot.OS.ShellShowInFileManager(string, bool)`
+**调用：** [`NationalSpire.CareerScreen.Notice(string, bool)`](CareerScreen.cs.md#symbol-04588f02c308)；[`NationalSpire.PlayerExports.Reveal(string)`](PlayerExports.cs.md#symbol-a2d6ad31d71b)；`Godot.GodotObject.IsInstanceValid(Godot.GodotObject?)`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.CareerScreen.Notice(string, bool)`
+**字段、属性、事件及方法组引用：** `NationalSpire.CareerScreen.Notice(string, bool)`；`NationalSpire.PlayerExports.Reveal(string)`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
-- `Godot.GodotObject.IsInstanceValid(Godot.GodotObject?)`；输入表达式：`Godot.GodotObject.IsInstanceValid(this)`；返回值紧邻使用处：`IfStatementSyntax: if (Godot.GodotObject.IsInstanceValid(this))              Notice(result == Godot.Error.Ok ? "问题报告已导出，文件夹已打开。" : "报告已保存，文件夹未能打开：" + path, false);`
-- `Godot.OS.ShellShowInFileManager(string, bool)`；输入表达式：`Godot.OS.ShellShowInFileManager(path)`；返回值紧邻使用处：`EqualsValueClauseSyntax: = Godot.OS.ShellShowInFileManager(path)`
-- `NationalSpire.CareerScreen.Notice(string, bool)`；输入表达式：`Notice(result == Godot.Error.Ok ? "问题报告已导出，文件夹已打开。" : "报告已保存，文件夹未能打开：" + path, false)`；返回值紧邻使用处：`ExpressionStatementSyntax: Notice(result == Godot.Error.Ok ? "问题报告已导出，文件夹已打开。" : "报告已保存，文件夹未能打开：" + path, false);`
+- `Godot.GodotObject.IsInstanceValid(Godot.GodotObject?)`；输入表达式：`Godot.GodotObject.IsInstanceValid(this)`；返回值紧邻使用处：`IfStatementSyntax: if (Godot.GodotObject.IsInstanceValid(this))              Notice("文件已导出至 " + path, false);`
+- `NationalSpire.CareerScreen.Notice(string, bool)`；输入表达式：`Notice("文件已导出至 " + path, false)`；返回值紧邻使用处：`ExpressionStatementSyntax: Notice("文件已导出至 " + path, false);`
+- `NationalSpire.PlayerExports.Reveal(string)`；输入表达式：`PlayerExports.Reveal(path)`；返回值紧邻使用处：`ExpressionStatementSyntax: PlayerExports.Reveal(path);`
 
 **赋值（含属性/字段和局部值）：**
 
@@ -350,18 +350,18 @@ protected ICareerSession? _multiplayer;
 
 **调用者：** [`NationalSpire.CareerScreen.CareerManagement(Godot.VBoxContainer)`](CareerScreen.cs.md#symbol-b27d08d34395)
 
-**调用：** [`NationalSpire.CareerScreen.Button(string, System.Action, float)`](CareerScreen.cs.md#symbol-716373f2517f)；[`NationalSpire.CareerScreen.Notice(string, bool)`](CareerScreen.cs.md#symbol-04588f02c308)；[`NationalSpire.CareerScreen.ShowDiagnosticFile(string)`](CareerSession.cs.md#symbol-b345ad92eddb)；[`NationalSpire.ICareerSession.Export()`](CareerSession.cs.md#symbol-2b6e92b44f01)；`Godot.GodotObject.IsInstanceValid(Godot.GodotObject?)`；`Godot.Node.AddChild(Godot.Node, bool, Godot.Node.InternalMode)`
+**调用：** [`NationalSpire.CareerScreen.Button(string, System.Action, float)`](CareerScreen.cs.md#symbol-716373f2517f)；[`NationalSpire.CareerScreen.Notice(string, bool)`](CareerScreen.cs.md#symbol-04588f02c308)；[`NationalSpire.CareerScreen.ShowExportFile(string)`](CareerSession.cs.md#symbol-20350ea23f2c)；[`NationalSpire.ICareerSession.Export()`](CareerSession.cs.md#symbol-2b6e92b44f01)；`Godot.GodotObject.IsInstanceValid(Godot.GodotObject?)`；`Godot.Node.AddChild(Godot.Node, bool, Godot.Node.InternalMode)`
 
-**字段、属性、事件及方法组引用：** `NationalSpire.CareerScreen._multiplayer`；`NationalSpire.CareerScreen.Button(string, System.Action, float)`；`NationalSpire.CareerScreen.Notice(string, bool)`；`NationalSpire.CareerScreen.ShowDiagnosticFile(string)`；`NationalSpire.ICareerSession.Export()`；`NationalSpire.ICareerSession.Host`
+**字段、属性、事件及方法组引用：** `NationalSpire.CareerScreen._multiplayer`；`NationalSpire.CareerScreen.Button(string, System.Action, float)`；`NationalSpire.CareerScreen.Notice(string, bool)`；`NationalSpire.CareerScreen.ShowExportFile(string)`；`NationalSpire.ICareerSession.Export()`；`NationalSpire.ICareerSession.Host`
 
 **调用输入与返回值使用（源码表达式，不推测运行条件）：**
 
 - `Godot.GodotObject.IsInstanceValid(Godot.GodotObject?)`；输入表达式：`Godot.GodotObject.IsInstanceValid(button)`；返回值紧邻使用处：`IfStatementSyntax: if (Godot.GodotObject.IsInstanceValid(button)) { button.Disabled = false; button.Text = session.Host ? "导出全队问题报告" : "导出本机问题报告"; }`
 - `Godot.GodotObject.IsInstanceValid(Godot.GodotObject?)`；输入表达式：`Godot.GodotObject.IsInstanceValid(this)`；返回值紧邻使用处：`IfStatementSyntax: if (Godot.GodotObject.IsInstanceValid(this)) Notice("报告导出失败：" + e.Message, true);`
 - `Godot.Node.AddChild(Godot.Node, bool, Godot.Node.InternalMode)`；输入表达式：`box.AddChild(button)`；返回值紧邻使用处：`ExpressionStatementSyntax: box.AddChild(button);`
-- `NationalSpire.CareerScreen.Button(string, System.Action, float)`；输入表达式：`Button(session.Host ? "导出全队问题报告" : "导出本机问题报告", async () =>          {              if (button == null || button.Disabled) return;              button.Disabled = true; button.Text = session.Host ? "正在收集队友日志…" : "正在导出…";              try { ShowDiagnosticFile(await session.Export()); }              catch (Exception e) { if (Godot.GodotObject.IsInstanceValid(this)) Notice("报告导出失败：" + e.Message, true); }              finally { if (Godot.GodotObject.IsInstanceValid(button)) { button.Disabled = false; button.Text = session.Host ? "导出全队问题报告" : "导出本机问题报告"; } }          }, 280)`；返回值紧邻使用处：`AssignmentExpressionSyntax: button = Button(session.Host ? "导出全队问题报告" : "导出本机问题报告", async () =>          {              if (button == null || button.Disabled) return;              button.Disabled = true; button.Text = session.Host ? "正在收集队友日志…" : "正在导出…";              try { ShowDiagnosticFile(await session.Export()); }              catch (Exception e) { if (Godot.GodotObject.IsInstanceValid(this)) Notice("报告导出失败：" + e.Message, true); }              finally { if (Godot.GodotObject.IsInstanceValid(button)) { button.Disabled = false; button.Text = session.Host ? "导出全队问题报告" : "导出本机问题报告"; } }          }, 280)`
+- `NationalSpire.CareerScreen.Button(string, System.Action, float)`；输入表达式：`Button(session.Host ? "导出全队问题报告" : "导出本机问题报告", async () =>          {              if (button == null || button.Disabled) return;              button.Disabled = true; button.Text = session.Host ? "正在收集队友日志…" : "正在导出…";              try { ShowExportFile(await session.Export()); }              catch (Exception e) { if (Godot.GodotObject.IsInstanceValid(this)) Notice("报告导出失败：" + e.Message, true); }              finally { if (Godot.GodotObject.IsInstanceValid(button)) { button.Disabled = false; button.Text = session.Host ? "导出全队问题报告" : "导出本机问题报告"; } }          }, 280)`；返回值紧邻使用处：`AssignmentExpressionSyntax: button = Button(session.Host ? "导出全队问题报告" : "导出本机问题报告", async () =>          {              if (button == null || button.Disabled) return;              button.Disabled = true; button.Text = session.Host ? "正在收集队友日志…" : "正在导出…";              try { ShowExportFile(await session.Export()); }              catch (Exception e) { if (Godot.GodotObject.IsInstanceValid(this)) Notice("报告导出失败：" + e.Message, true); }              finally { if (Godot.GodotObject.IsInstanceValid(button)) { button.Disabled = false; button.Text = session.Host ? "导出全队问题报告" : "导出本机问题报告"; } }          }, 280)`
 - `NationalSpire.CareerScreen.Notice(string, bool)`；输入表达式：`Notice("报告导出失败：" + e.Message, true)`；返回值紧邻使用处：`ExpressionStatementSyntax: Notice("报告导出失败：" + e.Message, true);`
-- `NationalSpire.CareerScreen.ShowDiagnosticFile(string)`；输入表达式：`ShowDiagnosticFile(await session.Export())`；返回值紧邻使用处：`ExpressionStatementSyntax: ShowDiagnosticFile(await session.Export());`
+- `NationalSpire.CareerScreen.ShowExportFile(string)`；输入表达式：`ShowExportFile(await session.Export())`；返回值紧邻使用处：`ExpressionStatementSyntax: ShowExportFile(await session.Export());`
 - `NationalSpire.ICareerSession.Export()`；输入表达式：`session.Export()`；返回值紧邻使用处：`AwaitExpressionSyntax: await session.Export()`
 
 **赋值（含属性/字段和局部值）：**
@@ -370,7 +370,7 @@ protected ICareerSession? _multiplayer;
 - `button.Disabled` = `true`
 - `button.Text` = `session.Host ? "导出全队问题报告" : "导出本机问题报告"`
 - `button.Text` = `session.Host ? "正在收集队友日志…" : "正在导出…"`
-- `button` = `Button(session.Host ? "导出全队问题报告" : "导出本机问题报告", async () =>          {              if (button == null || button.Disabled) return;              button.Disabled = true; button.Text = session.Host ? "正在收集队友日志…" : "正在导出…";              try { ShowDiagnosticFile(await session.Export()); }              catch (Exception e) { if (Godot.GodotObject.IsInstanceValid(this)) Notice("报告导出失败：" + e.Message, true); }              finally { if (Godot.GodotObject.IsInstanceValid(button)) { button.Disabled = false; button.Text = session.Host ? "导出全队问题报告" : "导出本机问题报告"; } }          }, 280)`
+- `button` = `Button(session.Host ? "导出全队问题报告" : "导出本机问题报告", async () =>          {              if (button == null || button.Disabled) return;              button.Disabled = true; button.Text = session.Host ? "正在收集队友日志…" : "正在导出…";              try { ShowExportFile(await session.Export()); }              catch (Exception e) { if (Godot.GodotObject.IsInstanceValid(this)) Notice("报告导出失败：" + e.Message, true); }              finally { if (Godot.GodotObject.IsInstanceValid(button)) { button.Disabled = false; button.Text = session.Host ? "导出全队问题报告" : "导出本机问题报告"; } }          }, 280)`
 
 <a id="symbol-5f88d8120995"></a>
 
@@ -398,7 +398,7 @@ protected ICareerSession? _multiplayer;
 
 **调用者：** [`NationalSpire.CareerScreen.Render()`](CareerScreen.cs.md#symbol-d4a4496fddb9)
 
-**调用：** [`NationalSpire.CareerScreen.Card()`](CareerScreen.cs.md#symbol-1542c756f2eb)；[`NationalSpire.CareerScreen.Inner(Godot.PanelContainer)`](CareerScreen.cs.md#symbol-e9950886933d)；[`NationalSpire.CareerScreen.Text(string, int, Godot.Color)`](CareerScreen.cs.md#symbol-c08624e2a07c)；[`Vote(string, string, int)`](CareerSession.cs.md#symbol-aa31b21a8cf9)；`Godot.HBoxContainer.HBoxContainer()`；`Godot.Node.AddChild(Godot.Node, bool, Godot.Node.InternalMode)`
+**调用：** [`NationalSpire.CareerScreen.Card()`](CareerScreen.cs.md#symbol-1542c756f2eb)；[`NationalSpire.CareerScreen.Inner(Godot.PanelContainer)`](CareerScreen.cs.md#symbol-e9950886933d)；[`NationalSpire.CareerScreen.Text(string, int, Godot.Color)`](CareerScreen.cs.md#symbol-c08624e2a07c)；[`Vote(string, string, int)`](CareerSession.cs.md#symbol-becb4cd6991b)；`Godot.HBoxContainer.HBoxContainer()`；`Godot.Node.AddChild(Godot.Node, bool, Godot.Node.InternalMode)`
 
 **字段、属性、事件及方法组引用：** `NationalSpire.CareerScreen._content`；`NationalSpire.CareerScreen._gold`；`NationalSpire.CareerScreen._ink`；`NationalSpire.CareerScreen._lifeSection`；`NationalSpire.CareerScreen._tab`；`NationalSpire.CareerScreen.Card()`；`NationalSpire.CareerScreen.Inner(Godot.PanelContainer)`；`NationalSpire.CareerScreen.Text(string, int, Godot.Color)`；`NationalSpire.CareerVisuals.Teal`；`NationalSpire.ICareerSession.HasVoted`；`NationalSpire.ICareerSession.ProposalId`；`NationalSpire.ICareerSession.ProposalText`；`NationalSpire.ICareerSession.Status`；`Vote(string, string, int)`
 
@@ -432,7 +432,7 @@ protected ICareerSession? _multiplayer;
 - `status.TextOverrunBehavior` = `TextServer.OverrunBehavior.TrimEllipsis`
 - `status.TooltipText` = `status.Text`
 
-<a id="symbol-aa31b21a8cf9"></a>
+<a id="symbol-becb4cd6991b"></a>
 
 ## `Vote(string, string, int) — Button Vote(string title, string command, int width)`
 
@@ -452,7 +452,7 @@ protected ICareerSession? _multiplayer;
 **赋值（含属性/字段和局部值）：**
 
 
-<a id="symbol-5c6e878d5950"></a>
+<a id="symbol-44b23bb5517d"></a>
 
 ## `Send() — void Send()`
 
@@ -477,7 +477,7 @@ protected ICareerSession? _multiplayer;
 
 来源：源码第 92 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`ChooseCharacter(int)`](CareerScreen.cs.md#symbol-9854cca77790)；[`Launch()`](CareerScreen.cs.md#symbol-61098819f6e8)；[`Launch()`](LeagueArenaScreen.cs.md#symbol-0e458038824c)；[`NationalSpire.CareerScreen.AddFixtureRow(NationalSpire.CareerData, NationalSpire.CareerScreen.FixtureEntry, Godot.VBoxContainer, bool)`](FixtureScheduleScreen.cs.md#symbol-237327497b3f)；[`NationalSpire.CareerScreen.AdvanceCareerDay()`](MarketScreen.cs.md#symbol-871f6318461f)；[`NationalSpire.CareerScreen.AiSettings(NationalSpire.CareerData)`](CareerScreen.cs.md#symbol-6dafb04d04fd)；[`NationalSpire.CareerScreen.Calendar(NationalSpire.CareerData)`](CareerScreen.cs.md#symbol-a96caa224878)；[`NationalSpire.CareerScreen.CalendarCommands(NationalSpire.CareerData, Godot.HBoxContainer)`](CalendarPlansScreen.cs.md#symbol-0019411c0ad4)；[`NationalSpire.CareerScreen.CalendarPlans(NationalSpire.CareerData)`](CalendarPlansScreen.cs.md#symbol-60a9060c5331)；[`NationalSpire.CareerScreen.ChooseFrame(NationalSpire.CareerData, string)`](CareerAvatars.cs.md#symbol-5700a0d050b5)；[`NationalSpire.CareerScreen.ClubAction(NationalSpire.CareerData, string, string, string, System.Action?)`](OwnedClubScreen.cs.md#symbol-9c161e058b4e)；[`NationalSpire.CareerScreen.ClubContracts(NationalSpire.CareerData)`](CareerWorldScreen.cs.md#symbol-72d930e0d1e7)；[`NationalSpire.CareerScreen.ClubLeaveDialog()`](ClubDepartureScreen.cs.md#symbol-6954ceb20cdf)；[`NationalSpire.CareerScreen.CoachAppointmentDialog(NationalSpire.CareerData, string)`](CoachScreen.cs.md#symbol-e2df497af307)；[`NationalSpire.CareerScreen.ConfirmTeamPreparation(NationalSpire.CareerData, string)`](TeamPreparationScreen.cs.md#symbol-a2bb56539ef4)；[`NationalSpire.CareerScreen.ConsumerSubmit(NationalSpire.CareerData, NationalSpire.Good, string, System.Collections.Generic.List<string>, int)`](ConsumerScreen.cs.md#symbol-f212593005f6)；[`NationalSpire.CareerScreen.CreateReplyComposer(NationalSpire.CareerData, NationalSpire.CommunityPost, string)`](CommunityScreen.cs.md#symbol-592b8f5f225f)；[`NationalSpire.CareerScreen.EventCommand(string, int, bool, string?, string?, NationalSpire.EventOpeningChoice?)`](RandomEventScreen.cs.md#symbol-1984a1f4b2a1)；[`NationalSpire.CareerScreen.FigurineCard(NationalSpire.CareerData, Godot.GridContainer, NationalSpire.CareerRelics.Item, bool)`](LifeScreen.cs.md#symbol-8732620351f6)；[`NationalSpire.CareerScreen.LeagueAction(string, string, int, Godot.Control?)`](LeagueScreen.cs.md#symbol-c5858ab8fb69)；[`NationalSpire.CareerScreen.LeagueArena(NationalSpire.CareerData)`](LeagueArenaScreen.cs.md#symbol-59be112523d9)；[`NationalSpire.CareerScreen.MarketSubmit(NationalSpire.CareerData, NationalSpire.MarketOrder)`](MarketScreen.cs.md#symbol-fbc36ef790b1)；[`NationalSpire.CareerScreen.Matches(NationalSpire.CareerData)`](CareerScreen.cs.md#symbol-c8051d511377)；[`NationalSpire.CareerScreen.OpenAvatarSettings(NationalSpire.CareerData, NationalSpire.PlayerAvatar?, System.Action<NationalSpire.PlayerAvatar>?, string, NationalSpire.AvatarArt?)`](AvatarScreen.cs.md#symbol-368e97fdd27f)；[`NationalSpire.CareerScreen.OpenCharacterCardCore(NationalSpire.CareerData, string?, NationalSpire.CareerPerson?, NationalSpire.CharacterDesignPackage.Imported?)`](CharacterCardScreen.cs.md#symbol-c2fe452ad056)；[`NationalSpire.CareerScreen.PlanPane(NationalSpire.CareerData, Godot.VBoxContainer, Godot.ScrollContainer, System.Collections.Generic.List<NationalSpire.CareerScreen.CalendarPlan>, NationalSpire.CalendarDayButton[])`](CalendarPlansScreen.cs.md#symbol-078c4f908d4c)；[`NationalSpire.CareerScreen.RandomEventSettings()`](RandomEventScreen.cs.md#symbol-6c1195d3802b)；[`NationalSpire.CareerScreen.RenamePlayer(NationalSpire.CareerData)`](LifeScreen.cs.md#symbol-b0bc87216d33)；[`NationalSpire.CareerScreen.Render()`](CareerScreen.cs.md#symbol-d4a4496fddb9)；[`NationalSpire.CareerScreen.RenderPostComposer(NationalSpire.CareerData)`](CommunityScreen.cs.md#symbol-02ed3035beb3)；[`NationalSpire.CareerScreen.ResolveFailure(string)`](FailureScreen.cs.md#symbol-64d5a395c405)；[`NationalSpire.CareerScreen.Settlement(NationalSpire.CareerData)`](SettlementScreen.cs.md#symbol-ec46df6667fd)；[`NationalSpire.CareerScreen.ShowJourneyEncounter()`](EventJourneyScreen.cs.md#symbol-4e94d6a77974)；[`NationalSpire.CareerScreen.ShowSponsors(NationalSpire.CareerData)`](CircuitScreen.cs.md#symbol-c9965ddff0d7)；[`NationalSpire.CareerScreen.TravelTo(int)`](CalendarPlansScreen.cs.md#symbol-898d70175a58)；[`Send()`](CareerSession.cs.md#symbol-5c6e878d5950)；[`Vote(int)`](CommunityScreen.cs.md#symbol-c7fecf2b615f)
+**调用者：** [`ChooseCharacter(int)`](CareerScreen.cs.md#symbol-8589a105e4cd)；[`Launch()`](CareerScreen.cs.md#symbol-84a35b2bbd2f)；[`Launch()`](LeagueArenaScreen.cs.md#symbol-51e3c3cb36ed)；[`NationalSpire.CareerScreen.AddFixtureRow(NationalSpire.CareerData, NationalSpire.CareerScreen.FixtureEntry, Godot.VBoxContainer, bool)`](FixtureScheduleScreen.cs.md#symbol-237327497b3f)；[`NationalSpire.CareerScreen.AdvanceCareerDay()`](MarketScreen.cs.md#symbol-871f6318461f)；[`NationalSpire.CareerScreen.AiSettings(NationalSpire.CareerData)`](CareerScreen.cs.md#symbol-6dafb04d04fd)；[`NationalSpire.CareerScreen.Calendar(NationalSpire.CareerData)`](CareerScreen.cs.md#symbol-a96caa224878)；[`NationalSpire.CareerScreen.CalendarCommands(NationalSpire.CareerData, Godot.HBoxContainer)`](CalendarPlansScreen.cs.md#symbol-0019411c0ad4)；[`NationalSpire.CareerScreen.CalendarPlans(NationalSpire.CareerData)`](CalendarPlansScreen.cs.md#symbol-60a9060c5331)；[`NationalSpire.CareerScreen.ChooseFrame(NationalSpire.CareerData, string)`](CareerAvatars.cs.md#symbol-5700a0d050b5)；[`NationalSpire.CareerScreen.ClubAction(NationalSpire.CareerData, string, string, string, System.Action?)`](OwnedClubScreen.cs.md#symbol-9c161e058b4e)；[`NationalSpire.CareerScreen.ClubContracts(NationalSpire.CareerData)`](CareerWorldScreen.cs.md#symbol-72d930e0d1e7)；[`NationalSpire.CareerScreen.ClubLeaveDialog()`](ClubDepartureScreen.cs.md#symbol-6954ceb20cdf)；[`NationalSpire.CareerScreen.CoachAppointmentDialog(NationalSpire.CareerData, string)`](CoachScreen.cs.md#symbol-e2df497af307)；[`NationalSpire.CareerScreen.ConfirmTeamPreparation(NationalSpire.CareerData, string)`](TeamPreparationScreen.cs.md#symbol-a2bb56539ef4)；[`NationalSpire.CareerScreen.ConsumerSubmit(NationalSpire.CareerData, NationalSpire.Good, string, System.Collections.Generic.List<string>, int)`](ConsumerScreen.cs.md#symbol-f212593005f6)；[`NationalSpire.CareerScreen.CreateReplyComposer(NationalSpire.CareerData, NationalSpire.CommunityPost, string)`](CommunityScreen.cs.md#symbol-592b8f5f225f)；[`NationalSpire.CareerScreen.EventCommand(string, int, bool, string?, string?, NationalSpire.EventOpeningChoice?)`](RandomEventScreen.cs.md#symbol-1984a1f4b2a1)；[`NationalSpire.CareerScreen.FigurineCard(NationalSpire.CareerData, Godot.GridContainer, NationalSpire.CareerRelics.Item, bool)`](LifeScreen.cs.md#symbol-8732620351f6)；[`NationalSpire.CareerScreen.LeagueAction(string, string, int, Godot.Control?)`](LeagueScreen.cs.md#symbol-c5858ab8fb69)；[`NationalSpire.CareerScreen.LeagueArena(NationalSpire.CareerData)`](LeagueArenaScreen.cs.md#symbol-59be112523d9)；[`NationalSpire.CareerScreen.MarketSubmit(NationalSpire.CareerData, NationalSpire.MarketOrder)`](MarketScreen.cs.md#symbol-fbc36ef790b1)；[`NationalSpire.CareerScreen.Matches(NationalSpire.CareerData)`](CareerScreen.cs.md#symbol-c8051d511377)；[`NationalSpire.CareerScreen.OpenAvatarSettings(NationalSpire.CareerData, NationalSpire.PlayerAvatar?, System.Action<NationalSpire.PlayerAvatar>?, string, NationalSpire.AvatarArt?)`](AvatarScreen.cs.md#symbol-368e97fdd27f)；[`NationalSpire.CareerScreen.OpenCharacterCardCore(NationalSpire.CareerData, string?, NationalSpire.CareerPerson?, NationalSpire.CharacterDesignPackage.Imported?)`](CharacterCardScreen.cs.md#symbol-c2fe452ad056)；[`NationalSpire.CareerScreen.PlanPane(NationalSpire.CareerData, Godot.VBoxContainer, Godot.ScrollContainer, System.Collections.Generic.List<NationalSpire.CareerScreen.CalendarPlan>, NationalSpire.CalendarDayButton[])`](CalendarPlansScreen.cs.md#symbol-078c4f908d4c)；[`NationalSpire.CareerScreen.RandomEventSettings()`](RandomEventScreen.cs.md#symbol-6c1195d3802b)；[`NationalSpire.CareerScreen.RenamePlayer(NationalSpire.CareerData)`](LifeScreen.cs.md#symbol-b0bc87216d33)；[`NationalSpire.CareerScreen.Render()`](CareerScreen.cs.md#symbol-d4a4496fddb9)；[`NationalSpire.CareerScreen.RenderPostComposer(NationalSpire.CareerData)`](CommunityScreen.cs.md#symbol-02ed3035beb3)；[`NationalSpire.CareerScreen.ResolveFailure(string)`](FailureScreen.cs.md#symbol-64d5a395c405)；[`NationalSpire.CareerScreen.Settlement(NationalSpire.CareerData)`](SettlementScreen.cs.md#symbol-ec46df6667fd)；[`NationalSpire.CareerScreen.ShowJourneyEncounter()`](EventJourneyScreen.cs.md#symbol-4e94d6a77974)；[`NationalSpire.CareerScreen.ShowSponsors(NationalSpire.CareerData)`](CircuitScreen.cs.md#symbol-c9965ddff0d7)；[`NationalSpire.CareerScreen.TravelTo(int)`](CalendarPlansScreen.cs.md#symbol-898d70175a58)；[`Send()`](CareerSession.cs.md#symbol-44b23bb5517d)；[`Vote(int)`](CommunityScreen.cs.md#symbol-c7fecf2b615f)
 
 **调用：** [`NationalSpire.ICareerSession.Send(string, string, string, int, string, System.Action?)`](CareerSession.cs.md#symbol-e21b0ff1d18b)
 
@@ -590,7 +590,7 @@ protected ICareerSession? _multiplayer;
 
 来源：源码第 117 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`Begin()`](LeagueTeamMatch.cs.md#symbol-7d973fd93537)；[`NationalSpire.Coop.CoopSteamRunPlatform.BeginNew(MegaCrit.Sts2.Core.Multiplayer.Game.Lobby.StartRunLobby, System.Collections.Generic.IReadOnlyList<MegaCrit.Sts2.Core.Models.ActModel>, System.Collections.Generic.IReadOnlyList<MegaCrit.Sts2.Core.Models.ModifierModel>, string, int, System.Threading.CancellationToken)`](Coop/CoopNativeRun.cs.md#symbol-b889ef6fb033)；[`NationalSpire.Coop.CoopSteamRunPlatform.BeginSaved(MegaCrit.Sts2.Core.Multiplayer.Game.Lobby.LoadRunLobby, System.Threading.CancellationToken)`](Coop/CoopNativeRun.cs.md#symbol-dc951f669f46)
+**调用者：** [`Begin()`](LeagueTeamMatch.cs.md#symbol-58d0758e73de)；[`NationalSpire.Coop.CoopSteamRunPlatform.BeginNew(MegaCrit.Sts2.Core.Multiplayer.Game.Lobby.StartRunLobby, System.Collections.Generic.IReadOnlyList<MegaCrit.Sts2.Core.Models.ActModel>, System.Collections.Generic.IReadOnlyList<MegaCrit.Sts2.Core.Models.ModifierModel>, string, int, System.Threading.CancellationToken)`](Coop/CoopNativeRun.cs.md#symbol-b889ef6fb033)；[`NationalSpire.Coop.CoopSteamRunPlatform.BeginSaved(MegaCrit.Sts2.Core.Multiplayer.Game.Lobby.LoadRunLobby, System.Threading.CancellationToken)`](Coop/CoopNativeRun.cs.md#symbol-dc951f669f46)
 
 **调用：** [`NationalSpire.CareerScreen.Close()`](CareerScreen.cs.md#symbol-80dfd99fda3e)
 

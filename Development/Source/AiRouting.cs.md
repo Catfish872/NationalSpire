@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../SOURCE_MAP.md)
 
-源码 SHA-256：`070B747D8B0BE5386026FAE360C8E62DD9E87FCFF7A6104279C9B9D004E57C3D`。来源：[源码](../../AiRouting.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`497D87F08FF55B491508186648B98C2B3C3BF999D95D1D912DA7A92854218FF8`。来源：[源码](../../AiRouting.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -191,7 +191,7 @@ public static readonly (string Id, string Name)[] Tasks =
 
 来源：源码第 59 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`Load(string, bool)`](AiSettingsPanel.cs.md#symbol-f044eec7c485)
+**调用者：** [`Load(string, bool)`](AiSettingsPanel.cs.md#symbol-c6f5bf01adfa)
 
 **调用：** [`NationalSpire.AiRouting.Ensure(NationalSpire.AiOptions)`](AiRouting.cs.md#symbol-7a203ffde56e)；`System.Collections.Generic.IEnumerable<TSource>.Any<TSource>(System.Func<TSource, bool>)`
 

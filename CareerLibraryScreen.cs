@@ -107,12 +107,12 @@ public partial class CareerScreen
                     try
                     {
                         if (entry.Current) CareerStore.Save();
-                        var data = CoopJson.Read<CareerData>(File.ReadAllBytes(entry.Path));
+                        var data = CoopJson.Read<CareerData>(ScopedDataFiles.ReadAllBytes(entry.Path));
                         string native = entry.Current && data.PendingMatchId != null ? GameBridge.NativeCareerPath : entry.Path + ".run";
-                        string path = CareerLibrary.ExportDesktop(displayName, CareerLibrary.Export(data,
-                            data.PendingMatchId != null && File.Exists(native) ? File.ReadAllBytes(native) : null,
-                            data.PendingMatchId != null && File.Exists(native + ".backup") ? File.ReadAllBytes(native + ".backup") : null));
-                        OS.ShellShowInFileManager(path); Notice("生涯已导出。", false);
+                        string path = PlayerExports.Save(displayName, CareerLibrary.Export(data,
+                            data.PendingMatchId != null && ScopedDataFiles.Exists(native) ? ScopedDataFiles.ReadAllBytes(native) : null,
+                            data.PendingMatchId != null && ScopedDataFiles.Exists(native + ".backup") ? ScopedDataFiles.ReadAllBytes(native + ".backup") : null));
+                        ShowExportFile(path);
                     }
                     catch (Exception e) { Notice("导出失败：" + e.Message, true); }
                 }, 105));
@@ -140,7 +140,7 @@ public partial class CareerScreen
                     displayName=name;
                 }, !current || active!.Host);
                 row.AddChild(Button("进入房间", () => { _cancelDialog?.Invoke(); var menu = (Control)GetParent(); Close(); CoopScreen.OpenSaved(menu, cp.World.Id); }, 135));
-                row.AddChild(Button("导出", async () => { try { var archive = await CoopSettings.Storage.ExportArchiveAsync(cp.World.Id); if (!IsInstanceValid(this) || IsQueuedForDeletion()) return; OS.ShellShowInFileManager(CareerLibrary.ExportDesktop(displayName, archive)); Notice("生涯已导出。", false); } catch (Exception e) { if (IsInstanceValid(this) && !IsQueuedForDeletion()) Notice(e.Message, true); } }, 105));
+                row.AddChild(Button("导出", async () => { try { var archive = await CoopSettings.Storage.ExportArchiveAsync(cp.World.Id); if (!IsInstanceValid(this) || IsQueuedForDeletion()) return; ShowExportFile(PlayerExports.Save(displayName, archive)); } catch (Exception e) { if (IsInstanceValid(this) && !IsQueuedForDeletion()) Notice(e.Message, true); } }, 105));
                 var deleteButton = Button("删除", () => ConfirmCareerDeletion(displayName, cp.World.World.Season, GameCalendar.Text(cp.World.World, cp.World.World.Day), () =>
                 {
                     if (CoopRuntime.Current?.Session?.World?.Id == cp.World.Id) throw new InvalidOperationException("请先退出这份生涯的房间，再删除存档。");

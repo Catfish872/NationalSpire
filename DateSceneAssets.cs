@@ -56,21 +56,21 @@ public static class DateSceneAssetStore
         => assets.Sprites.Keys.Where(id => EmotionForSprite(design, id) == emotion).Order(StringComparer.Ordinal).ToArray();
     public static bool ContinueHintDismissed()
     {
-        using var config = new ConfigFile(); config.Load("user://NationalSpire_date_scene.cfg");
+        using var config = new ConfigFile(); PlayerPreferences.Load(config, "user://NationalSpire_date_scene.cfg");
         return config.GetValue("scene", "continue_hint_dismissed", false).AsBool();
     }
     public static void DismissContinueHint()
     {
-        using var config = new ConfigFile(); config.Load("user://NationalSpire_date_scene.cfg");
+        using var config = new ConfigFile(); PlayerPreferences.Load(config, "user://NationalSpire_date_scene.cfg");
         config.SetValue("scene", "continue_hint_dismissed", true);
-        if (config.Save("user://NationalSpire_date_scene.cfg") != Error.Ok) throw new IOException("场景提示偏好保存失败。");
+        if (PlayerPreferences.Save(config, "user://NationalSpire_date_scene.cfg") != Error.Ok) throw new IOException("场景提示偏好保存失败。");
     }
     public static string DirectoryPath => ProjectSettings.GlobalizePath("user://national_spire_portraits/scenes");
     public static string PathFor(CareerData data, string person) => Path.Combine(DirectoryPath, PortraitDesignStore.Key(data, person) + ".json");
     public static DateSceneAssets Read(CareerData data, string person)
     {
         string path = PathFor(data, person);
-        var assets = File.Exists(path) ? JsonSerializer.Deserialize<DateSceneAssets>(File.ReadAllText(path), PortraitDesigns.Json) ?? new() : new();
+        var assets = ScopedDataFiles.Exists(path) ? JsonSerializer.Deserialize<DateSceneAssets>(ScopedDataFiles.ReadAllText(path), PortraitDesigns.Json) ?? new() : new();
         if (!assets.Blur) { assets.BlurAmount = 0; assets.Blur = true; }
         return assets;
     }
@@ -79,15 +79,15 @@ public static class DateSceneAssetStore
         try
         {
             return Read(data, person).Outfits.Values.SelectMany(outfit => outfit.Values).Any(hash =>
-                IsImageHash(hash) && File.Exists(BlobPath(hash)));
+                IsImageHash(hash) && ScopedDataFiles.Exists(BlobPath(hash)));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return false; }
     }
     public static void Save(CareerData data, string person, DateSceneAssets assets)
     {
-        Directory.CreateDirectory(DirectoryPath); string path = PathFor(data, person), temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
-        try { File.WriteAllText(temporary, JsonSerializer.Serialize(assets, PortraitDesigns.Json)); File.Move(temporary, path, true); }
-        finally { if (File.Exists(temporary)) File.Delete(temporary); }
+        ScopedDataFiles.EnsureFolder(DirectoryPath); string path = PathFor(data, person), temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try { ScopedDataFiles.WriteAllText(temporary, JsonSerializer.Serialize(assets, PortraitDesigns.Json)); ScopedDataFiles.Move(temporary, path, true); }
+        finally { if (ScopedDataFiles.Exists(temporary)) ScopedDataFiles.Delete(temporary); }
     }
     public static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
     internal static bool IsImageHash(string? hash) => hash is { Length: 64 } && hash.All(char.IsAsciiHexDigit);
@@ -99,10 +99,10 @@ public static class DateSceneAssetStore
     // 调用者已经完成图片与摘要校验；同一份字节直接复用，避免角色包逐图重复解码。
     internal static void Store(byte[] bytes, string hash)
     {
-        string path = BlobPath(hash); Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        if (File.Exists(path) && Hash(File.ReadAllBytes(path)) == hash) return;
+        string path = BlobPath(hash); ScopedDataFiles.EnsureFolder(Path.GetDirectoryName(path)!);
+        if (ScopedDataFiles.Exists(path) && Hash(ScopedDataFiles.ReadAllBytes(path)) == hash) return;
         string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
-        try { File.WriteAllBytes(temp, bytes); File.Move(temp, path, true); } finally { if (File.Exists(temp)) File.Delete(temp); }
+        try { ScopedDataFiles.WriteAllBytes(temp, bytes); ScopedDataFiles.Move(temp, path, true); } finally { if (ScopedDataFiles.Exists(temp)) ScopedDataFiles.Delete(temp); }
     }
     public static Image ReadImage(byte[] bytes, bool sprite)
     {
@@ -132,7 +132,7 @@ public static class DateSceneAssetStore
             do { id = emotion + "_" + index++; } while (assets.Sprites.ContainsKey(id) || design.Emotions.Any(e => e.Id == id));
         }
         else if (EmotionForSprite(design, filename) == id) id = filename;
-        byte[] bytes = File.ReadAllBytes(file); using var image = ReadImage(bytes, true);
+        byte[] bytes = ScopedDataFiles.ReadAllBytes(file); using var image = ReadImage(bytes, true);
         string hash = Hash(bytes); Store(bytes, hash); assets.OutfitId = design.SelectedOutfit; assets.Sprites[id] = hash; assets.UseDefaultPortrait = false;
     }
     public static string StoreSprite(byte[] bytes)
@@ -191,7 +191,7 @@ public static class DateSceneAssetStore
     }
     public static Image Pixels(string hash, bool sprite = true)
     {
-        byte[] bytes = File.ReadAllBytes(BlobPath(hash)); if (Hash(bytes) != hash) throw new InvalidDataException("立绘缓存已损坏，请重新导入。");
+        byte[] bytes = ScopedDataFiles.ReadAllBytes(BlobPath(hash)); if (Hash(bytes) != hash) throw new InvalidDataException("立绘缓存已损坏，请重新导入。");
         return ReadImage(bytes, sprite);
     }
     public static Texture2D Texture(string hash, bool sprite = true)

@@ -271,13 +271,13 @@ Slay the Spire 2/
 
 AI 内容为可选功能。在游戏内“模组设置”中启用 AI 社区，填写支持 Chat Completions 的服务地址、模型名称和 API 密钥。提示词模板也在游戏内管理。
 
-启用后，生成所需的人物资料、比赛信息、相关帖子与聊天内容会发送至你配置的服务。调用费用和可用模型由服务提供方决定。密钥通过 Windows 加密接口保存在本机，仓库不包含密钥和玩家存档。
+启用后，生成所需的人物资料、比赛信息、相关帖子与聊天内容会发送至你配置的服务。调用费用和可用模型由服务提供方决定。密钥保存在本机的模组专属目录中，能读取该文件的人可以看到密钥。旧版玩家首次使用原有连接时，游戏会用当前 Windows 账户读取并迁移已保存的密钥。
 
 ## 从源码构建
 
 当前项目面向 Windows，需要：
 
-- .NET 9 SDK。
+- .NET 9 SDK 和 PowerShell 7。
 - 本机安装的《杀戮尖塔 2》。构建引用游戏目录中的 `sts2.dll`、`0Harmony.dll` 和 `Steamworks.NET.dll`。
 - 项目使用 `Godot.NET.Sdk/4.5.1`，由项目依赖还原获取。
 
@@ -292,7 +292,7 @@ dotnet build NationalSpire.csproj -c Release `
   -p:DeployMod=false
 ```
 
-构建产物为 `.godot/mono/temp/bin/Release/NationalSpire.dll`。与仓库中的 `NationalSpire.json` 一起安装即可。
+游戏最低版本为 0.115.0，运行时需要启用 RitsuLib 0.6.16 或以上版本。安装包包含模组清单、主 DLL、两个对决计算组件及其许可说明。
 
 发布供玩家解压覆盖的安装包时，使用 PowerShell 7 执行 `pwsh -File Tools/PackageMod.ps1 -OutputZip release/NationalSpire.zip`。脚本从现有 Release DLL、清单和许可文件创建安装包，复核 ZIP 内全部文件的 SHA-256，并在两个已知历史辅助 JSON 路径写入兼容内容。玩家退出游戏后，将包解压到 `mods` 并替换全部同名文件即可升级；覆盖时已有参考图片、背景和其他模组文件继续保留。打包入口与旧目录覆盖验收见[安装包与覆盖升级](Development/GAME_AND_UI.md#安装包与覆盖升级)。
 

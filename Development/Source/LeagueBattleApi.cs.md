@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../SOURCE_MAP.md)
 
-源码 SHA-256：`FBEAB3722121C00BB6567635D18D51DE59C7EADD5F8C81113FFEDD27A1BF0D1D`。来源：[源码](../../LeagueBattleApi.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`3C9B8AE1ACFFBDAC995BC0FFD83C76E197C12BD2D9B14F21746B505937EADD5A`。来源：[源码](../../LeagueBattleApi.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -350,7 +350,7 @@ private static readonly Func<Creature,string?,bool,T> Pack;
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
-**调用：** `System.Collections.Generic.IEnumerable<TSource>.Single<TSource>()`；`System.Linq.Expressions.Expression.Bind(System.Reflection.MemberInfo, System.Linq.Expressions.Expression)`；`System.Linq.Expressions.Expression.Field(System.Linq.Expressions.Expression, string)`；`System.Linq.Expressions.Expression.Lambda<TDelegate>(System.Linq.Expressions.Expression, params System.Linq.Expressions.ParameterExpression[]?)`；`System.Linq.Expressions.Expression.MemberInit(System.Linq.Expressions.NewExpression, params System.Linq.Expressions.MemberBinding[])`；`System.Linq.Expressions.Expression.New(System.Reflection.ConstructorInfo, params System.Linq.Expressions.Expression[]?)`；`System.Linq.Expressions.Expression.Parameter(System.Type)`；`System.Linq.Expressions.Expression<TDelegate>.Compile()`；`System.Type.GetConstructor(System.Type[])`；`System.Type.GetConstructors()`；`System.Type.GetField(string)`
+**调用：** `System.Collections.Generic.IEnumerable<TSource>.Single<TSource>()`；`System.Linq.Expressions.Expression.Bind(System.Reflection.MemberInfo, System.Linq.Expressions.Expression)`；`System.Linq.Expressions.Expression.Field(System.Linq.Expressions.Expression, string)`；`System.Linq.Expressions.Expression.Lambda<TDelegate>(System.Linq.Expressions.Expression, params System.Linq.Expressions.ParameterExpression[]?)`；`System.Linq.Expressions.Expression.MemberInit(System.Linq.Expressions.NewExpression, params System.Linq.Expressions.MemberBinding[])`；`System.Linq.Expressions.Expression.New(System.Reflection.ConstructorInfo, params System.Linq.Expressions.Expression[]?)`；`System.Linq.Expressions.Expression.Parameter(System.Type)`；`System.Linq.Expressions.Expression<TDelegate>.Compile(bool)`；`System.Type.GetConstructor(System.Type[])`；`System.Type.GetConstructors()`；`System.Type.GetField(string)`
 
 **字段、属性、事件及方法组引用：** `NationalSpire.LeagueBattleApi.Detailed<T>.Pack`；`NationalSpire.LeagueBattleApi.Detailed<T>.Unpack`
 
@@ -371,8 +371,8 @@ private static readonly Func<Creature,string?,bool,T> Pack;
 - `System.Linq.Expressions.Expression.Parameter(System.Type)`；输入表达式：`Expression.Parameter(typeof(Creature))`；返回值紧邻使用处：`EqualsValueClauseSyntax: =Expression.Parameter(typeof(Creature))`
 - `System.Linq.Expressions.Expression.Parameter(System.Type)`；输入表达式：`Expression.Parameter(typeof(string))`；返回值紧邻使用处：`EqualsValueClauseSyntax: =Expression.Parameter(typeof(string))`
 - `System.Linq.Expressions.Expression.Parameter(System.Type)`；输入表达式：`Expression.Parameter(typeof(T))`；返回值紧邻使用处：`EqualsValueClauseSyntax: =Expression.Parameter(typeof(T))`
-- `System.Linq.Expressions.Expression<TDelegate>.Compile()`；输入表达式：`Expression.Lambda<Func<Creature,string?,bool,T>>(value,who,fx,center).Compile()`；返回值紧邻使用处：`AssignmentExpressionSyntax: Pack=Expression.Lambda<Func<Creature,string?,bool,T>>(value,who,fx,center).Compile()`
-- `System.Linq.Expressions.Expression<TDelegate>.Compile()`；输入表达式：`Expression.Lambda<Func<T,(Creature,string?,bool)>>(Expression.New(tuple,Expression.Field(p,"target"),Expression.Field(p,"hitVfx"),Expression.Field(p,"playVfxOnCreatureCenter")),p).Compile()`；返回值紧邻使用处：`AssignmentExpressionSyntax: Unpack=Expression.Lambda<Func<T,(Creature,string?,bool)>>(Expression.New(tuple,Expression.Field(p,"target"),Expression.Field(p,"hitVfx"),Expression.Field(p,"playVfxOnCreatureCenter")),p).Compile()`
+- `System.Linq.Expressions.Expression<TDelegate>.Compile(bool)`；输入表达式：`Expression.Lambda<Func<Creature,string?,bool,T>>(value,who,fx,center).Compile(preferInterpretation:true)`；返回值紧邻使用处：`AssignmentExpressionSyntax: Pack=Expression.Lambda<Func<Creature,string?,bool,T>>(value,who,fx,center).Compile(preferInterpretation:true)`
+- `System.Linq.Expressions.Expression<TDelegate>.Compile(bool)`；输入表达式：`Expression.Lambda<Func<T,(Creature,string?,bool)>>(Expression.New(tuple,Expression.Field(p,"target"),Expression.Field(p,"hitVfx"),Expression.Field(p,"playVfxOnCreatureCenter")),p).Compile(preferInterpretation:true)`；返回值紧邻使用处：`AssignmentExpressionSyntax: Unpack=Expression.Lambda<Func<T,(Creature,string?,bool)>>(Expression.New(tuple,Expression.Field(p,"target"),Expression.Field(p,"hitVfx"),Expression.Field(p,"playVfxOnCreatureCenter")),p).Compile(preferInterpretation:true)`
 - `System.Type.GetConstructor(System.Type[])`；输入表达式：`typeof(T).GetConstructor([typeof(Creature)])`；返回值紧邻使用处：`PostfixUnaryExpressionSyntax: typeof(T).GetConstructor([typeof(Creature)])!`
 - `System.Type.GetConstructors()`；输入表达式：`typeof(ValueTuple<Creature,string,bool>).GetConstructors()`；返回值紧邻使用处：`MemberAccessExpressionSyntax: typeof(ValueTuple<Creature,string,bool>).GetConstructors().Single`
 - `System.Type.GetField(string)`；输入表达式：`typeof(T).GetField("hitVfx")`；返回值紧邻使用处：`PostfixUnaryExpressionSyntax: typeof(T).GetField("hitVfx")!`
@@ -380,8 +380,8 @@ private static readonly Func<Creature,string?,bool,T> Pack;
 
 **赋值（含属性/字段和局部值）：**
 
-- `Pack` = `Expression.Lambda<Func<Creature,string?,bool,T>>(value,who,fx,center).Compile()`
-- `Unpack` = `Expression.Lambda<Func<T,(Creature,string?,bool)>>(Expression.New(tuple,Expression.Field(p,"target"),Expression.Field(p,"hitVfx"),Expression.Field(p,"playVfxOnCreatureCenter")),p).Compile()`
+- `Pack` = `Expression.Lambda<Func<Creature,string?,bool,T>>(value,who,fx,center).Compile(preferInterpretation:true)`
+- `Unpack` = `Expression.Lambda<Func<T,(Creature,string?,bool)>>(Expression.New(tuple,Expression.Field(p,"target"),Expression.Field(p,"hitVfx"),Expression.Field(p,"playVfxOnCreatureCenter")),p).Compile(preferInterpretation:true)`
 
 <a id="symbol-ed3c116afc58"></a>
 

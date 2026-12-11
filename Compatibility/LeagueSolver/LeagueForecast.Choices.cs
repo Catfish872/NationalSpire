@@ -43,9 +43,9 @@ public sealed partial class LeagueForecast
         var source=merge?previous!:ReadMenu(in before,action,in state,cold,rules,scratch,options,copies,count,pile,effect);
         bool retain=HotCombatEngine.GetPowerAmountById(in state,rules,0,HotPowerId.RetainHandPower)>0;
         int recommended=-1;
-        if(HotRolloutEvaluator.TryPickDeterministicGreedyChoice(in state,cold,rules,lookup.CardRoles,kind,
+        if(HotRolloutEvaluator.TryPickDeterministicGreedyChoice(in state,cold,rules,in lookup,kind,scratch.PendingChoiceIntent,
             scratch.PendingChoiceSourceCardDefId,scratch.PendingChoiceMin,scratch.PendingChoiceMax,
-            Math.Max(0,incoming-state.Player.Block),retain,options,count,prior.Selections,out var preferred))
+            Math.Max(0,incoming-state.Player.Block),retain,HasSandpit(in state,rules),options,count,prior.Selections,out var preferred))
             recommended=Array.IndexOf(options,preferred,0,count);
         var candidates=Enumerable.Range(0,count).OrderByDescending(i=>i==recommended)
             .ThenByDescending(i=>options[i].Kind==HotChoiceKind.None).Take(width).Reverse();
@@ -89,6 +89,7 @@ public sealed partial class LeagueForecast
             var selected=HotCombatEngine.GetPendingFilteredChoiceUids();
             var excluded=HotCombatEngine.GetPendingExcludedChoiceUids();
             var filter=source==0?HotCustomCardId.None:rules.Cards[source].CardId;
+            bool hasUidReferences=HotCombatEngine.HasAnyCardUidReference(in state,cold);
             var indices=new int[count];
             for(int i=0;i<count;i++)
                 indices[i]=options[i].Kind==HotChoiceKind.None?-1:HotCombatEngine.FindCardIndexByUid(in state,zone,options[i].CardUidOrIndex);
@@ -98,7 +99,7 @@ public sealed partial class LeagueForecast
                     || !HotCombatEngine.MatchesChoiceFilter(in state,in card,rules,filter))continue;
                 for(int i=0;i<count;i++){
                     int idx=indices[i];
-                    if(idx<0 || copies[i]==0 || !HotCombatEngine.AreChoiceEquivalentCards(in state,zone,idx-start,offset,in state.Cards[idx],in card,cold))continue;
+                    if(idx<0 || copies[i]==0 || !HotCombatEngine.AreChoiceEquivalentCards(in state,zone,idx-start,offset,in state.Cards[idx],in card,cold,hasUidReferences))continue;
                     copies[i]--;
                     Add(card.CardUid,rules.Cards[card.CardDefId].Entry,card.UpgradeLevel);
                     break;
@@ -119,6 +120,14 @@ public sealed partial class LeagueForecast
         return result.ToArray();
     }
 
+    private static bool HasSandpit(in CombatHotState state,HotRules rules)
+    {
+        for(byte i=0;i<state.EnemyCount;i++)
+            if((state.Enemies[i].Vital.Flags & HotCreatureFlags.Alive)!=0 &&
+                HotCombatEngine.GetPowerAmountById(in state,rules,(byte)(3+i),HotPowerId.SandpitPower)>0)return true;
+        return false;
+    }
+
     public static int[] SelectActual(CardModel[] cards,int pile,string purpose,int effect,int min,int max)
     {
         if(cards.Length==0 || max==0)return [];
@@ -136,11 +145,30 @@ public sealed partial class LeagueForecast
         var ranked=new List<(int Index,int Value)>();
         var kind=(PileType)pile switch{PileType.Hand=>HotChoiceKind.HandCard,PileType.Draw=>HotChoiceKind.DrawPile,
             PileType.Discard=>HotChoiceKind.DiscardPile,PileType.Exhaust=>HotChoiceKind.ExhaustPile,_=>HotChoiceKind.GeneratedCard};
+        var intent=(PlanChoiceEffect)effect switch{
+            PlanChoiceEffect.DiscardAndDraw=>HotChoiceIntent.DiscardAndDraw,
+            PlanChoiceEffect.Exhaust=>HotChoiceIntent.Exhaust,
+            PlanChoiceEffect.Transform=>HotChoiceIntent.Transform,
+            PlanChoiceEffect.Duplicate or PlanChoiceEffect.Nightmare=>HotChoiceIntent.Copy,
+            PlanChoiceEffect.MoveToDrawTop=>HotChoiceIntent.PutOnDrawTop,
+            PlanChoiceEffect.MoveToHand or PlanChoiceEffect.MoveToHandFreeThisTurn=>HotChoiceIntent.ToHand,
+            PlanChoiceEffect.ApplyRetain=>HotChoiceIntent.Retain,
+            PlanChoiceEffect.ApplySly=>HotChoiceIntent.MakeSly,
+            PlanChoiceEffect.ApplyEthereal=>HotChoiceIntent.MakeEthereal,
+            PlanChoiceEffect.SetFreeThisCombat=>HotChoiceIntent.Discount,
+            _ when upgrade=>HotChoiceIntent.Upgrade,
+            _ when purpose=="TO_EXHAUST"=>HotChoiceIntent.Exhaust,
+            _ when drop=>HotChoiceIntent.Discard,
+            _=>HotChoiceIntent.Unknown};
+        bool hex=lookup.HexedAfflId!=0 && state.ActiveHookMask!=0 && HotRolloutEvaluator.HasPlayerPowerPositive(in state,lookup.HexDefId);
+        bool payoff=kind==HotChoiceKind.HandCard && intent==HotChoiceIntent.Exhaust && HotRolloutEvaluator.HasImmediateExhaustSynergy(in state,in lookup,0);
+        bool sandpit=HasSandpit(in state,bundle.Rules);
+        bool retain=HotCombatEngine.GetPowerAmountById(in state,bundle.Rules,0,HotPowerId.RetainHandPower)>0;
         for(int i=0;i<cards.Length;i++){
             int def=Array.FindIndex(defs,d=>d?.Entry==cards[i].Id.Entry);
             int value=def<=0?0:HotRolloutEvaluator.ComputeGenericChoiceCardQuality(in state,bundle.RootCold,bundle.Rules,lookup.CardRoles,
                 new(kind,originalIds.GetValueOrDefault(cards[i],ushort.MaxValue),(ushort)def),0,state.Energy,upgrade,
-                HotCombatEngine.GetPowerAmountById(in state,bundle.Rules,0,HotPowerId.RetainHandPower)>0);
+                retain,intent,hex,lookup.HexedAfflId,payoff,sandpit,false);
             ranked.Add((i,value));
         }
         var ordered=drop?ranked.OrderBy(x=>x.Value):ranked.OrderByDescending(x=>x.Value);

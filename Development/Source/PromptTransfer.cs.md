@@ -447,7 +447,7 @@ private static readonly JsonSerializerOptions Json = new()
 
 来源：源码第 151 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`NationalSpire.CareerScreen.OpenPromptSettings(NationalSpire.CareerData)`](PromptScreen.cs.md#symbol-fda1b116cf88)
+**调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
 **调用：** `string.IsNullOrWhiteSpace(string?)`；`System.Guid.NewGuid()`；`System.Guid.ToString(string?)`；`System.IO.Directory.Exists(string?)`；`System.IO.File.WriteAllText(string, string?, System.Text.Encoding)`；`System.IO.IOException.IOException(string?)`；`System.IO.Path.Combine(string, string)`；`System.Text.UTF8Encoding.UTF8Encoding(bool)`
 

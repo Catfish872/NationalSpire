@@ -21,12 +21,12 @@ public static class AppearanceLibrary
     public static Entry[] List(CareerData? data = null)
     {
         var entries = new List<Entry>(BuiltIns);
-        if (Directory.Exists(DirectoryPath))
-            foreach (string path in Directory.EnumerateFiles(DirectoryPath, "*.json"))
+        if (ScopedDataFiles.HasFolder(DirectoryPath))
+            foreach (string path in ScopedDataFiles.List(DirectoryPath, "*.json"))
             {
                 string id = Path.GetFileNameWithoutExtension(path);
                 if (BuiltIns.Any(e => e.Id == id)) continue;
-                using var json = JsonDocument.Parse(File.ReadAllText(path));
+                using var json = JsonDocument.Parse(ScopedDataFiles.ReadAllText(path));
                 entries.Add(new(id, json.RootElement.GetProperty("Name").GetString()!, false));
             }
         return entries.Where(e => e.BuiltIn || data?.ExcludedAppearancePacks.Contains(e.Id) != true).ToArray();
@@ -36,7 +36,7 @@ public static class AppearanceLibrary
         using var file = File.OpenRead(path);
         string id = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(file)).ToLowerInvariant();
         file.Position = 0;
-        var entry = File.Exists(PathFor(id)) ? new Entry(id, Load(data, new(id, "", false)).Name, false)
+        var entry = ScopedDataFiles.Exists(PathFor(id)) ? new Entry(id, Load(data, new(id, "", false)).Name, false)
             : Save(id, imported ?? CharacterDesignPackage.Read(data, file));
         data.ExcludedAppearancePacks.Remove(id);
         return entry;
@@ -50,21 +50,21 @@ public static class AppearanceLibrary
             if (!package.Outfits.TryGetValue(item.Outfit, out var sprites)) package.Outfits[item.Outfit] = sprites = [];
             sprites.Add(item.Id, hash);
         }
-        Directory.CreateDirectory(DirectoryPath);
+        ScopedDataFiles.EnsureFolder(DirectoryPath);
         string target = PathFor(id), temp = target + ".tmp";
-        try { File.WriteAllText(temp, JsonSerializer.Serialize(package, PortraitDesigns.Json)); File.Move(temp, target, true); }
-        finally { if (File.Exists(temp)) File.Delete(temp); }
+        try { ScopedDataFiles.WriteAllText(temp, JsonSerializer.Serialize(package, PortraitDesigns.Json)); ScopedDataFiles.Move(temp, target, true); }
+        finally { if (ScopedDataFiles.Exists(temp)) ScopedDataFiles.Delete(temp); }
         return new(id, package.Name, false);
     }
     public static Package Load(CareerData data, Entry entry)
     {
         string path = PathFor(entry.Id);
-        if (!File.Exists(path) && entry.BuiltIn)
+        if (!ScopedDataFiles.Exists(path) && entry.BuiltIn)
         {
             using var stream = typeof(AppearanceLibrary).Assembly.GetManifestResourceStream("NationalSpire.Appearance." + entry.Id + ".zip")!;
             Save(entry.Id, CharacterDesignPackage.Read(data, stream), entry.Name);
         }
-        return JsonSerializer.Deserialize<Package>(File.ReadAllText(path), PortraitDesigns.Json)!;
+        return JsonSerializer.Deserialize<Package>(ScopedDataFiles.ReadAllText(path), PortraitDesigns.Json)!;
     }
     public static (PortraitDesign Design, DateSceneAssets Assets) Prepare(CareerData data, string person, Package package)
     {
