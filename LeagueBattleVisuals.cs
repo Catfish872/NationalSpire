@@ -23,7 +23,10 @@ public static partial class LeagueNativeMatch {
         h.Patch(AccessTools.DeclaredMethod(typeof(CardPileCmd),nameof(CardPileCmd.Add),[typeof(IEnumerable<CardModel>),typeof(CardPile),typeof(CardPilePosition),typeof(AbstractModel),typeof(bool),typeof(bool)]),prefix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(RivalPlayPileVisuals)));
         // 原生控件需要从场上角色找到持有者；仅在负责显示球和排列随从的入口补足敌方身份。
         void Owner(Type t,string m)=>h.Patch(AccessTools.DeclaredMethod(t,m),transpiler:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(LeagueOwner)));
-        Owner(typeof(NOrbManager),"Create");Owner(typeof(NOrbManager),"get_Player");Owner(typeof(NCombatRoom),"AddCreature");
+        Owner(typeof(NOrbManager),"Create");Owner(typeof(NCombatRoom),"AddCreature");
+        foreach(var method in AccessTools.GetDeclaredMethods(typeof(NOrbManager)))
+            if(method.Name is "AddSlotAnim" or "AddOrbAnim" or "EvokeOrbAnim" or "TweenLayout")
+                h.Patch(method,transpiler:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(ReadOrbOwner)));
         h.Patch(AccessTools.DeclaredMethod(typeof(NOrbManager),"OnCombatSetup"),prefix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(SetUpOrbSlots)));
         h.Patch(AccessTools.DeclaredMethod(typeof(NCreature),"_Ready"),postfix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(OrbDisplay)));
         h.Patch(AccessTools.DeclaredMethod(typeof(NCombatRoom),"AddCreature"),postfix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(PetAdded)));
@@ -50,6 +53,23 @@ public static partial class LeagueNativeMatch {
     private static void RivalPlayPileVisuals(CardPile newPile,ref bool skipVisuals){
         if(!skipVisuals&&newPile.Type==PileType.Play&&Current!=null)
             skipVisuals=Fighters.Any(f=>f.Rival.PlayerCombatState?.PlayPile==newPile);
+    }
+    // 排列函数可能在入场前已内联持有者读取。保留原调用及其他模组的返回值，在使用结果前补足对手身份。
+    private static IEnumerable<CodeInstruction> ReadOrbOwner(IEnumerable<CodeInstruction> instructions){
+        var getter=AccessTools.PropertyGetter(typeof(NOrbManager),"Player");
+        var resolve=AccessTools.Method(typeof(LeagueNativeMatch),nameof(ResolveOrbOwner));
+        foreach(var instruction in instructions){
+            yield return instruction;
+            if(!instruction.Calls(getter))continue;
+            yield return new CodeInstruction(System.Reflection.Emit.OpCodes.Ldarg_0);
+            yield return new CodeInstruction(System.Reflection.Emit.OpCodes.Call,resolve);
+        }
+    }
+    private static Player? ResolveOrbOwner(Player? player,NOrbManager orbs){
+        if(player!=null)return player;
+        if(orbs.GetParent() is not NCreature node||node.OrbManager!=orbs)return null;
+        var rival=For(node.Entity)?.Rival;
+        return rival?.Creature==node.Entity?rival:null;
     }
     private static void OrbDisplay(NCreature __instance){
         if(__instance.Entity?.Monster is not LeagueOpponent monster||(monster.Fighter??Current)?.Rival is not {} r)return;

@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../SOURCE_MAP.md)
 
-源码 SHA-256：`F72E5D90F359A19EE20C880ECA4AF6A25AEE73F7269FEB54BAC5CFCDE8389BB2`。来源：[源码](../../PlayerArchive.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`5811C23A2EFEA668A81F84C20A0C00C64F1A237C2EBF6DD31FE118F3C8B86972`。来源：[源码](../../PlayerArchive.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -218,11 +218,29 @@ private static ArchiveSnapshot? _cached;
 **赋值（含属性/字段和局部值）：**
 
 
+<a id="symbol-95588e947b44"></a>
+
+## `NationalSpire.PlayerArchive.Legacy.Legacy() — static Legacy()`
+
+来源：源码第 30 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+
+**调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
+
+**调用：** 无已绑定显式调用。
+
+**字段、属性、事件及方法组引用：** 无已绑定项目引用。
+
+**调用输入与返回值使用（源码表达式，不推测运行条件）：**
+
+
+**赋值（含属性/字段和局部值）：**
+
+
 <a id="symbol-5235a8764088"></a>
 
 ## `NationalSpire.PlayerArchive.Legacy.Getter<T>(string) — private static Func<CharacterStats, T> Getter<T>(string name)`
 
-来源：源码第 32 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 34 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
@@ -242,7 +260,7 @@ private static ArchiveSnapshot? _cached;
 
 ## `NationalSpire.PlayerArchive.ModeTotals(MegaCrit.Sts2.Core.Saves.ProgressState) — private static (int Wins, int Losses) ModeTotals(ProgressState progress)`
 
-来源：源码第 36 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 38 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.PlayerArchive.Read(bool)`](PlayerArchive.cs.md#symbol-153514d4aa72)
 
@@ -262,7 +280,7 @@ private static ArchiveSnapshot? _cached;
 
 ## `NationalSpire.PlayerArchive.Standard(MegaCrit.Sts2.Core.Saves.CharacterStats) — private static (int Wins, int Losses, long Streak) Standard(CharacterStats stats)`
 
-来源：源码第 39 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 41 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.PlayerArchive.Read(bool)`](PlayerArchive.cs.md#symbol-153514d4aa72)
 
@@ -280,7 +298,7 @@ private static ArchiveSnapshot? _cached;
 
 ## `NationalSpire.PlayerArchive.Invalidate() — public static void Invalidate()`
 
-来源：源码第 44 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 46 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.CareerScreen.CareerManagement(Godot.VBoxContainer)`](CareerScreen.cs.md#symbol-b27d08d34395)；[`NationalSpire.GameBridge.CompleteHistory(MegaCrit.Sts2.Core.Runs.RunHistory)`](GameBridge.cs.md#symbol-4495455c88ce)；[`NationalSpire.MenuPatch.Postfix(MegaCrit.Sts2.Core.Nodes.Screens.MainMenu.NMainMenu)`](GameBridge.cs.md#symbol-6939e359db40)
 
@@ -299,7 +317,7 @@ private static ArchiveSnapshot? _cached;
 
 ## `NationalSpire.PlayerArchive.Read(bool) — public static ArchiveSnapshot Read(bool includeRecent = true)`
 
-来源：源码第 45 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 47 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.CareerAvatars.HomeCardVariation(NationalSpire.CareerData)`](CareerAvatars.cs.md#symbol-eb2a2d40fdf7)；[`NationalSpire.CareerAvatars.MainCharacter(NationalSpire.CareerData, string)`](CareerAvatars.cs.md#symbol-b9f8261f2cf2)；[`NationalSpire.CareerScreen.RosterMember(NationalSpire.CareerData, NationalSpire.OwnedClubState, Godot.VBoxContainer, string, string, bool)`](ClubRosterScreen.cs.md#symbol-8191d4b2f80f)；[`NationalSpire.CareerScreen.ShowArchive()`](CareerScreen.cs.md#symbol-ce008839cea8)
 
@@ -358,7 +376,7 @@ private static ArchiveSnapshot? _cached;
 
 ## `NationalSpire.PlayerArchive.CharacterName(MegaCrit.Sts2.Core.Models.ModelId) — public static string CharacterName(ModelId id)`
 
-来源：源码第 76 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 78 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.CareerScreen.ArenaCharacterName(string)`](MatchArenaScreen.cs.md#symbol-8a35d94d8045)；[`NationalSpire.CareerScreen.Matches(NationalSpire.CareerData)`](CareerScreen.cs.md#symbol-c8051d511377)；[`NationalSpire.CareerScreen.ShowArchive()`](CareerScreen.cs.md#symbol-ce008839cea8)；[`NationalSpire.Coop.CoopNativeRun.BeginRun(string, System.Collections.Generic.List<MegaCrit.Sts2.Core.Models.ActModel>, System.Collections.Generic.IReadOnlyList<MegaCrit.Sts2.Core.Models.ModifierModel>)`](Coop/CoopNativeRun.cs.md#symbol-ddd22369fd06)；[`NationalSpire.DuelRecorder.Register(MegaCrit.Sts2.Core.Entities.Players.Player, string, System.Collections.Generic.IEnumerable<MegaCrit.Sts2.Core.Models.CardModel>, bool, string?)`](DuelRecorder.cs.md#symbol-f175b873a9da)；[`NationalSpire.GameBridge.ReadPlayerHistory(MegaCrit.Sts2.Core.Runs.RunHistory, MegaCrit.Sts2.Core.Runs.RunHistoryPlayer, NationalSpire.CareerMatch?)`](GameBridge.cs.md#symbol-3b790044a598)；[`NationalSpire.GameBridge.StartMatch(NationalSpire.CareerMatch, MegaCrit.Sts2.Core.Models.CharacterModel, int)`](GameBridge.cs.md#symbol-b93ed89d4fc6)；[`NationalSpire.PlayerArchive.Read(bool)`](PlayerArchive.cs.md#symbol-153514d4aa72)；[`SelectCharacter(int)`](CareerScreen.cs.md#symbol-b819d380b8a7)
 

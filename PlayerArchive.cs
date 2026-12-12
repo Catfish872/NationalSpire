@@ -26,6 +26,8 @@ public static class PlayerArchive
 
     private static class Legacy
     {
+        // 仅在实际读取旧版战绩时绑定旧属性，避免运行时在新版分支提前初始化。
+        static Legacy() { }
         internal static readonly Func<CharacterStats, int> Wins = Getter<int>("TotalWins");
         internal static readonly Func<CharacterStats, int> Losses = Getter<int>("TotalLosses");
         internal static readonly Func<CharacterStats, long> Streak = Getter<long>("BestWinStreak");

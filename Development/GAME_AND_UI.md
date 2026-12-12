@@ -8,6 +8,14 @@
 
 排位完成后，LeagueAward 与上场对决的查看战报入口共用 RankedReport。LeagueArena 将查看战报作为文字链接放在赛果标题右侧，第二行显示对手、积分与奖金。窗口上方显示胜负、积分变化、段位与奖金，下方 DuelReportView 显示双方选手、先手、开局与终局生命。战况、牌序和牌面在同一窗口内切换，返回一次即可继续匹配。重看只读取已结算的回执。旧回执缺少战报时仍显示原有结算。镜面约战将同一份战报嵌入赛事结算页。正式赛有实际对决记录时，结算页面在详细战报标题旁提供建筑师对决战报入口；等待玩家确认失利或重赛时也能查看。结算横幅中的翻场和返回仍由 ReviewPager 负责。
 
+### 对决充能球的持有者
+
+镜面对决和建筑师对决共用 LeagueNativeMatch.Install → InstallVisuals。Bind 将敌方角色绑定到本场选手后，OrbDisplay 为缺少组件的对手创建 NOrbManager，赋给该角色的 OrbManager 并挂在其节点下，再按该选手的实际容量创建栏位。角色节点较晚就绪时由 NCreature._Ready 进入同一个 OrbDisplay。SetUpOrbSlots 避免游戏再次为已经登记的对手初始化球位。
+
+进入对决前，运行时可能已经把 NOrbManager.Player 的读取操作内联到排列函数。ReadOrbOwner 在 AddSlotAnim、AddOrbAnim、EvokeOrbAnim、TweenLayout 内每次调用该属性后追加 ResolveOrbOwner。原版或其他模组返回了持有者就沿用该结果。返回空值时，组件必须是父角色节点登记的同一个 OrbManager，且 For 找到的对决选手持有该角色，才返回对应的 Rival。其余空值保持原样。多人按各自的敌方角色查找选手。Create 仍用 LeagueOwner 处理原版创建条件。Release 调用 RemoveBattlePatches 卸载对决补丁。身份读取只影响本机显示，沿用战斗中的角色关系，无额外缓存、存档或广播。
+
+v0.115.0 隔离客户端先进入普通战斗，确认 TweenLayout 已内联读取，再从建筑师选项进入对决。双方机器人正常显示球位，玩家打出电击和双重释放，第五回合后通过前进按钮返回建筑师。另一局从镜面约战进入，结算后普通战斗正常发牌。专项牌组通过界面打出 Capacitor 和 BulkUp，组件栏位数与玩家实际容量同步，依次为 3、5、4、6、5、7，对手始终为 3。
+
 ### 对手出牌展示
 
 镜面对决和建筑师最终对决共用 LeagueDuel.Act。DisplayingTurn 标记当前行动，覆盖抽牌、求解、手动或自动打出卡牌及回合末效果。回合外出牌复用同一展示。原生 EndCardOrPotionEffect 扣减该持牌者的效果嵌套计数，EffectsEnded 在最外层效果结束时收起牌面；缺少该通知的游戏版本使用最外层 CardPlay 的 AfterCardPlayed。ShowPlayedCard 在原生 BeforeCardPlayed 通知完成后显示实际牌面，沿用原有的 0.95 秒阅读时间。等待下一张期间不计时退场。
@@ -370,6 +378,8 @@ GameBridge.StartMatch 为正式单人比赛和约会切磋共用开局入口。�
 隔离 Godot 检查覆盖始终等待、延迟完成、异常、取消、页面销毁、重复开局、继续等待、正常退出回调及恢复阶段卡住。原版 v0.111.0 的开局和资源加载接口已按程序集核对。真实玩家的第三方模组组合尚未复现；此保护修复无限黑屏期间缺少操作出口的问题，具体资源阻塞原因需结合新的加载队列诊断继续定位。 专项结果为19项断言及1项性能记录；100,000次正常监控帧处理合计3.1219毫秒，累计分配40字节（含测试计时器）。提示在1600×1000实际渲染核验，当前v0.111.0四个观察补丁安装通过；正式游戏的原生加载、真实退出及其他模组资源兼容仍待玩家复测。
 
 ### 游戏接口的多版本适配
+
+CareerAvatars.MainCharacter 查询玩家近期职业时调用 PlayerArchive.Read。SplitByMode 通过 CharacterStats.StandardStats 属性选择统计分支。属性存在时，ModeTotals 读取全部胜负，Standard 读取各职业普通模式的胜负与连胜。旧结构首次访问 Legacy 的静态字段时，显式静态构造函数确保此时才绑定 TotalWins、TotalLosses、BestWinStreak 三个旧属性。新版分支无需绑定旧属性。两条路径共用档案缓存和近期记录读取逻辑，均不写回游戏统计。v1.1.10 成品中 Legacy 已无 BeforeFieldInit 标记。已在 Windows 验证生涯赛事界面，安卓启动器内的单人生涯入口尚未实测。
 
 GameCompatibility 与 NativeLobbyApi 按当前程序集的参数、成员和回调形状选择已知接口。同一份 DLL 保留新旧调用分支，版本号只参与原有诊断与联机兼容标识。RuntimeApi.Bind 继续负责参数类型匹配，RuntimeApi.Invoke 继续填入游戏提供的可选尾部参数默认值。单人预检查与实际调用共用 GameCompatibility.SingleplayerStart；多人 CoopCompatibility.Check 与 CoopSteamRunPlatform.BeginNew 共用 NativeLobbyApi.MultiplayerStart。
 

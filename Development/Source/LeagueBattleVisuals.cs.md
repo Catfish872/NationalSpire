@@ -2,7 +2,7 @@
 
 [返回文件依赖索引](../SOURCE_MAP.md)
 
-源码 SHA-256：`2C289019731974F58FF8DDDAE555E970BD71C7F2F65C688F06FBD1B8275A6E13`。来源：[源码](../../LeagueBattleVisuals.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
+源码 SHA-256：`88A4FC7A3B107CC1BF7DF978493AAAE0F3D28AE96632E9C5CCF0A03DFB5945FE`。来源：[源码](../../LeagueBattleVisuals.cs)。匿名函数计入所属成员，局部函数单列；静态调用没有表达执行条件和先后次序。属性可能有副作用。
 
 ## 类型与字段
 
@@ -29,7 +29,7 @@ private Tween? _motion,_fade;
 
 **调用者：** [`NationalSpire.LeagueNativeMatch.Install()`](LeagueNativeMatch.cs.md#symbol-8277ecd62500)
 
-**调用：** [`Owner(System.Type, string)`](LeagueBattleVisuals.cs.md#symbol-6e8e402f0aa1)；`HarmonyLib.AccessTools.DeclaredMethod(System.Type, string, System.Type[], System.Type[])`；`HarmonyLib.Harmony.Patch(System.Reflection.MethodBase, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod)`；`HarmonyLib.HarmonyMethod.HarmonyMethod(System.Type, string, System.Type[])`；`System.Reflection.MethodInfo.CreateDelegate<T>()`
+**调用：** [`Owner(System.Type, string)`](LeagueBattleVisuals.cs.md#symbol-6e8e402f0aa1)；`HarmonyLib.AccessTools.DeclaredMethod(System.Type, string, System.Type[], System.Type[])`；`HarmonyLib.AccessTools.GetDeclaredMethods(System.Type)`；`HarmonyLib.Harmony.Patch(System.Reflection.MethodBase, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod)`；`HarmonyLib.HarmonyMethod.HarmonyMethod(System.Type, string, System.Type[])`；`System.Reflection.MethodInfo.CreateDelegate<T>()`
 
 **字段、属性、事件及方法组引用：** `NationalSpire.LeagueNativeMatch._sizePet`；`Owner(System.Type, string)`
 
@@ -45,6 +45,7 @@ private Tween? _motion,_fade;
 - `HarmonyLib.AccessTools.DeclaredMethod(System.Type, string, System.Type[], System.Type[])`；输入表达式：`AccessTools.DeclaredMethod(typeof(NCreature),"ScaleAndPositionOsty")`；返回值紧邻使用处：`BinaryExpressionSyntax: AccessTools.DeclaredMethod(typeof(NCreature),"ScaleAndPositionOsty")??AccessTools.DeclaredMethod(typeof(NCreature),"OstyScaleToSize")`
 - `HarmonyLib.AccessTools.DeclaredMethod(System.Type, string, System.Type[], System.Type[])`；输入表达式：`AccessTools.DeclaredMethod(typeof(NCreature),nameof(NCreature.SetAnimationTrigger))`；返回值紧邻使用处：`ArgumentSyntax: AccessTools.DeclaredMethod(typeof(NCreature),nameof(NCreature.SetAnimationTrigger))`
 - `HarmonyLib.AccessTools.DeclaredMethod(System.Type, string, System.Type[], System.Type[])`；输入表达式：`AccessTools.DeclaredMethod(typeof(NOrbManager),"OnCombatSetup")`；返回值紧邻使用处：`ArgumentSyntax: AccessTools.DeclaredMethod(typeof(NOrbManager),"OnCombatSetup")`
+- `HarmonyLib.AccessTools.GetDeclaredMethods(System.Type)`；输入表达式：`AccessTools.GetDeclaredMethods(typeof(NOrbManager))`；返回值紧邻使用处：`ForEachStatementSyntax: foreach(var method in AccessTools.GetDeclaredMethods(typeof(NOrbManager)))              if(method.Name is "AddSlotAnim" or "AddOrbAnim" or "EvokeOrbAnim" or "TweenLayout")                  h.Patch(method,transpiler:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(ReadOrbOwner)));`
 - `HarmonyLib.Harmony.Patch(System.Reflection.MethodBase, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod)`；输入表达式：`h.Patch(AccessTools.DeclaredMethod(typeof(CardPileCmd),nameof(CardPileCmd.Add),[typeof(IEnumerable<CardModel>),typeof(CardPile),typeof(CardPilePosition),typeof(AbstractModel),typeof(bool),typeof(bool)]),prefix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(RivalPlayPileVisuals)))`；返回值紧邻使用处：`ExpressionStatementSyntax: h.Patch(AccessTools.DeclaredMethod(typeof(CardPileCmd),nameof(CardPileCmd.Add),[typeof(IEnumerable<CardModel>),typeof(CardPile),typeof(CardPilePosition),typeof(AbstractModel),typeof(bool),typeof(bool)]),prefix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(RivalPlayPileVisuals)));`
 - `HarmonyLib.Harmony.Patch(System.Reflection.MethodBase, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod)`；输入表达式：`h.Patch(AccessTools.DeclaredMethod(typeof(MegaCrit.Sts2.Core.Hooks.Hook),"AfterCardPlayed"),postfix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(EndExtraPlay)))`；返回值紧邻使用处：`ExpressionStatementSyntax: h.Patch(AccessTools.DeclaredMethod(typeof(MegaCrit.Sts2.Core.Hooks.Hook),"AfterCardPlayed"),postfix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(EndExtraPlay)));`
 - `HarmonyLib.Harmony.Patch(System.Reflection.MethodBase, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod)`；输入表达式：`h.Patch(AccessTools.DeclaredMethod(typeof(MegaCrit.Sts2.Core.Hooks.Hook),"BeforeCardPlayed"),postfix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(ShowPlayedCard)))`；返回值紧邻使用处：`ExpressionStatementSyntax: h.Patch(AccessTools.DeclaredMethod(typeof(MegaCrit.Sts2.Core.Hooks.Hook),"BeforeCardPlayed"),postfix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(ShowPlayedCard)));`
@@ -53,6 +54,7 @@ private Tween? _motion,_fade;
 - `HarmonyLib.Harmony.Patch(System.Reflection.MethodBase, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod)`；输入表达式：`h.Patch(AccessTools.DeclaredMethod(typeof(NCreature),nameof(NCreature.SetAnimationTrigger)),              prefix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(BeginRoleAnimation)){priority=Priority.First},              finalizer:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(EndRoleAnimation)){priority=Priority.Last})`；返回值紧邻使用处：`ExpressionStatementSyntax: h.Patch(AccessTools.DeclaredMethod(typeof(NCreature),nameof(NCreature.SetAnimationTrigger)),              prefix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(BeginRoleAnimation)){priority=Priority.First},              finalizer:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(EndRoleAnimation)){priority=Priority.Last});`
 - `HarmonyLib.Harmony.Patch(System.Reflection.MethodBase, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod)`；输入表达式：`h.Patch(AccessTools.DeclaredMethod(typeof(NOrbManager),"OnCombatSetup"),prefix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(SetUpOrbSlots)))`；返回值紧邻使用处：`ExpressionStatementSyntax: h.Patch(AccessTools.DeclaredMethod(typeof(NOrbManager),"OnCombatSetup"),prefix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(SetUpOrbSlots)));`
 - `HarmonyLib.Harmony.Patch(System.Reflection.MethodBase, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod)`；输入表达式：`h.Patch(endEffects,postfix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(EffectsEnded)))`；返回值紧邻使用处：`ExpressionStatementSyntax: h.Patch(endEffects,postfix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(EffectsEnded)));`
+- `HarmonyLib.Harmony.Patch(System.Reflection.MethodBase, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod)`；输入表达式：`h.Patch(method,transpiler:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(ReadOrbOwner)))`；返回值紧邻使用处：`ExpressionStatementSyntax: h.Patch(method,transpiler:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(ReadOrbOwner)));`
 - `HarmonyLib.Harmony.Patch(System.Reflection.MethodBase, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod, HarmonyLib.HarmonyMethod)`；输入表达式：`h.Patch(size,postfix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(PetGrew)))`；返回值紧邻使用处：`ExpressionStatementSyntax: h.Patch(size,postfix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(PetGrew)));`
 - `HarmonyLib.HarmonyMethod.HarmonyMethod(System.Type, string, System.Type[])`；输入表达式：`new HarmonyMethod(typeof(LeagueNativeMatch),nameof(BeginRoleAnimation)){priority=Priority.First}`；返回值紧邻使用处：`ArgumentSyntax: prefix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(BeginRoleAnimation)){priority=Priority.First}`
 - `HarmonyLib.HarmonyMethod.HarmonyMethod(System.Type, string, System.Type[])`；输入表达式：`new HarmonyMethod(typeof(LeagueNativeMatch),nameof(EffectsEnded))`；返回值紧邻使用处：`ArgumentSyntax: postfix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(EffectsEnded))`
@@ -61,12 +63,12 @@ private Tween? _motion,_fade;
 - `HarmonyLib.HarmonyMethod.HarmonyMethod(System.Type, string, System.Type[])`；输入表达式：`new HarmonyMethod(typeof(LeagueNativeMatch),nameof(OrbDisplay))`；返回值紧邻使用处：`ArgumentSyntax: postfix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(OrbDisplay))`
 - `HarmonyLib.HarmonyMethod.HarmonyMethod(System.Type, string, System.Type[])`；输入表达式：`new HarmonyMethod(typeof(LeagueNativeMatch),nameof(PetAdded))`；返回值紧邻使用处：`ArgumentSyntax: postfix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(PetAdded))`
 - `HarmonyLib.HarmonyMethod.HarmonyMethod(System.Type, string, System.Type[])`；输入表达式：`new HarmonyMethod(typeof(LeagueNativeMatch),nameof(PetGrew))`；返回值紧邻使用处：`ArgumentSyntax: postfix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(PetGrew))`
+- `HarmonyLib.HarmonyMethod.HarmonyMethod(System.Type, string, System.Type[])`；输入表达式：`new HarmonyMethod(typeof(LeagueNativeMatch),nameof(ReadOrbOwner))`；返回值紧邻使用处：`ArgumentSyntax: transpiler:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(ReadOrbOwner))`
 - `HarmonyLib.HarmonyMethod.HarmonyMethod(System.Type, string, System.Type[])`；输入表达式：`new HarmonyMethod(typeof(LeagueNativeMatch),nameof(RivalPlayPileVisuals))`；返回值紧邻使用处：`ArgumentSyntax: prefix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(RivalPlayPileVisuals))`
 - `HarmonyLib.HarmonyMethod.HarmonyMethod(System.Type, string, System.Type[])`；输入表达式：`new HarmonyMethod(typeof(LeagueNativeMatch),nameof(SetUpOrbSlots))`；返回值紧邻使用处：`ArgumentSyntax: prefix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(SetUpOrbSlots))`
 - `HarmonyLib.HarmonyMethod.HarmonyMethod(System.Type, string, System.Type[])`；输入表达式：`new HarmonyMethod(typeof(LeagueNativeMatch),nameof(ShowPlayedCard))`；返回值紧邻使用处：`ArgumentSyntax: postfix:new HarmonyMethod(typeof(LeagueNativeMatch),nameof(ShowPlayedCard))`
 - `Owner(System.Type, string)`；输入表达式：`Owner(typeof(NCombatRoom),"AddCreature")`；返回值紧邻使用处：`ExpressionStatementSyntax: Owner(typeof(NCombatRoom),"AddCreature");`
 - `Owner(System.Type, string)`；输入表达式：`Owner(typeof(NOrbManager),"Create")`；返回值紧邻使用处：`ExpressionStatementSyntax: Owner(typeof(NOrbManager),"Create");`
-- `Owner(System.Type, string)`；输入表达式：`Owner(typeof(NOrbManager),"get_Player")`；返回值紧邻使用处：`ExpressionStatementSyntax: Owner(typeof(NOrbManager),"get_Player");`
 - `System.Reflection.MethodInfo.CreateDelegate<T>()`；输入表达式：`size.CreateDelegate<Action<NCreature,float,double>>()`；返回值紧邻使用处：`AssignmentExpressionSyntax: _sizePet=size.CreateDelegate<Action<NCreature,float,double>>()`
 
 **赋值（含属性/字段和局部值）：**
@@ -100,7 +102,7 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueNativeMatch.BeginRoleAnimation(MegaCrit.Sts2.Core.Nodes.Combat.NCreature, out MegaCrit.Sts2.Core.Entities.Creatures.Creature?) — private static void BeginRoleAnimation(NCreature __instance,out Creature? __state)`
 
-来源：源码第 38 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 41 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
@@ -123,7 +125,7 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueNativeMatch.EndRoleAnimation(MegaCrit.Sts2.Core.Nodes.Combat.NCreature, MegaCrit.Sts2.Core.Entities.Creatures.Creature?) — private static void EndRoleAnimation(NCreature __instance,Creature? __state)`
 
-来源：源码第 46 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 49 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
@@ -142,7 +144,7 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueNativeMatch.RivalPlayPileVisuals(MegaCrit.Sts2.Core.Entities.Cards.CardPile, ref bool) — private static void RivalPlayPileVisuals(CardPile newPile,ref bool skipVisuals)`
 
-来源：源码第 50 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 53 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
@@ -158,11 +160,54 @@ private Tween? _motion,_fade;
 
 - `skipVisuals` = `Fighters.Any(f=>f.Rival.PlayerCombatState?.PlayPile==newPile)`
 
+<a id="symbol-4919c91b69ab"></a>
+
+## `NationalSpire.LeagueNativeMatch.ReadOrbOwner(System.Collections.Generic.IEnumerable<HarmonyLib.CodeInstruction>) — private static IEnumerable<CodeInstruction> ReadOrbOwner(IEnumerable<CodeInstruction> instructions)`
+
+来源：源码第 58 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+
+**调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
+
+**调用：** `HarmonyLib.AccessTools.Method(System.Type, string, System.Type[], System.Type[])`；`HarmonyLib.AccessTools.PropertyGetter(System.Type, string)`；`HarmonyLib.CodeInstruction.Calls(System.Reflection.MethodInfo)`；`HarmonyLib.CodeInstruction.CodeInstruction(System.Reflection.Emit.OpCode, object)`
+
+**字段、属性、事件及方法组引用：** 无已绑定项目引用。
+
+**调用输入与返回值使用（源码表达式，不推测运行条件）：**
+
+- `HarmonyLib.AccessTools.Method(System.Type, string, System.Type[], System.Type[])`；输入表达式：`AccessTools.Method(typeof(LeagueNativeMatch),nameof(ResolveOrbOwner))`；返回值紧邻使用处：`EqualsValueClauseSyntax: =AccessTools.Method(typeof(LeagueNativeMatch),nameof(ResolveOrbOwner))`
+- `HarmonyLib.AccessTools.PropertyGetter(System.Type, string)`；输入表达式：`AccessTools.PropertyGetter(typeof(NOrbManager),"Player")`；返回值紧邻使用处：`EqualsValueClauseSyntax: =AccessTools.PropertyGetter(typeof(NOrbManager),"Player")`
+- `HarmonyLib.CodeInstruction.Calls(System.Reflection.MethodInfo)`；输入表达式：`instruction.Calls(getter)`；返回值紧邻使用处：`PrefixUnaryExpressionSyntax: !instruction.Calls(getter)`
+- `HarmonyLib.CodeInstruction.CodeInstruction(System.Reflection.Emit.OpCode, object)`；输入表达式：`new CodeInstruction(System.Reflection.Emit.OpCodes.Call,resolve)`；返回值紧邻使用处：`YieldStatementSyntax: yield return new CodeInstruction(System.Reflection.Emit.OpCodes.Call,resolve);`
+- `HarmonyLib.CodeInstruction.CodeInstruction(System.Reflection.Emit.OpCode, object)`；输入表达式：`new CodeInstruction(System.Reflection.Emit.OpCodes.Ldarg_0)`；返回值紧邻使用处：`YieldStatementSyntax: yield return new CodeInstruction(System.Reflection.Emit.OpCodes.Ldarg_0);`
+
+**赋值（含属性/字段和局部值）：**
+
+
+<a id="symbol-55ad57332102"></a>
+
+## `NationalSpire.LeagueNativeMatch.ResolveOrbOwner(MegaCrit.Sts2.Core.Entities.Players.Player?, MegaCrit.Sts2.Core.Nodes.Orbs.NOrbManager) — private static Player? ResolveOrbOwner(Player? player,NOrbManager orbs)`
+
+来源：源码第 68 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+
+**调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
+
+**调用：** [`NationalSpire.LeagueNativeMatch.For(MegaCrit.Sts2.Core.Entities.Creatures.Creature?)`](ArchitectFinal.cs.md#symbol-943fdb98d018)；`Godot.Node.GetParent()`
+
+**字段、属性、事件及方法组引用：** `NationalSpire.LeagueDuel.Rival`；`NationalSpire.LeagueNativeMatch.For(MegaCrit.Sts2.Core.Entities.Creatures.Creature?)`
+
+**调用输入与返回值使用（源码表达式，不推测运行条件）：**
+
+- `Godot.Node.GetParent()`；输入表达式：`orbs.GetParent()`；返回值紧邻使用处：`IsPatternExpressionSyntax: orbs.GetParent() is not NCreature node`
+- `NationalSpire.LeagueNativeMatch.For(MegaCrit.Sts2.Core.Entities.Creatures.Creature?)`；输入表达式：`For(node.Entity)`；返回值紧邻使用处：`ConditionalAccessExpressionSyntax: For(node.Entity)?.Rival`
+
+**赋值（含属性/字段和局部值）：**
+
+
 <a id="symbol-088a8c52e9b8"></a>
 
 ## `NationalSpire.LeagueNativeMatch.OrbDisplay(MegaCrit.Sts2.Core.Nodes.Combat.NCreature) — private static void OrbDisplay(NCreature __instance)`
 
-来源：源码第 54 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 74 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.LeagueNativeMatch.Bind(NationalSpire.LeagueOpponent)`](LeagueNativeMatch.cs.md#symbol-f78a44bdbc8e)；[`NationalSpire.LeagueNativeMatch.First(NationalSpire.LeagueOpponent)`](LeagueNativeMatch.cs.md#symbol-2e5d42d12c6a)
 
@@ -190,7 +235,7 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueNativeMatch.SetUpOrbSlots(MegaCrit.Sts2.Core.Nodes.Orbs.NOrbManager) — private static bool SetUpOrbSlots(NOrbManager __instance)`
 
-来源：源码第 63 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 83 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
@@ -210,7 +255,7 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueNativeMatch.PetAdded(MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom, MegaCrit.Sts2.Core.Entities.Creatures.Creature) — private static void PetAdded(NCombatRoom __instance,Creature creature)`
 
-来源：源码第 64 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 84 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
@@ -239,7 +284,7 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueNativeMatch.PetGrew(MegaCrit.Sts2.Core.Nodes.Combat.NCreature) — private static void PetGrew(NCreature __instance)`
 
-来源：源码第 69 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 89 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
@@ -262,7 +307,7 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueNativeMatch.ShowPlayedCard(MegaCrit.Sts2.Core.Entities.Cards.CardPlay, ref System.Threading.Tasks.Task) — private static void ShowPlayedCard(CardPlay cardPlay,ref Task __result)`
 
-来源：源码第 73 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 93 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
@@ -283,7 +328,7 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueNativeMatch.EffectsEnded(MegaCrit.Sts2.Core.Combat.CombatManager, MegaCrit.Sts2.Core.Entities.Players.Player) — private static void EffectsEnded(CombatManager __instance,MegaCrit.Sts2.Core.Entities.Players.Player player)`
 
-来源：源码第 77 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 97 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
@@ -304,11 +349,11 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueNativeMatch.EndExtraPlay(MegaCrit.Sts2.Core.Entities.Cards.CardPlay, ref System.Threading.Tasks.Task) — private static void EndExtraPlay(CardPlay cardPlay,ref Task __result)`
 
-来源：源码第 80 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 100 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
-**调用：** [`Finish(System.Threading.Tasks.Task)`](LeagueBattleVisuals.cs.md#symbol-2cc0e5ffd415)；[`NationalSpire.LeagueNativeMatch.For(MegaCrit.Sts2.Core.Entities.Players.Player?)`](ArchitectFinal.cs.md#symbol-dfa68774ae32)；`Godot.Node.GetNodeOrNull<T>(Godot.NodePath)`
+**调用：** [`Finish(System.Threading.Tasks.Task)`](LeagueBattleVisuals.cs.md#symbol-a4e80e8f7249)；[`NationalSpire.LeagueNativeMatch.For(MegaCrit.Sts2.Core.Entities.Players.Player?)`](ArchitectFinal.cs.md#symbol-dfa68774ae32)；`Godot.Node.GetNodeOrNull<T>(Godot.NodePath)`
 
 **字段、属性、事件及方法组引用：** `Finish(System.Threading.Tasks.Task)`；`NationalSpire.LeagueDuel.DisplayingTurn`；`NationalSpire.LeagueNativeMatch.For(MegaCrit.Sts2.Core.Entities.Players.Player?)`；`NationalSpire.LeagueNativeMatch.PlayGalleryPath`；`NationalSpire.LeagueRivalPlays.ExtraPlay`
 
@@ -322,11 +367,11 @@ private Tween? _motion,_fade;
 
 - `__result` = `Finish(__result)`
 
-<a id="symbol-2cc0e5ffd415"></a>
+<a id="symbol-a4e80e8f7249"></a>
 
 ## `Finish(System.Threading.Tasks.Task) — async Task Finish(Task effects)`
 
-来源：源码第 83 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 103 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.LeagueNativeMatch.EndExtraPlay(MegaCrit.Sts2.Core.Entities.Cards.CardPlay, ref System.Threading.Tasks.Task)`](LeagueBattleVisuals.cs.md#symbol-9f371d65a62b)
 
@@ -346,7 +391,7 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueNativeMatch.EndPlayDisplay(NationalSpire.LeagueDuel) — internal static void EndPlayDisplay(LeagueDuel duel)`
 
-来源：源码第 86 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 106 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.LeagueDuel.Act()`](LeagueDuel.cs.md#symbol-0b7f3276ecd9)；[`NationalSpire.LeagueNativeMatch.EffectsEnded(MegaCrit.Sts2.Core.Combat.CombatManager, MegaCrit.Sts2.Core.Entities.Players.Player)`](LeagueBattleVisuals.cs.md#symbol-421e23a3b0e9)
 
@@ -366,7 +411,7 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueNativeMatch.RevealBeforePlay(System.Threading.Tasks.Task, MegaCrit.Sts2.Core.Entities.Cards.CardPlay, NationalSpire.LeagueDuel) — private static async Task RevealBeforePlay(Task before,CardPlay play,LeagueDuel duel)`
 
-来源：源码第 87 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 107 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.LeagueNativeMatch.ShowPlayedCard(MegaCrit.Sts2.Core.Entities.Cards.CardPlay, ref System.Threading.Tasks.Task)`](LeagueBattleVisuals.cs.md#symbol-21d742c9c5dc)
 
@@ -407,7 +452,7 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueRivalPlays.ExtraPlay — internal CardPlay? ExtraPlay`
 
-来源：源码第 109 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 129 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
@@ -425,7 +470,7 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueRivalPlays._Ready() — public override void _Ready()`
 
-来源：源码第 111 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 131 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** 未发现已绑定直接调用；仍需检查方法组、事件、反射和游戏入口。
 
@@ -457,7 +502,7 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueRivalPlays.RemoveFace(MegaCrit.Sts2.Core.Nodes.Cards.NCard?) — private static void RemoveFace(NCard? face)`
 
-来源：源码第 118 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 138 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.LeagueRivalPlays.ClearPlays()`](LeagueBattleVisuals.cs.md#symbol-bf7baad6be1b)；[`NationalSpire.LeagueRivalPlays.Reveal(NationalSpire.LeagueDuel, MegaCrit.Sts2.Core.Entities.Cards.CardPlay, Godot.Vector2)`](LeagueBattleVisuals.cs.md#symbol-70b2b233fa10)
 
@@ -479,7 +524,7 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueRivalPlays.ClearPlays() — private void ClearPlays()`
 
-来源：源码第 119 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 139 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.LeagueRivalPlays.Reveal(NationalSpire.LeagueDuel, MegaCrit.Sts2.Core.Entities.Cards.CardPlay, Godot.Vector2)`](LeagueBattleVisuals.cs.md#symbol-70b2b233fa10)
 
@@ -504,9 +549,9 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueRivalPlays.End(NationalSpire.LeagueDuel) — internal void End(LeagueDuel owner)`
 
-来源：源码第 122 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 142 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
-**调用者：** [`Finish(System.Threading.Tasks.Task)`](LeagueBattleVisuals.cs.md#symbol-2cc0e5ffd415)；[`NationalSpire.LeagueNativeMatch.EndPlayDisplay(NationalSpire.LeagueDuel)`](LeagueBattleVisuals.cs.md#symbol-03abaa848946)
+**调用者：** [`Finish(System.Threading.Tasks.Task)`](LeagueBattleVisuals.cs.md#symbol-a4e80e8f7249)；[`NationalSpire.LeagueNativeMatch.EndPlayDisplay(NationalSpire.LeagueDuel)`](LeagueBattleVisuals.cs.md#symbol-03abaa848946)
 
 **调用：** `Godot.Callable.From(System.Action)`；`Godot.Node.CreateTween()`；`Godot.Tween.TweenCallback(Godot.Callable)`；`Godot.Tween.TweenProperty(Godot.GodotObject, Godot.NodePath, Godot.Variant, double)`
 
@@ -529,7 +574,7 @@ private Tween? _motion,_fade;
 
 ## `NationalSpire.LeagueRivalPlays.Reveal(NationalSpire.LeagueDuel, MegaCrit.Sts2.Core.Entities.Cards.CardPlay, Godot.Vector2) — internal void Reveal(LeagueDuel owner,CardPlay play,Vector2 start)`
 
-来源：源码第 127 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
+来源：源码第 147 行。签名列出参数、默认值和返回类型。输出业务用途见流程文档。
 
 **调用者：** [`NationalSpire.LeagueNativeMatch.RevealBeforePlay(System.Threading.Tasks.Task, MegaCrit.Sts2.Core.Entities.Cards.CardPlay, NationalSpire.LeagueDuel)`](LeagueBattleVisuals.cs.md#symbol-c3a8ead47ec7)
 
