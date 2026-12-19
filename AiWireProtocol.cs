@@ -1,5 +1,6 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text;
 
 namespace NationalSpire;
 
@@ -95,7 +96,7 @@ internal sealed class AiWireProtocol
     internal string Decode(string response, bool normalizeFields = true, string? expectedArray = null)
     {
         var node = ReadBody(response, normalizeFields, expectedArray);
-        if (normalizeFields) NormalizeFields(node);
+        if (normalizeFields) NormalizeFields(node, null, expectedArray);
         Rewrite(node, _decode); return node.ToJsonString(Json);
     }
     private static JsonNode ReadBody(string response, bool extract, string? expectedArray)
@@ -104,18 +105,27 @@ internal sealed class AiWireProtocol
         {
             var direct = JsonNode.Parse(response);
             if (direct is not JsonObject) throw new InvalidDataException("模型正文需要是 JSON 对象");
-            if (expectedArray != null && !HasRows(direct, expectedArray, false))
+            if (expectedArray != null && !HasRows(direct, expectedArray, false, extract))
                 throw new InvalidDataException("模型正文缺少 " + expectedArray + " 数组");
             return direct;
         }
         catch (JsonException) when (extract) { }
 
         response = UnwrapLeadingBlocks(response);
+        // 先按原规则选完正文。可修复的草稿不能与原本能解析的终稿竞争。
+        return ExtractBody(response, expectedArray, repair: false)
+            ?? ExtractBody(response, expectedArray, repair: true)
+            ?? throw new InvalidDataException("模型返回内容中没有符合本次请求的完整 JSON 正文");
+    }
 
+    private static JsonNode? ExtractBody(string response, string? expectedArray, bool repair)
+    {
         // 按 JSON 的括号、字符串及转义规则识别完整片段，不依赖思考标签或代码围栏名称。
         // 不从未闭合对象中提取子对象，避免把截断的整批结果当作完整结果。
         JsonNode? selected = null;
         int start = -1; bool quoted = false, escaped = false;
+        StringBuilder? corrected = null;
+        int copyFrom = 0;
         var brackets = new Stack<char>();
         for (int index = 0; index < response.Length; index++)
         {
@@ -123,13 +133,21 @@ internal sealed class AiWireProtocol
             if (start < 0)
             {
                 if (c is not ('{' or '[')) continue;
-                start = index; brackets.Push(c); quoted = escaped = false; continue;
+                start = copyFrom = index; corrected = null;
+                brackets.Push(c); quoted = escaped = false; continue;
             }
             if (quoted)
             {
                 if (escaped) escaped = false;
                 else if (c == '\\') escaped = true;
                 else if (c == '"') quoted = false;
+                else if (repair && c < ' ')
+                {
+                    // 仅转义字符串里的原始控制字符，保留分段和已有转义。
+                    corrected ??= new StringBuilder();
+                    corrected.Append(response, copyFrom, index - copyFrom).Append("\\u").Append(((int)c).ToString("X4"));
+                    copyFrom = index + 1;
+                }
                 continue;
             }
             if (c == '"') { quoted = true; continue; }
@@ -140,17 +158,20 @@ internal sealed class AiWireProtocol
             brackets.Pop();
             if (brackets.Count > 0) continue;
             JsonNode? candidate = null;
-            try { candidate = JsonNode.Parse(response[start..(index + 1)]); } catch (JsonException) { }
+            string fragment = corrected == null ? response[start..(index + 1)]
+                : corrected.Append(response, copyFrom, index + 1 - copyFrom).ToString();
+            try { candidate = JsonNode.Parse(fragment, documentOptions: new() { AllowTrailingCommas = repair }); }
+            catch (JsonException) { }
             start = -1;
             if (candidate is not JsonObject) continue;
-            bool matches = expectedArray != null ? HasRows(candidate, expectedArray, true)
-                : new[] { "posts", "reactions", "slides", "profiles" }.Any(key => HasRows(candidate, key, true));
+            bool matches = expectedArray != null ? HasRows(candidate, expectedArray, true, repair)
+                : new[] { "posts", "reactions", "slides", "profiles" }.Any(key => HasRows(candidate, key, true, repair));
             if (!matches) continue;
             if (selected != null) throw new InvalidDataException("模型返回了多份符合要求的 JSON，无法确定最终正文");
             selected = candidate;
         }
         if (start >= 0) throw new InvalidDataException("模型返回的 JSON 片段未完整结束");
-        return selected ?? throw new InvalidDataException("模型返回内容中没有符合本次请求的完整 JSON 正文");
+        return selected;
     }
     private static string UnwrapLeadingBlocks(string response)
     {
@@ -193,28 +214,60 @@ internal sealed class AiWireProtocol
         }
         return text;
     }
-    private static bool HasRows(JsonNode node, string name, bool requireRows)
-        => node.AsObject().Any(p => p.Key.Equals(name, StringComparison.OrdinalIgnoreCase)
-            && p.Value is JsonArray rows && (!requireRows || rows.Count > 0));
-    private static void NormalizeFields(JsonNode node)
+    private static bool HasRows(JsonNode node, string name, bool requireRows, bool repair)
+    {
+        var obj = node.AsObject();
+        if (obj.Any(p => p.Key.Equals(name, StringComparison.OrdinalIgnoreCase)
+            && p.Value is JsonArray rows && (!requireRows || rows.Count > 0))) return true;
+        return repair && UniqueSpacedKey(obj, name) is string key
+            && obj[key] is JsonArray recovered && (!requireRows || recovered.Count > 0);
+    }
+
+    // 标准字段（含大小写变体）优先；带空白的别名有多个时交给原有的缺字段检查。
+    private static string? UniqueSpacedKey(JsonObject obj, string name)
+    {
+        string? found = null;
+        foreach (var pair in obj)
+        {
+            var trimmed = pair.Key.AsSpan().Trim();
+            if (!trimmed.Equals(name, StringComparison.OrdinalIgnoreCase)) continue;
+            if (trimmed.Length == pair.Key.Length || found != null) return null;
+            found = pair.Key;
+        }
+        return found;
+    }
+    private static bool RequiredField(string? section, string name, string? expectedArray) => section switch
+    {
+        null => expectedArray == null ? name is "posts" or "reactions" or "slides" or "profiles" : name == expectedArray,
+        "posts" => name is "id" or "title" or "body" or "replies",
+        "reactions" => name is "postId" or "replies",
+        "replies" => name is "id" or "authorId" or "parentId" or "body",
+        "slides" => name is "id" or "title" or "body",
+        "profiles" => name is "id" or "body",
+        _ => false
+    };
+
+    private static void NormalizeFields(JsonNode node, string? section, string? expectedArray)
     {
         if (node is JsonObject obj)
             foreach (string key in obj.Select(p => p.Key).ToArray())
             {
-                string canonical = key.ToLowerInvariant() switch
+                string trimmed = key.Trim();
+                string canonical = trimmed.ToLowerInvariant() switch
                 {
                     "profiles" => "profiles", "slides" => "slides", "posts" => "posts", "reactions" => "reactions", "replies" => "replies", "id" => "id", "postid" => "postId",
                     "authorid" => "authorId", "parentid" => "parentId", "body" => "body", "title" => "title", _ => key
                 };
                 var value = obj[key];
-                if (canonical != key)
+                if (canonical != key && (trimmed == key ||
+                    RequiredField(section, canonical, expectedArray) && UniqueSpacedKey(obj, canonical) == key))
                 {
                     if (obj.ContainsKey(canonical)) throw new InvalidDataException("返回字段重复");
                     obj.Remove(key); obj[canonical] = value;
                 }
-                if (value != null) NormalizeFields(value);
+                if (value != null) NormalizeFields(value, canonical, expectedArray);
             }
-        else if (node is JsonArray array) foreach (var value in array) if (value != null) NormalizeFields(value);
+        else if (node is JsonArray array) foreach (var value in array) if (value != null) NormalizeFields(value, section, expectedArray);
     }
     private static void Rewrite(JsonNode node, Dictionary<string, string> map, bool identifiers = false, CareerData? calendar = null)
     {

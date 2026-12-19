@@ -58,6 +58,7 @@ public sealed partial class CoopCoordinator : IDisposable
             CircuitPeople.Replenish(World.World);
             if (World.World.Esports.Competitions.Any(c => c.Season == World.World.Season && c.Modern)) CircuitWorld.EnsureOpenEvents(World.World);
             EsportsWorld.ClearInvalidRegistrations(World.World);
+            CircuitWorld.RestoreTeamEntries(World.World);
             EsportsWorld.RefreshLeagueMatches(World.World);
             PlayerIdentity.Ensure(World.World);
             PersonalityLibrary.EnsureAll(World.World);

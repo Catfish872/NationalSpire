@@ -283,6 +283,9 @@ public static class CircuitWorld
             {
                 cup.Teams.Add(team.PersonId);
                 var roster = league.Rosters[team.PersonId].ToList();
+                // 旧档可能已结束联赛但尚未抽签。只修正新杯赛的名单副本。
+                if (league.Cooperative && league.PlayerEntered && league.EntrantClubs.GetValueOrDefault("player") == team.PersonId
+                    && LegacyHumanRoster(d, roster)) roster[0] = "player";
                 for (int i = 0; i < roster.Count; i++)
                     if (d.DeletedPeople.ContainsKey(roster[i]) && d.People.Where(p => p.ClubId == team.PersonId && EsportsWorld.IsProfessional(p) && !roster.Contains(p.Id))
                         .OrderByDescending(p => p.Rating).FirstOrDefault() is { } replacement) roster[i] = replacement.Id;
@@ -361,9 +364,50 @@ public static class CircuitWorld
         foreach (var c in d.Esports.Competitions.Where(c => c.Season == d.Season && c.Cooperative && c.TeamEvent && !c.Finished))
         foreach (string team in c.Rosters.Where(pair => pair.Value.Contains("player")).Select(pair => pair.Key).ToList())
         {
-            c.Rosters[team] = active.ToList();
+            // 合作赛用首位标识整支队伍，实际出场者由 MatchHumanIds 和每场的 Participants 保存。
+            c.Rosters[team] = OwnedClubSchedule.OfficialRoster(d);
             foreach (string id in c.Rosters[team])
             { c.EntrantCountries[id] = EsportsWorld.CountryOf(d, id); c.EntrantClubs[id] = EsportsWorld.ClubOf(d, id); }
+        }
+    }
+    private static bool LegacyHumanRoster(CareerData d, List<string> roster) =>
+        roster.Count >= 2 && d.HumanIds.Contains(roster[0]) && d.HumanIds.Contains(roster[1]);
+
+    // 旧版将整队的参赛编号换成了第一名真人的编号。仅恢复仍有待赛对阵的原席位。
+    internal static void RestoreTeamEntries(CareerData d)
+    {
+        var league = EsportsWorld.PlayerLeague(d);
+        foreach (var c in d.Esports.Competitions.Where(c => c.Season == d.Season && c.Modern && c.Cooperative && c.TeamEvent && !c.Finished))
+        {
+            string? team = c.Kind switch
+            {
+                "continental" when league is { PlayerEntered: true } => league.EntrantClubs.GetValueOrDefault("player"),
+                "league" when c.PlayerEntered => c.EntrantClubs.GetValueOrDefault("player"),
+                "worldcup" when c.PlayerEntered => c.EntrantCountries.GetValueOrDefault("player"),
+                _ => null
+            };
+            if (team == null || !c.Rosters.TryGetValue(team, out var roster) || !LegacyHumanRoster(d, roster)) continue;
+            string former = roster[0];
+            int slot = c.Entrants.IndexOf(former);
+            if (!c.PlayerEntered && slot < 0) continue;
+            var pending = c.Fixtures.FirstOrDefault(f => !f.Finished && f.Day >= d.Day &&
+                (f.HomeTeam == team && (f.HomeId == former || f.HomeId == "player") ||
+                 f.AwayTeam == team && (f.AwayId == former || f.AwayId == "player")));
+            if (pending == null) continue;
+            roster[0] = "player";
+            // 已登记的比赛只需恢复下一轮要用的名单。每支合作队伍每轮只有一场。
+            if (pending.HomeId == "player" || pending.AwayId == "player") continue;
+            if (pending.HomeTeam == team) pending.HomeId = "player";
+            else pending.AwayId = "player";
+            if (!c.PlayerEntered)
+            {
+                c.Entrants[slot] = "player";
+                foreach (var row in c.Table.Where(t => t.PersonId == former)) row.PersonId = "player";
+                c.EntrantCountries["player"] = EsportsWorld.HistoricCountry(d, c, former);
+                c.EntrantClubs["player"] = team;
+                c.PlayerEntered = true;
+            }
+            SchedulePlayer(d, c);
         }
     }
     public static CareerPerson CooperativePerformance(CareerData d, WorldCompetition? c, string id, string seed, int? day = null)

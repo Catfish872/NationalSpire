@@ -430,6 +430,12 @@ CardKnowledge.Find 分别由 PrivateMessagePrompts.Compose、GroupChatPrompts.Co
 
 ## 解析器与实际交互
 
+社区发帖、回帖、双周刊、选手介绍及对应试写共用 [AiWireProtocol.Decode](Source/AiWireProtocol.cs.md)。SendAsync 先记录脱敏后的原始响应，ReadResponseCompletion 读取外层响应并检查结束原因。ReadBody 优先解析整个正文；遇到 JSON 语法错误且允许提取时，UnwrapLeadingBlocks 处理前置说明，ExtractBody 按括号和字符串边界寻找唯一符合本次请求的完整对象。只有第一次提取找不到正文时，才复用同一逻辑再提取一次，转义字符串内未转义的 U+0000 至 U+001F 并启用 AllowTrailingCommas。只有遇到这些控制字符才建立临时字符串缓冲。原有终稿优先于可修复草稿，括号不匹配、片段未闭合或多份正文仍按原流程报错。
+
+HasRows 核对本次请求的数组。NormalizeFields 沿原有字段遍历统一大小写，RequiredField 按 posts、reactions、replies、slides、profiles 区分必需字段。缺少标准字段及其大小写变体时，UniqueSpacedKey 仅接受去除首尾空白后唯一匹配的字段名，字段值保持原文。Rewrite 随后恢复短编号，表中各入口继续检查人物、回复目标及批次完整性。所有纠错都在当前响应内完成，沿用同一次请求、保存和多人同步。关闭字段规范化的调用继续严格解析。
+
+v0.115.0 隔离客户端通过模组设置、提示词配置、测试当前编辑、发送并测试检查四个场景。使用本地模拟响应，核对显示的标题、段落、转义文本、回复与试写状态。正确终稿优先，标准字段与空白别名并存时采用标准字段；歧义别名、截断和多份可修复正文均保留上一次预览。每次确认只发送一次。测试范围为试写预览，正式发布及多人广播未在本次执行。
+
 | 层 | 输入 | 返回或修改 | 使用者 |
 | --- | --- | --- | --- |
 | LeadingReasoningStream | 响应开头完整 think 标签，允许跨分片 | 思考与后续正文分开；思考示例不交给交互解析 | RequestPrivateAsync 的 reasoning 与正文回调 |

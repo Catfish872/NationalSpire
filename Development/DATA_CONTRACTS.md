@@ -330,6 +330,14 @@ PNG 仍使用 CharacterCardPng.Bundle Version=1 和原 Fields。导出只交换�
 
 ## 赛事、阵容、资料与记忆
 
+### 多人团体赛的队伍席位与实际出场者
+
+多人联赛、洲际俱乐部冠军杯及国家队世界杯共用一场合作对阵。WorldCompetition.Rosters 的首位是排赛用的参赛编号，玩家队伍首位为 `player`。Snapshot 以首位生成 Entrants 和 Table，AddTie 将首位写入 HomeId 或 AwayId。SchedulePlayer 只把包含 `player` 的待赛对阵加入 Matches，按 FixtureId 去重。单人团体赛按三个席位排赛，世界总决赛按个人排赛。
+
+HumanIds 保存生涯成员。CoopRules.SetParticipants 按在线名单或本场已确认的参赛者更新 MatchHumanIds，CircuitWorld.EnsureHumanRosters 复用 OwnedClubSchedule.OfficialRoster 生成赛事名单。更新名单时要保留首位的用途，否则联赛当轮仍能开赛，CreateFinals 复制联赛名单或 AdvanceCompetition 调用 AddRound 时才会遗漏真人赛程。玩家队伍实际出场者由 SeasonCeremony.Participants 从 MatchHumanIds 读取，结算后优先读取 HomeParticipants 或 AwayParticipants。个人成绩与奖金按 CoopRun.Characters 中的出场者发放。
+
+修改这些字段时须同时核对报名、抽签、逐轮晋级、冠军归属、战报、换人和读档。旧档处理见[恢复多人团体赛席位](PERSISTENCE_AND_COOP.md#恢复多人团体赛席位)。
+
 CareerClub.Transfers 保存原经营者离队时尚未到队的已付款 OwnedTransfer，缺省为空列表。ClubDeparture.Leave 从 OwnedClubState.Transfers 移交这些记录，保留 ArrivalSeason、Contract、SellerId、ReplaceId 和交互来源编号；将独立关注保存到 CareerClub.Fans，非真人首发保存到 PreferredStarters，教练训练记录转入 Esports.CoachTraining。OwnedClubState 随后清空，当前 ClubId、PlayerContract 及真人岗位解除；进行中的原队教练训练和涉及真人的待生效 LineupRequest 标为已取消。个人资料及原俱乐部对象继续保存。
 
 OwnedClubs.TransferReserved 同时检查当前经营队和各 CareerClub.Transfers，继续保留预约人物。ArriveTransfers 即使当前没有自建队也会办理这些预约；CompleteTransfer 共用归属、合同起止日期与 Arrived 写入，随后补员、刷新买卖双方未来名单并记录到队事实。原付款继续有效，到队后移除 CareerClub.Transfers 中对应记录。再次创建使用新唯一编号，旧队及历史引用继续使用旧编号。新增列表沿原 JSON 保存、深复制、多人快照和恢复流程传递；旧档读取空列表。
